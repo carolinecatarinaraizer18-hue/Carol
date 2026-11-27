@@ -1,0 +1,75 @@
+{
+ "versao": "1.0",
+ "entrada": "/root/.claude/uploads/c7aabfbf-f9cb-569c-866e-ebb1dfb38abc/d8b9152e-Cachorro.m4a",
+ "nome": "d8b9152e-cachorro",
+ "estilo": "animacao-premium",
+ "formato": "9:16",
+ "dur": 33.1,
+ "camN": 0,
+ "camW": 1080,
+ "camH": 1920,
+ "temVideo": false,
+ "rosto": {
+  "x": 0.5,
+  "y": 0.36,
+  "h": 0.22
+ },
+ "cortes": [
+  3.333,
+  6.433,
+  10.667,
+  13.9,
+  23.167
+ ],
+ "trechos": [
+  [
+   0.0,
+   3.333
+  ],
+  [
+   3.7,
+   6.8
+  ],
+  [
+   7.033,
+   11.267
+  ],
+  [
+   11.533,
+   14.767
+  ],
+  [
+   15.0,
+   24.267
+  ],
+  [
+   24.733,
+   34.667
+  ]
+ ],
+ "respiro": 0.3,
+ "removidos": [],
+ "plano": {
+  "cenas": [
+   {
+    "de": 0,
+    "modo": "anim",
+    "custom": "filme",
+    "texto": "Você sabia que seu cachorro pode perceber quando você está triste, mesmo sem saber dizer uma única palavra? Isso acontece porque os cães são muito atentos à nossa expressão facial, ao tom da nossa voz e até à mudança do nosso comportamento. E é por isso que quando você está desanimado, ele pode se aproximar e encostar a cabeça em você e simplesmente ficar do seu lado. E sabe o que é mais interessante? Ele não precisa entender o motivo da sua tristeza para perceber que você não está bem. Às vezes o amor mais sincero não precisa de uma palavra, só de quatro patinhas."
+   }
+  ]
+ },
+ "chave": [
+  4,
+  17,
+  28,
+  41,
+  50,
+  62,
+  73,
+  84,
+  89,
+  100,
+  104
+ ]
+}

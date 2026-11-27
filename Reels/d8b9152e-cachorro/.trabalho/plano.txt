@@ -1,0 +1,14 @@
+PLANO (animacao-premium, 33.1 s) — estilo 100% animação: 1 cena própria "filme" em .trabalho/cenas.js
+  escreva o storyboard frase → ação (estilos/ANIMACAO.md + estilos/animacao-premium/estilo.md e exemplo.js) e mostre ao aluno:
+    0.0s  "Você sabia que seu cachorro pode perceber quando você está triste,"
+    3.4s  "mesmo sem saber dizer uma única palavra?"
+    6.5s  "Isso acontece porque os cães são muito atentos à nossa expressão"
+   10.1s  "facial, ao tom da nossa voz e até à mudança do nosso comportamento."
+   13.9s  "E é por isso que quando você está desanimado,"
+   16.4s  "ele pode se aproximar e encostar a cabeça em você e simplesmente"
+   20.2s  "ficar do seu lado. E sabe o que é mais interessante?"
+   23.2s  "Ele não precisa entender o motivo da sua tristeza para perceber"
+   26.3s  "que você não está bem."
+   27.8s  "Às vezes o amor mais sincero não precisa de uma palavra,"
+   31.5s  "só de quatro patinhas."
+  destaques na legenda: cachorro, palavra, expressão, comportamento, desanimado, simplesmente, interessante, perceber, bem, palavra, patinhas
