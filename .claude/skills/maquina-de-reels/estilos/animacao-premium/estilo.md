@@ -20,7 +20,7 @@ Pasta: `animacao-premium` · Leia antes: `estilos/ANIMACAO.md`. Antes do estilo:
 - Cada ação no tempo exato da palavra (`ctx.rel(i)`, `ctx.acha(/…/)`); nada parado > 0,5 s. Desenhe literalmente o que a aluna fala, nunca cena genérica.
 
 ## Legenda
-A do motor, já configurada no `estilo.json`: pílula escura de vidro (preto 86%, borda clara fina, sombra suave), Inter Tight 800 ~56 px, **toda branca, sem cor de destaque** (não marque `chave` com cor). Fica em y ≈ 1340: objeto principal entre y 230 e 1240.
+A do motor, já configurada no `estilo.json`: pílula escura de vidro (preto 86%, borda clara fina, sombra suave), Inter Tight 800 ~56 px, **toda branca, sem cor de destaque** (não marque `chave` com cor). Fica em y ≈ 1310: objeto principal entre y 230 e 1240.
 No fim do vídeo: o nome do assunto aparece **digitado grande, com cursor piscando e um sublinhado** (desenhe isso na cena, acima da faixa da legenda).
 
 ## Som
