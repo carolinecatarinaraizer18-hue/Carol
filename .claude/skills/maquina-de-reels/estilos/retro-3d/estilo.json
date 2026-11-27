@@ -1,0 +1,34 @@
+{
+ "nome": "Retrô 3D",
+ "atalho": "/retro3d",
+ "base": "livre",
+ "animacao100": true,
+ "layouts": [
+  "anim"
+ ],
+ "transicao": "corte",
+ "zoomCortes": 0,
+ "sons": true,
+ "formatos": [
+  "9:16"
+ ],
+ "libs": [
+  "kit",
+  "three"
+ ],
+ "fundo": {
+  "cor": "#a9c6dd"
+ },
+ "legenda": {
+  "fonte": "Inter",
+  "peso": 700,
+  "tamanho": 52,
+  "cor": "#ffffff",
+  "corChave": "#ffd75e",
+  "fundo": "rgba(6,10,24,.72)",
+  "raio": 6,
+  "maiusculas": false,
+  "y": 1317,
+  "palavrasPorVez": 3
+ }
+}

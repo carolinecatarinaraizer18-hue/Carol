@@ -1,0 +1,15 @@
+{
+ "fundo": "#F4F1E8",
+ "grade": "rgba(70,110,200,.18)",
+ "passo": 24,
+ "tinta": "#1B1B1F",
+ "chave": "color:#2F6FE4",
+ "fonte": "400 92px/1.25 'Press Start 2P'",
+ "maiusc": true,
+ "moldura": true,
+ "sombraFoto": "drop-shadow(12px 12px 0 rgba(27,27,31,.9))",
+ "icones": "pixel",
+ "_": "Máquina de Reels © Igor Henrique · @igao.ia — modelo de capa do estilo pixel-art",
+ "card": "#FFD23F",
+ "acento": "#1B1B1F"
+}

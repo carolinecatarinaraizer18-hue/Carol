@@ -1,0 +1,9 @@
+MÁQUINA DE REELS v1.0 — © 2026 Igor Henrique (@igao.ia) · Millions Empreendimentos Digitais LTDA
+
+Você não precisa abrir nada aqui.
+1. Abra o Claude Code (ou o Codex) na sua pasta Reels.
+2. Mande este arquivo .zip na conversa com a mensagem:
+   "Instala a Máquina de Reels desse arquivo e me avisa quando estiver pronto."
+3. Depois é só mandar seu vídeo e pedir o que quer, em português.
+
+Licença pessoal e intransferível (LICENCA.txt). Proibido revender ou compartilhar.

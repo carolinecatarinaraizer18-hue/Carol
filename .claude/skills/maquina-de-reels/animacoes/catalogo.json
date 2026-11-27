@@ -1,0 +1,521 @@
+{
+ "_meta": {
+  "produto": "Máquina de Reels v1.0",
+  "autor": "Igor Henrique · @igao.ia",
+  "empresa": "Millions Empreendimentos Digitais LTDA",
+  "licenca": "pessoal e intransferível"
+ },
+ "animacoes": [
+  {
+   "tipo": "contador",
+   "nome": "Contador",
+   "quando": "a fala cita um número (vendas, seguidores, horas, %)",
+   "exemplo": "quando eu falar um número, mostra ele subindo na tela",
+   "gatilhos": [
+    "\\d"
+   ],
+   "params": "valor, de, prefixo, sufixo, rotulo, palavra, v:card|gigante"
+  },
+  {
+   "tipo": "dinheiro",
+   "nome": "Dinheiro",
+   "quando": "a fala cita valor em reais, faturamento, lucro",
+   "exemplo": "quando eu falar de valor em reais, mostra o valor contando com R$ na frente",
+   "gatilhos": [
+    "r\\$",
+    "reais",
+    "mil",
+    "fatur",
+    "lucr",
+    "ganh",
+    "vend"
+   ],
+   "params": "valor, rotulo, palavra"
+  },
+  {
+   "tipo": "notificacao",
+   "nome": "Notificação",
+   "quando": "alguém mandou mensagem, chegou um aviso, um alerta",
+   "exemplo": "quando eu falar que alguém mandou mensagem, mostra uma notificação descendo do topo",
+   "gatilhos": [
+    "mensag",
+    "notific",
+    "mandou",
+    "avis",
+    "alert",
+    "direct",
+    "whats"
+   ],
+   "params": "app, titulo, texto, itens:[{titulo,texto}], palavras"
+  },
+  {
+   "tipo": "carimbo",
+   "nome": "Carimbo",
+   "quando": "aprovação, resultado, veredito, \"funciona\", \"proibido\"",
+   "exemplo": "quando eu falar que deu certo, carimba APROVADO na tela",
+   "gatilhos": [
+    "aprov",
+    "funcion",
+    "garant",
+    "proib",
+    "reprov",
+    "certific",
+    "oficial"
+   ],
+   "params": "texto, cor:ok|bad, titulo, palavra"
+  },
+  {
+   "tipo": "comparativo",
+   "nome": "Antes e depois",
+   "quando": "a fala compara antes/depois, sem/com, eu/eles",
+   "exemplo": "quando eu falar de antes e depois, mostra os dois lados da tela, lado a lado",
+   "gatilhos": [
+    "antes",
+    "depois",
+    "\\bsem\\b",
+    "\\bcom\\b",
+    "compar",
+    "diferen"
+   ],
+   "params": "antes:{titulo,itens}, depois:{titulo,itens}, palavraDepois"
+  },
+  {
+   "tipo": "certoerrado",
+   "nome": "Certo e errado",
+   "quando": "jeito errado x jeito certo, mito x verdade",
+   "exemplo": "quando eu falar do jeito errado e do certo, mostra um X vermelho e um check verde",
+   "gatilhos": [
+    "errad",
+    "cert",
+    "mito",
+    "verdad",
+    "nunca",
+    "sempre",
+    "pare de"
+   ],
+   "params": "errado, certo, palavraErrado, palavraCerto"
+  },
+  {
+   "tipo": "enquete",
+   "nome": "Enquete",
+   "quando": "pergunta pro público, \"você prefere\", \"sim ou não\"",
+   "exemplo": "quando eu fizer uma pergunta, mostra uma enquete com as barras enchendo",
+   "gatilhos": [
+    "prefere",
+    "ou não",
+    "enquete",
+    "vota",
+    "qual (é|você)",
+    "\\?"
+   ],
+   "params": "pergunta, opcoes:[a,b], pct:[x,y], palavra"
+  },
+  {
+   "tipo": "barras",
+   "nome": "Barras",
+   "quando": "compara números, crescimento por período",
+   "exemplo": "quando eu comparar números, mostra barras crescendo lado a lado",
+   "gatilhos": [
+    "cresc",
+    "compar",
+    "mais que",
+    "menos que",
+    "mês",
+    "ano"
+   ],
+   "params": "itens:[{rotulo,valor}], titulo, palavras"
+  },
+  {
+   "tipo": "linha",
+   "nome": "Gráfico de linha",
+   "quando": "crescimento, resultado subindo, curva",
+   "exemplo": "quando eu falar de crescimento, mostra um gráfico de linha subindo",
+   "gatilhos": [
+    "cresc",
+    "sub(iu|indo)",
+    "aument",
+    "escal",
+    "result",
+    "dobr",
+    "triplic"
+   ],
+   "params": "titulo, valor (ex.: +240%), palavra, cai:true"
+  },
+  {
+   "tipo": "chat",
+   "nome": "Conversa",
+   "quando": "conversa, mensagens, cliente perguntando, IA respondendo",
+   "exemplo": "quando eu falar de uma conversa, simula as mensagens chegando na tela, uma por uma",
+   "gatilhos": [
+    "convers",
+    "cliente",
+    "pergunt",
+    "respond",
+    "chat",
+    "falei",
+    "disse"
+   ],
+   "params": "titulo, app, msgs:[{de:eu|outro,texto}], palavras"
+  },
+  {
+   "tipo": "busca",
+   "nome": "Busca",
+   "quando": "pesquisar, procurar, jogar no Google",
+   "exemplo": "quando eu falar que pesquisei algo, mostra uma barra de busca digitando o que eu falei",
+   "gatilhos": [
+    "pesquis",
+    "procur",
+    "busc",
+    "google",
+    "digit"
+   ],
+   "params": "consulta, resultados:[...], palavra"
+  },
+  {
+   "tipo": "checklist",
+   "nome": "Checklist",
+   "quando": "passos, tarefas, \"primeiro… depois…\", requisitos",
+   "exemplo": "quando eu falar de passos, mostra uma lista com check verde em cada passo",
+   "gatilhos": [
+    "passo",
+    "etapa",
+    "tarefa",
+    "primeiro",
+    "segundo",
+    "terceiro",
+    "lista",
+    "precisa"
+   ],
+   "params": "titulo, itens:[...], palavras"
+  },
+  {
+   "tipo": "lista",
+   "nome": "Item por item",
+   "quando": "a fala lista coisas",
+   "exemplo": "quando eu listar coisas, mostra cada item aparecendo na hora em que eu falo",
+   "gatilhos": [
+    ",",
+    " e "
+   ],
+   "params": "itens:[{texto,icone}], palavras"
+  },
+  {
+   "tipo": "numerada",
+   "nome": "Numerada",
+   "quando": "\"primeiro, segundo, terceiro\", dicas numeradas",
+   "exemplo": "quando eu falar primeiro, segundo, terceiro, mostra os números grandes na tela",
+   "gatilhos": [
+    "primeir",
+    "segund",
+    "terceir",
+    "dica",
+    "número \\d"
+   ],
+   "params": "itens:[...], palavras"
+  },
+  {
+   "tipo": "cursor",
+   "nome": "Cursor clicando",
+   "quando": "clicar, apertar um botão, publicar, comprar",
+   "exemplo": "quando eu falar de clicar num botão, mostra o cursor indo até ele e clicando",
+   "gatilhos": [
+    "clic",
+    "aperta",
+    "botão",
+    "publica",
+    "compra",
+    "baix",
+    "instala"
+   ],
+   "params": "titulo, botao, feito, palavra"
+  },
+  {
+   "tipo": "celular",
+   "nome": "Celular com app",
+   "quando": "Reels, post, app aberto, \"no seu celular\"",
+   "exemplo": "quando eu falar de um aplicativo, mostra a tela do app aparecendo e sendo usada",
+   "gatilhos": [
+    "celular",
+    "app",
+    "reels",
+    "post",
+    "story",
+    "tela"
+   ],
+   "params": "app (logo), legenda, curtidas, palavra"
+  },
+  {
+   "tipo": "site",
+   "nome": "Site",
+   "quando": "a fala cita um site, página, link, loja",
+   "exemplo": "quando eu falar de um site, cria uma tela parecida com a página e mostra enquanto eu falo",
+   "gatilhos": [
+    "site",
+    "página",
+    "link",
+    "loja",
+    "\\.com",
+    "landing"
+   ],
+   "params": "url, titulo, sub, botao, palavra"
+  },
+  {
+   "tipo": "timeline",
+   "nome": "Linha do tempo",
+   "quando": "edição, corte, etapas no tempo, cronograma",
+   "exemplo": "quando eu falar de cortar o vídeo, mostra a linha do tempo com o trecho sendo cortado",
+   "gatilhos": [
+    "cort",
+    "edi",
+    "pausa",
+    "trecho",
+    "linha do tempo",
+    "timeline",
+    "semana",
+    "dia \\d"
+   ],
+   "params": "titulo, palavra (momento do corte), etapas:[...]"
+  },
+  {
+   "tipo": "logo",
+   "nome": "Logo de marca",
+   "quando": "a fala cita um app ou marca (Instagram, WhatsApp, YouTube…)",
+   "exemplo": "quando eu falar o nome de um app ou marca, mostra o ícone dela na hora",
+   "gatilhos": [
+    "instagram",
+    "whats",
+    "youtube",
+    "tiktok",
+    "google",
+    "claude",
+    "spotify",
+    "netflix",
+    "nubank",
+    "pix"
+   ],
+   "params": "marcas:[slug], palavras"
+  },
+  {
+   "tipo": "mapa",
+   "nome": "Mapa com pin",
+   "quando": "lugar, cidade, endereço, \"perto de você\"",
+   "exemplo": "quando eu falar de um lugar, mostra o mapa com um pin caindo nele",
+   "gatilhos": [
+    "cidade",
+    "endereç",
+    "bairro",
+    "são paulo",
+    "rio de janeiro",
+    "brasil",
+    "loja física",
+    "mapa"
+   ],
+   "params": "lugar, sub, palavra"
+  },
+  {
+   "tipo": "progresso",
+   "nome": "Progresso",
+   "quando": "porcentagem, quase lá, carregando, meta",
+   "exemplo": "quando eu falar de porcentagem, mostra uma barra enchendo até o valor",
+   "gatilhos": [
+    "%",
+    "por cento",
+    "porcent",
+    "meta",
+    "carreg",
+    "quase",
+    "complet"
+   ],
+   "params": "valor (0-100), rotulo, palavra, v:barra|anel"
+  },
+  {
+   "tipo": "timer",
+   "nome": "Cronômetro",
+   "quando": "tempo: minutos, horas, \"em 5 minutos\", prazo",
+   "exemplo": "quando eu falar de tempo, mostra um cronômetro correndo",
+   "gatilhos": [
+    "minut",
+    "hora",
+    "segund",
+    "tempo",
+    "prazo",
+    "rápid",
+    "\\d+ ?(min|h)"
+   ],
+   "params": "segundos, rotulo, palavra, regressivo"
+  },
+  {
+   "tipo": "preco",
+   "nome": "Preço riscado",
+   "quando": "oferta, desconto, \"de… por…\"",
+   "exemplo": "quando eu falar do preço, mostra o preço antigo riscado e o novo aparecendo",
+   "gatilhos": [
+    "preço",
+    "desconto",
+    "oferta",
+    "de r\\$",
+    "por r\\$",
+    "promo",
+    "barato",
+    "custa"
+   ],
+   "params": "de, por, rotulo, palavraPor"
+  },
+  {
+   "tipo": "comentario",
+   "nome": "Comentário / depoimento",
+   "quando": "alguém comentou, elogio, depoimento, prova social",
+   "exemplo": "quando eu falar do que me disseram, mostra o comentário aparecendo com curtida",
+   "gatilhos": [
+    "coment",
+    "depoiment",
+    "falaram",
+    "elogi",
+    "disseram",
+    "aluno",
+    "cliente"
+   ],
+   "params": "itens:[{nome,texto}], palavras"
+  },
+  {
+   "tipo": "cta",
+   "nome": "Chamada (CTA)",
+   "quando": "final: \"comenta X\", \"segue\", \"salva\", \"link na bio\"",
+   "exemplo": "no final, coloca uma chamada: comenta a palavra e recebe no direct",
+   "gatilhos": [
+    "coment",
+    "segue",
+    "siga",
+    "salva",
+    "compartilh",
+    "link",
+    "bio",
+    "direct"
+   ],
+   "params": "acao:comenta|segue|salva, palavra (a palavra do CTA), palavraFala"
+  },
+  {
+   "tipo": "curtidas",
+   "nome": "Curtidas e seguidores",
+   "quando": "curtidas, seguidores, viralizou, alcance",
+   "exemplo": "quando eu falar de curtidas ou seguidores, mostra notificações do Instagram pipocando",
+   "gatilhos": [
+    "curtid",
+    "seguidor",
+    "viral",
+    "alcanc",
+    "view",
+    "visualiz",
+    "engaj"
+   ],
+   "params": "valor, rotulo, palavra"
+  },
+  {
+   "tipo": "venda",
+   "nome": "Venda aprovada",
+   "quando": "venda, Pix caiu, pagamento aprovado",
+   "exemplo": "quando eu falar de venda, mostra uma notificação de venda aprovada",
+   "gatilhos": [
+    "venda",
+    "vendi",
+    "pix",
+    "pagament",
+    "caiu",
+    "aprovad",
+    "compr"
+   ],
+   "params": "valor, produto, n (quantas), palavra"
+  },
+  {
+   "tipo": "tabela",
+   "nome": "Tabela comparativa",
+   "quando": "compara duas opções em vários pontos",
+   "exemplo": "quando eu comparar duas opções, mostra uma tabelinha com as diferenças",
+   "gatilhos": [
+    "versus",
+    "\\bvs\\b",
+    "melhor que",
+    "compar",
+    "opção",
+    "diferen"
+   ],
+   "params": "colunas:[A,B], linhas:[[rotulo,a,b]] (a/b: texto ou true/false), palavras"
+  },
+  {
+   "tipo": "destaque",
+   "nome": "Palavra em destaque",
+   "quando": "frase de impacto, palavra mais forte da fala",
+   "exemplo": "quando eu falar algo importante, faz a palavra crescer na tela com um efeito",
+   "gatilhos": [],
+   "params": "texto, sub, palavra, v:serifa|bloco|neon"
+  },
+  {
+   "tipo": "emoji",
+   "nome": "Emojis no ritmo",
+   "quando": "emoção, reação, ênfase leve",
+   "exemplo": "coloca emojis que combinam com o que eu falo, entrando no ritmo da minha voz",
+   "gatilhos": [],
+   "params": "emojis:[...], palavras"
+  },
+  {
+   "tipo": "icone",
+   "nome": "Ícone-herói",
+   "quando": "um conceito por vez: ideia, tempo, dinheiro, IA, foco",
+   "exemplo": "mostra um ícone grande e brilhante do assunto enquanto eu falo",
+   "gatilhos": [],
+   "params": "icone (lucide) ou emoji, rotulo, cor, palavra"
+  },
+  {
+   "tipo": "rosca",
+   "nome": "Gráfico de rosca",
+   "quando": "partes de um todo, \"70% das pessoas\", divisão",
+   "exemplo": "quando eu falar de porcentagem de pessoas, mostra um gráfico de rosca se desenhando",
+   "gatilhos": [
+    "das pessoas",
+    "maioria",
+    "metade",
+    "parte",
+    "% d"
+   ],
+   "params": "fatias:[{rotulo,valor}], palavra"
+  },
+  {
+   "tipo": "calendario",
+   "nome": "Calendário",
+   "quando": "consistência, todo dia, 30 dias, rotina",
+   "exemplo": "quando eu falar de postar todo dia, mostra um calendário marcando os dias",
+   "gatilhos": [
+    "todo dia",
+    "dias",
+    "semana",
+    "mês",
+    "rotina",
+    "consist",
+    "diári"
+   ],
+   "params": "titulo, dias (quantos marcar), palavra"
+  },
+  {
+   "tipo": "direct",
+   "nome": "Direct do Instagram",
+   "quando": "mandar no direct, \"te mando no direct\", entrega do material",
+   "exemplo": "quando eu falar que mando no direct, mostra a conversa do direct com a minha foto",
+   "gatilhos": [
+    "direct",
+    " dm",
+    "te mando",
+    "inbox",
+    "manda mensagem"
+   ],
+   "params": "msgs:[{de:eu|outro,texto}], palavras"
+  },
+  {
+   "tipo": "broll",
+   "nome": "Vídeo de apoio (b-roll)",
+   "quando": "mostrar uma cena real do assunto (cidade, praia, trabalho) — só com a chave grátis do Pexels do aluno",
+   "exemplo": "quando eu falar de viagem, coloca um vídeo de apoio de avião",
+   "gatilhos": [],
+   "params": "pasta (broll/<id>), n (quadros), rotulo"
+  }
+ ]
+}

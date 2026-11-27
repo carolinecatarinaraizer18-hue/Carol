@@ -1,0 +1,3 @@
+Máquina de Reels v1.1.0 — novembro de 2026
+© 2026 Igor Henrique (@igao.ia) — Millions Empreendimentos Digitais LTDA. Todos os direitos reservados.
+Motor: render determinístico (Playwright/Chromium), faster-whisper small PT, ffmpeg, MediaPipe; 8 estilos + 10 estilos de animação 100% (3D three.js e 2D) + estilo livre; 35 animações; capas; extras.

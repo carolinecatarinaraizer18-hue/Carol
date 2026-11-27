@@ -1,0 +1,7 @@
+/* Máquina de Reels © Igor Henrique · @igao.ia — tema Papel Split */
+:root{--bg:#F0EEEA;--ink:#201D1C;--muted:#8F8E93;--acc:#2F7CF6;--acc2:#F5B83D;--ok:#147937;--bad:#D40012;--hl:#F84A2F;
+ --card:#fff;--card-ink:#201D1C;--card2:#F4F3F1;--line:#E8E6E3;--r:34px;--shadow:0 16px 42px rgba(70,60,50,.13),0 2px 6px rgba(0,0,0,.05);
+ --f-ui:'Inter',sans-serif;--f-display:'Inter',sans-serif;--f-serif:'TeX Gyre Termes',serif;--f-mono:'DejaVu Sans Mono',monospace;--chip:#EEF4FF;--chip-ink:#1D4ED8}
+.papel-dentro{--shadow:0 0 0 2px #EFEDEA;--card:#fff}
+.papel-chave{font-family:'TeX Gyre Termes',serif;font-style:italic;font-weight:700;letter-spacing:.01em;background:linear-gradient(#D40012,#D40012) no-repeat 0 100%/0% 9px;padding-bottom:6px}
+.mq-t1{letter-spacing:-.025em}

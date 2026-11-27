@@ -1,0 +1,32 @@
+{
+ "nome": "Desenho",
+ "atalho": "/desenho",
+ "base": "livre",
+ "animacao100": true,
+ "layouts": [
+  "anim"
+ ],
+ "transicao": "corte",
+ "zoomCortes": 0,
+ "sons": true,
+ "formatos": [
+  "9:16"
+ ],
+ "libs": [
+  "kit",
+  "three"
+ ],
+ "fundo": {
+  "cor": "#000000"
+ },
+ "legenda": {
+  "fonte": "Silkscreen",
+  "peso": 400,
+  "tamanho": 42,
+  "cor": "#f2f2f2",
+  "corChave": "#e63b2e",
+  "maiusculas": true,
+  "y": 330,
+  "palavrasPorVez": 3
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "fundo": "#0F1115",
+ "grade": "rgba(255,255,255,.03)",
+ "passo": 40,
+ "tinta": "#fff",
+ "chave": "color:#7CC4FF",
+ "fonte": "800 140px/0.95 'Inter Tight'",
+ "maiusc": false,
+ "janela": true,
+ "sombraFoto": "none",
+ "icones": "app",
+ "_": "Máquina de Reels © Igor Henrique · @igao.ia — modelo de capa do estilo tutorial-de-tela",
+ "card": "#1D212A",
+ "acento": "#0D99FF"
+}

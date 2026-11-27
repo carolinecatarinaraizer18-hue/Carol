@@ -1,0 +1,10 @@
+{
+ "fundo": "linear-gradient(180deg,#5aa6e0,#bfe2f7)",
+ "tinta": "#fff",
+ "chave": "color:#ffc93c",
+ "fonte": "800 130px/1.02 'Inter'",
+ "maiusc": false,
+ "contorno": true,
+ "icones": "nenhum",
+ "_": "Máquina de Reels © Igor Henrique · @igao.ia — capa do estilo explicador-3d (use --quadro SEG pra pôr um quadro do vídeo no fundo)"
+}

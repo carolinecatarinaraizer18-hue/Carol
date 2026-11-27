@@ -1,0 +1,2 @@
+GSAP 3.13.0 (GreenSock / Webflow). Standard "no charge" license: https://gsap.com/standard-license
+Gratuito para uso comercial, incluindo plugins. Usado só nas cenas personalizadas; o motor não depende dele.

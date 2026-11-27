@@ -1,0 +1,15 @@
+{
+ "fundo": "radial-gradient(ellipse 70% 45% at 50% 42%,rgba(120,120,130,.25),transparent 70%),#040404",
+ "grade": "rgba(255,255,255,.04)",
+ "passo": 60,
+ "tinta": "#fff",
+ "chave": "sel",
+ "fonte": "700 140px/1 'Inter'",
+ "maiusc": false,
+ "sel": "#4D87FD",
+ "sombraFoto": "drop-shadow(0 0 60px rgba(77,135,253,.35))",
+ "icones": "heroi",
+ "_": "Máquina de Reels © Igor Henrique · @igao.ia — modelo de capa do estilo selecao-azul",
+ "card": "#121214",
+ "acento": "#4D87FD"
+}

@@ -1,0 +1,14 @@
+{
+ "fundo": "radial-gradient(ellipse at 50% 0%,rgba(150,170,40,.45),transparent 60%),#0A0C0B",
+ "grade": "rgba(205,242,58,.05)",
+ "passo": 50,
+ "tinta": "#F2F5EC",
+ "chave": "color:#CDF23A;text-shadow:0 0 30px rgba(205,242,58,.5)",
+ "fonte": "800 150px/0.92 'Inter Tight'",
+ "maiusc": true,
+ "sombraFoto": "drop-shadow(0 0 40px rgba(205,242,58,.25))",
+ "icones": "app",
+ "_": "Máquina de Reels © Igor Henrique · @igao.ia — modelo de capa do estilo lime-split",
+ "card": "#121512",
+ "acento": "#CDF23A"
+}

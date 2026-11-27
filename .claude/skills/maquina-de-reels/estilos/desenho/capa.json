@@ -1,0 +1,9 @@
+{
+ "fundo": "radial-gradient(ellipse 60% 30% at 50% 70%,#1a1a1a,#000 70%)",
+ "tinta": "#f2f2f2",
+ "chave": "color:#e63b2e",
+ "fonte": "400 84px/1.3 'Silkscreen'",
+ "maiusc": true,
+ "icones": "nenhum",
+ "_": "Máquina de Reels © Igor Henrique · @igao.ia — capa do estilo desenho (use --quadro SEG pra pôr um quadro do vídeo no fundo)"
+}

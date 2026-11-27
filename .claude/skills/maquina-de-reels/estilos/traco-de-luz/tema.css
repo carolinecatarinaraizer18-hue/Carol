@@ -1,0 +1,4 @@
+/* Máquina de Reels © Igor Henrique · @igao.ia — tema do estilo Traço de Luz (100% animação) */
+:root{--bg:#07070a;--ink:#fff;--muted:#9a9aa2;--acc:#ffc85a;--acc2:#ffc85a;--card:#fff;--card-ink:#16161a;--card2:#f3f4f6;--line:rgba(0,0,0,.1)}
+.lv-leg{line-height:1.05}.lv-leg .mq-w{paint-order:stroke fill}
+.lv-leg .mq-w{font-weight:600;text-shadow:0 0 18px rgba(255,200,90,.45)}

@@ -1,0 +1,2 @@
+rosto-haar.xml = haarcascade_frontalface_default.xml do OpenCV (Intel License Agreement / BSD de 3 cláusulas; texto completo no cabeçalho do próprio arquivo).
+Usado só para achar o rosto (enquadramento e avatar). O OpenCV 5 não traz mais esse arquivo, por isso ele vem aqui.

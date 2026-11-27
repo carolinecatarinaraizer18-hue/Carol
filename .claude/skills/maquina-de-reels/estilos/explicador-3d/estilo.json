@@ -1,0 +1,32 @@
+{
+ "nome": "Explicador 3D",
+ "atalho": "/explicador3d",
+ "base": "livre",
+ "animacao100": true,
+ "layouts": [
+  "anim"
+ ],
+ "transicao": "corte",
+ "zoomCortes": 0,
+ "sons": true,
+ "formatos": [
+  "9:16"
+ ],
+ "libs": [
+  "kit",
+  "three"
+ ],
+ "fundo": {
+  "cor": "#8fc7ee"
+ },
+ "legenda": {
+  "fonte": "Inter",
+  "peso": 800,
+  "tamanho": 72,
+  "cor": "#ffffff",
+  "corChave": "#ffc93c",
+  "maiusculas": false,
+  "y": 1327,
+  "palavrasPorVez": 3
+ }
+}

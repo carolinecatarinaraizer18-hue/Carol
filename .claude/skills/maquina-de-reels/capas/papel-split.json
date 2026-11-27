@@ -1,0 +1,12 @@
+{
+ "fundo": "#F0EEEA",
+ "tinta": "#201D1C",
+ "chave": "papel",
+ "fonte": "700 140px/1 'Liberation Sans'",
+ "maiusc": false,
+ "sombraFoto": "drop-shadow(0 20px 30px rgba(70,60,50,.18))",
+ "icones": "app",
+ "_": "Máquina de Reels © Igor Henrique · @igao.ia — modelo de capa do estilo papel-split",
+ "card": "#fff",
+ "acento": "#2F7CF6"
+}

@@ -1,0 +1,15 @@
+{
+ "_": "Máquina de Reels © Igor Henrique · @igao.ia — formato do plano (vai dentro de .trabalho/projeto.json)",
+ "estilo": "papel-split",
+ "chave": [6, 11, 30],
+ "plano": {"cenas": [
+  {"de": 0,  "modo": "anim",  "anim": {"tipo": "celular", "app": "instagram", "legenda": "gravando...", "palavra": 3}},
+  {"de": 7,  "modo": "split", "anim": {"tipo": "timer", "segundos": 10800, "rotulo": "editando", "palavra": 10}},
+  {"de": 13, "modo": "anim",  "anim": {"tipo": "checklist", "titulo": "Edição manual", "itens": ["Cortar pausas", "Arrumar legenda", "Procurar imagem", "Colocar zoom"], "palavras": [13, 16, 19, 22]}},
+  {"de": 25, "modo": "split", "anim": {"tipo": "contador", "valor": "5", "sufixo": " min", "rotulo": "com a IA", "palavra": 30, "v": "card"}},
+  {"de": 34, "modo": "anim",  "anim": {"tipo": "cta", "acao": "comenta", "palavra": "QUERO", "palavraFala": 35}}
+ ]},
+ "cores": {"acc": "#2F7CF6"},
+ "legendaEscala": 1.0,
+ "sfx": true
+}

@@ -1,0 +1,31 @@
+{
+ "nome": "Giz no Quadro",
+ "atalho": "/chalkboard",
+ "base": "livre",
+ "animacao100": true,
+ "layouts": [
+  "anim"
+ ],
+ "transicao": "corte",
+ "zoomCortes": 0,
+ "sons": true,
+ "formatos": [
+  "9:16"
+ ],
+ "libs": [
+  "kit"
+ ],
+ "fundo": {
+  "cor": "#24382c"
+ },
+ "legenda": {
+  "fonte": "Kalam",
+  "peso": 700,
+  "tamanho": 66,
+  "cor": "#f4f1e8",
+  "corChave": "#f2d16b",
+  "maiusculas": false,
+  "y": 1309,
+  "palavrasPorVez": 3
+ }
+}

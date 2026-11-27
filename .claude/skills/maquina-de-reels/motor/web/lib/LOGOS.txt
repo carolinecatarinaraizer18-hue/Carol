@@ -1,0 +1,152 @@
+Logos (Simple Icons, CC0) — slug: nome — lista da Máquina de Reels © Igor Henrique · @igao.ia
+99designs: 99designs
+adidas: Adidas
+airbnb: Airbnb
+amd: AMD
+americanexpress: American Express
+android: Android
+anthropic: Anthropic
+apple: Apple
+applemusic: Apple Music
+appstore: App Store
+arduino: Arduino
+asana: Asana
+binance: Binance
+bitbucket: Bitbucket
+bitcoin: Bitcoin
+blender: Blender
+brevo: Brevo
+burgerking: Burger King
+calendly: Calendly
+chatbot: ChatBot
+claude: Claude
+clickup: ClickUp
+cocacola: Coca-Cola
+coinbase: Coinbase
+coursera: Coursera
+css: CSS
+cursor: Cursor
+davinciresolve: DaVinci Resolve
+deepseek: DeepSeek
+deezer: Deezer
+dell: Dell
+discord: Discord
+docker: Docker
+dropbox: Dropbox
+duolingo: Duolingo
+elevenlabs: ElevenLabs
+epicgames: Epic Games
+ethereum: Ethereum
+facebook: Facebook
+figma: Figma
+framer: Framer
+github: GitHub
+gitlab: GitLab
+gmail: Gmail
+google: Google
+googleads: Google Ads
+googleanalytics: Google Analytics
+googlechrome: Google Chrome
+googledocs: Google Docs
+googledrive: Google Drive
+googleforms: Google Forms
+googlegemini: Google Gemini
+googlemaps: Google Maps
+googlemeet: Google Meet
+googleplay: Google Play
+googlesheets: Google Sheets
+hp: HP
+html5: HTML5
+huawei: Huawei
+hubspot: HubSpot
+huggingface: Hugging Face
+icloud: iCloud
+ifood: iFood
+instagram: Instagram
+intel: Intel
+javascript: JavaScript
+jira: Jira
+khanacademy: Khan Academy
+kick: Kick
+lenovo: Lenovo
+lg: LG
+linktree: Linktree
+mailchimp: MailChimp
+make: Make
+mastercard: MasterCard
+mcdonalds: McDonald's
+medium: Medium
+mercadopago: Mercado Pago
+messenger: Messenger
+meta: Meta
+miro: Miro
+mistralai: Mistral AI
+motorola: Motorola
+n8n: n8n
+netflix: Netflix
+nike: Nike
+nodedotjs: Node.js
+notion: Notion
+npm: npm
+nubank: Nubank
+nvidia: NVIDIA
+obsstudio: OBS Studio
+ollama: Ollama
+openjdk: OpenJDK
+paypal: PayPal
+perplexity: Perplexity
+picpay: PicPay
+pinterest: Pinterest
+pix: Pix
+playstation: PlayStation
+python: Python
+quora: Quora
+raspberrypi: Raspberry Pi
+react: React
+reddit: Reddit
+replit: Replit
+revolut: Revolut
+roblox: Roblox
+samsung: Samsung
+shopee: Shopee
+shopify: Shopify
+snapchat: Snapchat
+sony: Sony
+soundcloud: SoundCloud
+spotify: Spotify
+stackoverflow: Stack Overflow
+steam: Steam
+stripe: Stripe
+substack: Substack
+supabase: Supabase
+surveymonkey: SurveyMonkey
+telegram: Telegram
+tesla: Tesla
+threads: Threads
+tiktok: TikTok
+tinder: Tinder
+tradingview: TradingView
+trello: Trello
+tripadvisor: Tripadvisor
+twitch: Twitch
+typeform: Typeform
+typescript: TypeScript
+uber: Uber
+ubereats: Uber Eats
+udemy: Udemy
+unity: Unity
+unrealengine: Unreal Engine
+vercel: Vercel
+visa: Visa
+waze: Waze
+webflow: Webflow
+whatsapp: WhatsApp
+wise: Wise
+wix: Wix
+wordpress: WordPress
+x: X
+xiaomi: Xiaomi
+youtube: YouTube
+youtubeshorts: YouTube Shorts
+zapier: Zapier
+zoom: Zoom

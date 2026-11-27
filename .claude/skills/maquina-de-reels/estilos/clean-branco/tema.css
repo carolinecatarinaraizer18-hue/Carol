@@ -1,0 +1,5 @@
+/* Máquina de Reels © Igor Henrique · @igao.ia — tema Clean Branco */
+:root{--bg:#F6F7F9;--ink:#111827;--muted:#9CA3AF;--acc:#0D99FF;--acc2:#38BDF8;--ok:#16A34A;--bad:#EF4444;--warn:#F59E0B;--hl:#EF4444;
+ --card:#fff;--card-ink:#111827;--card2:#F3F4F6;--line:#E5E7EB;--r:30px;--shadow:0 22px 50px rgba(17,24,39,.10),0 2px 8px rgba(17,24,39,.05);
+ --f-ui:'Inter',sans-serif;--f-display:'Inter Tight',sans-serif;--f-serif:'Instrument Serif',serif;--f-mono:'JetBrains Mono',monospace;--chip:#E0F2FE;--chip-ink:#0369A1;--sel:#0D99FF}
+.mq-t1{letter-spacing:-.035em}

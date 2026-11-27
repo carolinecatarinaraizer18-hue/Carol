@@ -1,0 +1,4 @@
+/* Máquina de Reels © Igor Henrique · @igao.ia — tema do estilo Blocos de Montar (100% animação) */
+:root{--bg:#e9e4da;--ink:#fff;--muted:#9a9aa2;--acc:#d4352b;--acc2:#d4352b;--card:#fff;--card-ink:#16161a;--card2:#f3f4f6;--line:rgba(0,0,0,.1)}
+.lv-leg{line-height:1.05}.lv-leg .mq-w{paint-order:stroke fill}
+.lv-leg{position:relative;box-shadow:0 10px 0 #c99a10,0 22px 34px rgba(60,40,10,.28)}.lv-leg::before{content:"";position:absolute;left:9%;right:9%;top:-20px;height:20px;background:radial-gradient(circle at 50% 100%,#f4c21c 19px,transparent 20px) 0 0/25% 20px repeat-x}

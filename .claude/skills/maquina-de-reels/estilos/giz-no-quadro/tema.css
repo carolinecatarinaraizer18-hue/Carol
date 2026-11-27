@@ -1,0 +1,4 @@
+/* Máquina de Reels © Igor Henrique · @igao.ia — tema do estilo Giz no Quadro (100% animação) */
+:root{--bg:#24382c;--ink:#fff;--muted:#9a9aa2;--acc:#f2d16b;--acc2:#f2d16b;--card:#fff;--card-ink:#16161a;--card2:#f3f4f6;--line:rgba(0,0,0,.1)}
+.lv-leg{line-height:1.05}.lv-leg .mq-w{paint-order:stroke fill}
+.lv-leg{text-shadow:0 0 6px rgba(244,241,232,.35),0 0 1px rgba(244,241,232,.7);letter-spacing:.01em}

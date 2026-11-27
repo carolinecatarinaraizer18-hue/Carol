@@ -1,0 +1,32 @@
+{
+ "nome": "Cinema 3D",
+ "atalho": "/cgimotion",
+ "base": "livre",
+ "animacao100": true,
+ "layouts": [
+  "anim"
+ ],
+ "transicao": "corte",
+ "zoomCortes": 0,
+ "sons": true,
+ "formatos": [
+  "9:16"
+ ],
+ "libs": [
+  "kit",
+  "three"
+ ],
+ "fundo": {
+  "cor": "#0b0907"
+ },
+ "legenda": {
+  "fonte": "Inter",
+  "peso": 500,
+  "tamanho": 46,
+  "cor": "#f4efe6",
+  "corChave": "#e8c27a",
+  "maiusculas": true,
+  "y": 1363,
+  "palavrasPorVez": 3
+ }
+}

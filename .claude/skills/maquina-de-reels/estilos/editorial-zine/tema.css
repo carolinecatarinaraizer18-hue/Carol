@@ -1,0 +1,6 @@
+/* Máquina de Reels © Igor Henrique · @igao.ia — tema Editorial Zine */
+:root{--bg:#EFE6D6;--ink:#141210;--muted:#8A7F70;--acc:#E4572E;--acc2:#F2C230;--ok:#2F7D4F;--bad:#C8341F;--warn:#E09A1A;--hl:#C8341F;
+ --card:#FBF7EF;--card-ink:#141210;--card2:#F1E9DA;--line:#DCD1BE;--r:6px;--shadow:8px 8px 0 #141210;--card-border:3px solid #141210;
+ --f-ui:'Inter Tight',sans-serif;--f-display:'Inter Tight',sans-serif;--f-serif:'Instrument Serif',serif;--f-mono:'JetBrains Mono',monospace;--chip:#141210;--chip-ink:#F3EBDD;--sel:#0D99FF}
+.mq-t1{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.mq-palco .mq-card::before{content:'';position:absolute;left:50%;top:-8px;width:150px;height:40px;margin-left:-75px;background:rgba(242,194,48,.78);transform:rotate(-3deg);z-index:5}

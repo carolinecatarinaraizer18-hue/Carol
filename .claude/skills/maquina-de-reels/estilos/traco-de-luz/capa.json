@@ -1,0 +1,9 @@
+{
+ "fundo": "radial-gradient(ellipse 70% 45% at 50% 40%,#1a1712,#07070a 70%)",
+ "tinta": "#eef2f6",
+ "chave": "color:#ffc85a",
+ "fonte": "600 120px/1.05 'Inter'",
+ "maiusc": false,
+ "icones": "nenhum",
+ "_": "Máquina de Reels © Igor Henrique · @igao.ia — capa do estilo traco-de-luz (use --quadro SEG pra pôr um quadro do vídeo no fundo)"
+}

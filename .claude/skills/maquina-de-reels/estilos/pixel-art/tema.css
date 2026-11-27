@@ -1,0 +1,8 @@
+/* Máquina de Reels © Igor Henrique · @igao.ia — tema Pixel Art */
+:root{--bg:#F4F1E8;--ink:#1B1B1F;--muted:#6B6A73;--acc:#2F6FE4;--acc2:#FFD23F;--ok:#2FA84F;--bad:#E23D3D;--warn:#F2A33A;--hl:#E23D3D;
+ --card:#fff;--card-ink:#1B1B1F;--card2:#EDEAE0;--line:#1B1B1F;--r:0px;--shadow:8px 8px 0 #1B1B1F;--card-border:6px solid #1B1B1F;
+ --f-ui:'VT323',monospace;--f-display:'Press Start 2P',monospace;--f-serif:'VT323',monospace;--f-mono:'VT323',monospace;--chip:#FFD23F;--chip-ink:#1B1B1F;--sel:#2F6FE4;--acc-ink:#fff}
+.mq-txt{font-size:1.25em}
+.mq-t2{font-family:'VT323',monospace;font-weight:400;font-size:1.3em;letter-spacing:0}
+.mq-t1,.mq-num{font-family:'Press Start 2P',monospace;font-weight:400;letter-spacing:0;line-height:1.1}
+#app{image-rendering:pixelated}

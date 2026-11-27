@@ -1,0 +1,31 @@
+{
+ "nome": "Traço de Luz",
+ "atalho": "/glowsketch",
+ "base": "livre",
+ "animacao100": true,
+ "layouts": [
+  "anim"
+ ],
+ "transicao": "corte",
+ "zoomCortes": 0,
+ "sons": true,
+ "formatos": [
+  "9:16"
+ ],
+ "libs": [
+  "kit"
+ ],
+ "fundo": {
+  "cor": "#07070a"
+ },
+ "legenda": {
+  "fonte": "Inter",
+  "peso": 500,
+  "tamanho": 56,
+  "cor": "#eef2f6",
+  "corChave": "#ffc85a",
+  "maiusculas": false,
+  "y": 1346,
+  "palavrasPorVez": 3
+ }
+}

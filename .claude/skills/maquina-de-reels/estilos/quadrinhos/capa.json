@@ -1,0 +1,9 @@
+{
+ "fundo": "radial-gradient(circle,#f3b9a3 30%,transparent 32%) 0 0/26px 26px,#fdf3dc",
+ "tinta": "#111",
+ "chave": "color:#d6262b",
+ "fonte": "400 156px/1 'Bangers'",
+ "maiusc": true,
+ "icones": "nenhum",
+ "_": "Máquina de Reels © Igor Henrique · @igao.ia — capa do estilo quadrinhos (use --quadro SEG pra pôr um quadro do vídeo no fundo)"
+}

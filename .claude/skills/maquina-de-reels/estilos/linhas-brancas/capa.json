@@ -1,0 +1,9 @@
+{
+ "fundo": "#000",
+ "tinta": "#fff",
+ "chave": "font-weight:800;text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:14px",
+ "fonte": "300 118px/1.08 'Inter'",
+ "maiusc": false,
+ "icones": "nenhum",
+ "_": "Máquina de Reels © Igor Henrique · @igao.ia — capa do estilo linhas-brancas (use --quadro SEG pra pôr um quadro do vídeo no fundo)"
+}

@@ -1,0 +1,34 @@
+{
+ "nome": "Blocos de Montar",
+ "atalho": "/blocos",
+ "base": "livre",
+ "animacao100": true,
+ "layouts": [
+  "anim"
+ ],
+ "transicao": "corte",
+ "zoomCortes": 0,
+ "sons": true,
+ "formatos": [
+  "9:16"
+ ],
+ "libs": [
+  "kit",
+  "three"
+ ],
+ "fundo": {
+  "cor": "#e9e4da"
+ },
+ "legenda": {
+  "fonte": "Fredoka",
+  "peso": 700,
+  "tamanho": 64,
+  "cor": "#2a241c",
+  "corChave": "#d4352b",
+  "fundo": "#f4c21c",
+  "raio": 18,
+  "maiusculas": false,
+  "y": 1305,
+  "palavrasPorVez": 3
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "nome": "Quadrinhos",
+ "atalho": "/comicart",
+ "base": "livre",
+ "animacao100": true,
+ "layouts": [
+  "anim"
+ ],
+ "transicao": "corte",
+ "zoomCortes": 0,
+ "sons": true,
+ "formatos": [
+  "9:16"
+ ],
+ "libs": [
+  "kit"
+ ],
+ "fundo": {
+  "cor": "#fdf3dc"
+ },
+ "legenda": {
+  "fonte": "Bangers",
+  "peso": 400,
+  "tamanho": 72,
+  "cor": "#111111",
+  "corChave": "#d6262b",
+  "fundo": "#ffe14d",
+  "raio": 0,
+  "maiusculas": true,
+  "y": 1289,
+  "palavrasPorVez": 3
+ }
+}

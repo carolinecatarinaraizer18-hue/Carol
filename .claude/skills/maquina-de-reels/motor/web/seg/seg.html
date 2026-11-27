@@ -1,0 +1,12 @@
+<!doctype html><html><body><canvas id="c" width="540" height="960"></canvas>
+<!-- Máquina de Reels © Igor Henrique · @igao.ia -->
+<script src="selfie_segmentation.js"></script>
+<script>
+const ss=new SelfieSegmentation({locateFile:f=>f});
+ss.setOptions({modelSelection:0,selfieMode:false});
+let res=null; ss.onResults(r=>{res=r;});
+const c=document.getElementById('c'),x=c.getContext('2d');
+window.run=async(src,w,h)=>{const im=new Image();im.src=src;await im.decode();res=null;await ss.send({image:im});
+ c.width=w;c.height=h;x.clearRect(0,0,w,h);x.drawImage(res.segmentationMask,0,0,w,h);return c.toDataURL('image/png');};
+window.ok=true;
+</script></body></html>

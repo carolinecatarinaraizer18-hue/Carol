@@ -1,0 +1,5 @@
+/* Máquina de Reels © Igor Henrique · @igao.ia — tema Simples */
+:root{--bg:#0E0F12;--ink:#fff;--muted:#A1A1AA;--acc:#FFD400;--acc2:#fff;--card:#fff;--card-ink:#111;--card2:#F4F4F5;--line:#E4E4E7;
+ --f-ui:'Inter',sans-serif;--f-display:'Inter Tight',sans-serif;--sel:#0D99FF;--acc-ink:#111}
+.sp-leg .mq-w{-webkit-text-stroke:10px rgba(10,10,12,.92);paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.55)}
+.sp-leg .mq-w.mq-agora{color:#FFD400}

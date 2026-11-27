@@ -1,0 +1,31 @@
+{
+ "nome": "Ilustração Flat",
+ "atalho": "/flatvector",
+ "base": "livre",
+ "animacao100": true,
+ "layouts": [
+  "anim"
+ ],
+ "transicao": "corte",
+ "zoomCortes": 0,
+ "sons": true,
+ "formatos": [
+  "9:16"
+ ],
+ "libs": [
+  "kit"
+ ],
+ "fundo": {
+  "cor": "#cfe8df"
+ },
+ "legenda": {
+  "fonte": "Montserrat",
+  "peso": 800,
+  "tamanho": 64,
+  "cor": "#fffaf0",
+  "corChave": "#f7cf6b",
+  "maiusculas": false,
+  "y": 1336,
+  "palavrasPorVez": 3
+ }
+}

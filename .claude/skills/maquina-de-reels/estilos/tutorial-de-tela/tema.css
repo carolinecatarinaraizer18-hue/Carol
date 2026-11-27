@@ -1,0 +1,5 @@
+/* Máquina de Reels © Igor Henrique · @igao.ia — tema Tutorial de Tela */
+:root{--bg:#0F1115;--ink:#F3F5F9;--muted:#8B93A3;--acc:#0D99FF;--acc2:#22C55E;--ok:#22C55E;--bad:#EF4444;--warn:#F59E0B;--hl:#EF4444;
+ --card:#1D212A;--card-ink:#F3F5F9;--card2:#262B36;--line:rgba(255,255,255,.1);--r:22px;--shadow:0 20px 50px rgba(0,0,0,.4);
+ --f-ui:'Inter',sans-serif;--f-display:'Inter Tight',sans-serif;--f-serif:'Instrument Serif',serif;--f-mono:'JetBrains Mono',monospace;--chip:#E0F2FE;--chip-ink:#0369A1;--sel:#0D99FF}
+#mq-rig.mq-borda .mq-rig-borda{border:4px solid #0D99FF;border-radius:22px}

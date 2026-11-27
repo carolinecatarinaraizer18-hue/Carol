@@ -1,0 +1,4 @@
+/* Máquina de Reels © Igor Henrique · @igao.ia — tema do estilo Quadrinhos (100% animação) */
+:root{--bg:#fdf3dc;--ink:#fff;--muted:#9a9aa2;--acc:#d6262b;--acc2:#d6262b;--card:#fff;--card-ink:#16161a;--card2:#f3f4f6;--line:rgba(0,0,0,.1)}
+.lv-leg{line-height:1.05}.lv-leg .mq-w{paint-order:stroke fill}
+.lv-leg{border:6px solid #111;box-shadow:10px 10px 0 #111;letter-spacing:.03em}

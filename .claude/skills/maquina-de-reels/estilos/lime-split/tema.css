@@ -1,0 +1,5 @@
+/* Máquina de Reels © Igor Henrique · @igao.ia — tema Lime Split */
+:root{--bg:#0A0C0B;--ink:#F2F5EC;--muted:#7F8A78;--acc:#CDF23A;--acc2:#7EE0A1;--ok:#CDF23A;--bad:#FF5A4E;--warn:#FFC24B;--hl:#CDF23A;
+ --card:#121512;--card-ink:#F2F5EC;--card2:#1A1E19;--line:rgba(205,242,58,.14);--r:22px;--shadow:0 26px 60px rgba(0,0,0,.6);--card-border:1px solid rgba(205,242,58,.16);
+ --f-ui:'Inter',sans-serif;--f-display:'Inter Tight',sans-serif;--f-serif:'Instrument Serif',serif;--f-mono:'JetBrains Mono',monospace;--chip:rgba(205,242,58,.14);--chip-ink:#CDF23A;--sel:#CDF23A;--acc-ink:#0A0C0B}
+.mq-t1{letter-spacing:-.045em}

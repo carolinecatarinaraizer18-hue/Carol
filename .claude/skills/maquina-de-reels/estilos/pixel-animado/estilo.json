@@ -1,0 +1,33 @@
+{
+ "nome": "Pixel Art Animado",
+ "atalho": "/pixelart",
+ "base": "livre",
+ "animacao100": true,
+ "layouts": [
+  "anim"
+ ],
+ "transicao": "corte",
+ "zoomCortes": 0,
+ "sons": true,
+ "formatos": [
+  "9:16"
+ ],
+ "libs": [
+  "kit"
+ ],
+ "fundo": {
+  "cor": "#0f1020"
+ },
+ "legenda": {
+  "fonte": "Silkscreen",
+  "peso": 400,
+  "tamanho": 48,
+  "cor": "#f6f4ec",
+  "corChave": "#ffd75e",
+  "fundo": "#121218",
+  "raio": 0,
+  "maiusculas": true,
+  "y": 1317,
+  "palavrasPorVez": 3
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "fundo": "#EFE6D6",
+ "papel": true,
+ "tinta": "#141210",
+ "chave": "sel",
+ "fonte": "400 168px/0.92 'Instrument Serif'",
+ "italico": true,
+ "maiusc": false,
+ "kicker": "EDIÇÃO Nº 01",
+ "sombraFoto": "drop-shadow(10px 10px 0 #141210)",
+ "icones": "polaroid",
+ "_": "Máquina de Reels © Igor Henrique · @igao.ia — modelo de capa do estilo editorial-zine",
+ "card": "#FBF7EF",
+ "acento": "#E4572E"
+}

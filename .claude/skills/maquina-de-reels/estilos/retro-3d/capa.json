@@ -1,0 +1,10 @@
+{
+ "fundo": "linear-gradient(180deg,#a9c6dd,#c9d6df)",
+ "tinta": "#fff",
+ "chave": "color:#ffd75e",
+ "fonte": "800 128px/1.02 'Inter'",
+ "maiusc": false,
+ "contorno": true,
+ "icones": "nenhum",
+ "_": "Máquina de Reels © Igor Henrique · @igao.ia — capa do estilo retro-3d (use --quadro SEG pra pôr um quadro do vídeo no fundo)"
+}

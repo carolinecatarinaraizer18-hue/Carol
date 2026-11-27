@@ -1,0 +1,12 @@
+{
+ "fundo": "linear-gradient(180deg,#fff,#eef1f5)",
+ "tinta": "#111827",
+ "chave": "color:#0D99FF",
+ "fonte": "800 150px/0.95 'Inter Tight'",
+ "maiusc": false,
+ "card": "#fff",
+ "sombraFoto": "drop-shadow(0 30px 40px rgba(17,24,39,.18))",
+ "icones": "app",
+ "_": "Máquina de Reels © Igor Henrique · @igao.ia — modelo de capa do estilo clean-branco",
+ "acento": "#0D99FF"
+}

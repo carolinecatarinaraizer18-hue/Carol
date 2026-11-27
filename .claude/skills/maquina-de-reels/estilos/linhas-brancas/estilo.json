@@ -1,0 +1,31 @@
+{
+ "nome": "Linhas Brancas",
+ "atalho": "/linhasbrancas",
+ "base": "livre",
+ "animacao100": true,
+ "layouts": [
+  "anim"
+ ],
+ "transicao": "corte",
+ "zoomCortes": 0,
+ "sons": true,
+ "formatos": [
+  "9:16"
+ ],
+ "libs": [
+  "kit"
+ ],
+ "fundo": {
+  "cor": "#000000"
+ },
+ "legenda": {
+  "fonte": "Inter",
+  "peso": 400,
+  "tamanho": 54,
+  "cor": "#ffffff",
+  "corChave": "#ffffff",
+  "maiusculas": false,
+  "y": 1349,
+  "palavrasPorVez": 3
+ }
+}

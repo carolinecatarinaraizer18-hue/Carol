@@ -1,0 +1,4 @@
+/* Máquina de Reels © Igor Henrique · @igao.ia — tema do estilo Pixel Art Animado (100% animação) */
+:root{--bg:#0f1020;--ink:#fff;--muted:#9a9aa2;--acc:#ffd75e;--acc2:#ffd75e;--card:#fff;--card-ink:#16161a;--card2:#f3f4f6;--line:rgba(0,0,0,.1)}
+.lv-leg{line-height:1.05}.lv-leg .mq-w{paint-order:stroke fill}
+.lv-leg{border:6px solid #f6f4ec;-webkit-font-smoothing:none;letter-spacing:0}
