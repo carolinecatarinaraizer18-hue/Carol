@@ -35,5 +35,6 @@ Só a voz do aluno; a tela é 100% animação feita em código (three.js no 3D, 
 | 17 | Retrô 3D | `retro-3d` | `/retro3d` | Cutscene de videogame dos anos 2000: 3D low-poly, texturas pequenas, luz simples, render em baixa resolução ampliado, cores de 15 bits. | `anim` |
 | 18 | Traço de Luz | `traco-de-luz` | `/glowsketch` | Fundo quase preto e o assunto desenhado com linhas pontilhadas luminosas, como um esboço de luz; um único destaque dourado mostra o que importa. | `anim` |
 | 19 | Ilustração Flat | `vetor-flat` | `/flatvector` | Ilustração editorial chapada: formas grandes e limpas, 2–3 tons por objeto, quase sem contorno, paleta curta escolhida pelo assunto. | `anim` |
+| 20 | Animação Premium | `animacao-premium` | `/premium` | Ilustração de livro premium nível "polish": volume, brilho, hachura, materiais reais, câmera que anda pelo mundo, legenda em pílula de vidro escura. | `anim` |
 
 O aluno pode pedir pelo atalho ("faz no /chalkboard"), pelo nome do template ou mandando o `.md` baixado no site.

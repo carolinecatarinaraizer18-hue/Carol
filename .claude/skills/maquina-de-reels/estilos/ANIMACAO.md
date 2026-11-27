@@ -15,6 +15,7 @@ Nesses estilos a tela inteira é animação feita em código, encenando a fala c
 | Cinema 3D | `/cgimotion` | `cinema-3d` | 3D | comercial de cinema, materiais reais e luz de estúdio |
 | Blocos de Montar | `/blocos` | `blocos` | 3D | tudo montado com blocos de brinquedo, peça por peça |
 | Explicador 3D | `/explicador3d` | `explicador-3d` | 3D | 3D macio e didático, corte que mostra como funciona |
+| Animação Premium | `/premium` | `animacao-premium` | 2D | ilustração de livro premium, volume, brilho e materiais reais |
 | Desenho | `/desenho` | `desenho` | 3D | bonecos brancos em palco preto com chão espelhado |
 
 O aluno pode pedir pelo nome, pelo atalho ("/chalkboard: [roteiro]") ou mandar o `.md` do template.

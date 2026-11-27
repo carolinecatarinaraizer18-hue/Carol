@@ -1,0 +1,25 @@
+{
+ "nome": "Animação Premium",
+ "atalho": "/premium",
+ "base": "livre",
+ "animacao100": true,
+ "layouts": ["anim"],
+ "transicao": "corte",
+ "zoomCortes": 0,
+ "sons": true,
+ "formatos": ["9:16"],
+ "libs": ["kit"],
+ "fundo": {"cor": "#dcebf5"},
+ "legenda": {
+  "fonte": "Inter Tight",
+  "peso": 800,
+  "tamanho": 56,
+  "cor": "#ffffff",
+  "corChave": "#ffffff",
+  "fundo": "rgba(12,12,14,.86)",
+  "raio": 999,
+  "maiusculas": false,
+  "y": 1340,
+  "palavrasPorVez": 3
+ }
+}

@@ -7,7 +7,7 @@
 - Cor de destaque:
 - Capa: com foto
 - Foto: 
-- Estilo padrão:
+- Estilo padrão: animacao-premium (template Animação Premium — usar em TODAS as edições, salvo pedido contrário)
 
 <!-- Exemplo preenchido:
 - Nome: Ana Souza
