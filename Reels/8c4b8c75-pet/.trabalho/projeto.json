@@ -1,0 +1,148 @@
+{
+ "versao": "1.0",
+ "entrada": "/root/.claude/uploads/c7aabfbf-f9cb-569c-866e-ebb1dfb38abc/8c4b8c75-Pet.m4a",
+ "nome": "8c4b8c75-pet",
+ "estilo": "animacao-premium",
+ "formato": "9:16",
+ "dur": 67.9,
+ "camN": 0,
+ "camW": 1080,
+ "camH": 1920,
+ "temVideo": false,
+ "rosto": {
+  "x": 0.5,
+  "y": 0.36,
+  "h": 0.22
+ },
+ "cortes": [
+  3.667,
+  5.767,
+  9.867,
+  14.0,
+  17.633,
+  29.267,
+  29.933,
+  36.067,
+  38.1,
+  39.933,
+  43.8,
+  47.733,
+  50.233,
+  53.833,
+  57.6,
+  58.733,
+  60.533,
+  62.0
+ ],
+ "trechos": [
+  [
+   0.0,
+   3.667
+  ],
+  [
+   4.0,
+   6.1
+  ],
+  [
+   6.8,
+   10.9
+  ],
+  [
+   11.167,
+   15.3
+  ],
+  [
+   15.567,
+   19.2
+  ],
+  [
+   19.8,
+   31.433
+  ],
+  [
+   31.633,
+   32.3
+  ],
+  [
+   32.8,
+   38.933
+  ],
+  [
+   39.633,
+   41.667
+  ],
+  [
+   42.2,
+   44.033
+  ],
+  [
+   44.367,
+   48.233
+  ],
+  [
+   48.533,
+   52.467
+  ],
+  [
+   52.667,
+   55.167
+  ],
+  [
+   56.167,
+   59.767
+  ],
+  [
+   60.333,
+   64.1
+  ],
+  [
+   64.7,
+   65.833
+  ],
+  [
+   65.967,
+   67.767
+  ],
+  [
+   67.867,
+   69.333
+  ],
+  [
+   69.867,
+   75.767
+  ]
+ ],
+ "respiro": 0.3,
+ "removidos": [],
+ "plano": {
+  "cenas": [
+   {
+    "de": 0,
+    "modo": "anim",
+    "custom": "filme",
+    "texto": "Você sabia que seu cachorro pode perceber que você está triste? Mesmo antes de você começar a chorar? E o mais impressionante é que ele não precisa que você diga absolutamente nada. Os cachorros conseguem perceber pequenas mudanças na sua expressão facial, no seu tom de voz e até na maneira como você respira esse movimento. Mas não para por aí. As pesquisas mostram que os cães conseguem identificar através do olfato alterações no cheiro da nossa respiração e do nosso suor quando estamos estressados. Ou seja, mesmo quando você tenta esconder que não está bem, seu cachorro pode perceber que alguma coisa está errada. Isso ajuda a explicar por que, em alguns dos seus piores dias, ele simplesmente chega perto, coloca a cabeça no seu colo e fica ali, fazendo companhia. Ele pode não entender o motivo da sua tristeza, mas consegue perceber que você está diferente. Talvez seja por isso que a companhia de um cachorro seja tão especial. Ele não precisa entender os seus problemas para estar ao seu lado. Agora me conta, o seu cachorro também faz isso com você? Já compartilhe esse vídeo? Com alguém que ama animais, segue o nosso perfil e clica no link da bio para entrar no nosso grupo do seu pet favorito."
+   }
+  ]
+ },
+ "chave": [
+  4,
+  17,
+  21,
+  33,
+  55,
+  67,
+  77,
+  84,
+  91,
+  97,
+  108,
+  118,
+  140,
+  147,
+  160,
+  167,
+  178,
+  185,
+  211
+ ]
+}
