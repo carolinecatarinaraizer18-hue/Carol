@@ -1,0 +1,66 @@
+{
+ "versao": "1.0",
+ "entrada": "/root/.claude/uploads/c7aabfbf-f9cb-569c-866e-ebb1dfb38abc/e016e846-AUD-20261130-WA0008.mp3",
+ "nome": "e016e846-aud-20261130-wa0008",
+ "estilo": "animacao-premium",
+ "formato": "9:16",
+ "dur": 89.4,
+ "camN": 0,
+ "camW": 1080,
+ "camH": 1920,
+ "temVideo": false,
+ "rosto": {
+  "x": 0.5,
+  "y": 0.36,
+  "h": 0.22
+ },
+ "cortes": [],
+ "trechos": [
+  [
+   0.0,
+   89.4
+  ]
+ ],
+ "respiro": 0.3,
+ "removidos": [],
+ "plano": {
+  "cenas": [
+   {
+    "de": 0,
+    "modo": "anim",
+    "custom": "filme",
+    "texto": "Você já se perguntou como seu cachorro sabe que você está chegando em casa mesmo antes de você abrir o portão? A explicação é muito mais impressionante do que você imagina. Os cachorros possuem uma audição extremamente sensível e conseguem reconhecer sons específicos, como o motor do seu carro e até o barulho dos seus passos. Mas não é só isso. Eles também possuem uma incrível capacidade de aprender a sua rotina. Se você costuma chegar em casa no mesmo horário, seu cachorro pode associar mudanças na iluminação, sons do ambiente e outros acontecimentos do dia ao momento da sua chegada. Existe até uma hipótese de que os cães consigam usar a diminuição da intensidade do cheiro do dono pela casa como uma espécie de relógio natural, embora isso ainda não esteja comprovado. Agora imagina só! Enquanto você está trabalhando, resolvendo problemas e vivendo sua rotina, seu cachorro pode estar antecipando um dos momentos mais felizes do dia dele. A sua chegada. Para você, voltar para casa pode ser apenas mais uma parte do dia. Para ele, pode ser a melhor de todas. Agora me conta. Seu cachorro também fica maluco de felicidade quando você chega? Se você ama animais, segue nosso perfil e clica no link da bio para entrar no grupo do seu pet favorito. Legenda para o Instagram. Para você, é só mais uma chegada. Para ele, pode ser o melhor momento do dia. Como seu cachorro te recebe quando você chega em casa?"
+   }
+  ]
+ },
+ "chave": [
+  11,
+  20,
+  26,
+  36,
+  42,
+  55,
+  66,
+  68,
+  80,
+  87,
+  93,
+  109,
+  114,
+  126,
+  132,
+  139,
+  140,
+  150,
+  161,
+  172,
+  182,
+  192,
+  199,
+  202,
+  220,
+  227,
+  234,
+  239
+ ]
+}
