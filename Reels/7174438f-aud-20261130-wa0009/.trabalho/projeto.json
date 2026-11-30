@@ -1,0 +1,43 @@
+{
+ "versao": "1.0",
+ "entrada": "/root/.claude/uploads/c7aabfbf-f9cb-569c-866e-ebb1dfb38abc/7174438f-AUD-20261130-WA0009.mp3",
+ "nome": "7174438f-aud-20261130-wa0009",
+ "estilo": "animacao-premium",
+ "formato": "9:16",
+ "dur": 83.3,
+ "camN": 0,
+ "camW": 1080,
+ "camH": 1920,
+ "temVideo": false,
+ "rosto": {
+  "x": 0.5,
+  "y": 0.36,
+  "h": 0.22
+ },
+ "cortes": [
+  73.167
+ ],
+ "trechos": [
+  [
+   0.0,
+   73.167
+  ],
+  [
+   74.8,
+   84.933
+  ]
+ ],
+ "respiro": 0.3,
+ "removidos": [],
+ "plano": {
+  "cenas": [
+   {
+    "de": 0,
+    "modo": "anim",
+    "custom": "filme",
+    "texto": "Você já fez carinho em outro cachorro e percebeu que o seu imediatamente tentou entrar no meio? Será que os cachorros realmente sentem ciúmes? A ciência descobriu algo fascinante sobre isso. Em um experimento, pesquisadores pediram que os donos demonstrassem carinho por um cachorro de brinquedo que parecia real. O resultado foi surpreendente. Muitos cães tentaram empurrar seus donos, tocar no brinquedo ou simplesmente se colocar entre os dois. Esses comportamentos foram mais frequentes quando os donos interagiam com um cachorro de brinquedo do que com outros objetos. Isso sugere que os cães podem apresentar comportamentos semelhantes ao ciúme humano, principalmente quando percebem uma possível ameaça ao vínculo com seus donos. E isso pode acontecer até quando você dá atenção a outro animal ou a uma pessoa da sua família. Mas cuidado, nem todo comportamento possessivo é uma demonstração de amor. É importante ensinar seu cachorro a compartilhar sua atenção de maneira saudável. Agora me conta, aí na sua casa, você pode fazer carinho em outro cachorro ou tem que pedir autorização primeiro? Se você ama animais, já segue nosso perfil e clica no link da bio para entrar no grupo do seu pet favorito, Você não pode fazer carinho em outro cachorro que já começa uma crise de ciúmes? Marque alguém que tem um cachorro ciumento, entre no grupo do seu pet favorito pelo link da bio."
+   }
+  ]
+ },
+ "chave": []
+}
