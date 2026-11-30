@@ -1,0 +1,123 @@
+{
+ "versao": "1.0",
+ "entrada": "/root/.claude/uploads/c7aabfbf-f9cb-569c-866e-ebb1dfb38abc/4eb33eaa-AUD-20261130-WA0007.mp3",
+ "nome": "4eb33eaa-aud-20261130-wa0007",
+ "estilo": "animacao-premium",
+ "formato": "9:16",
+ "dur": 41.933,
+ "camN": 0,
+ "camW": 1080,
+ "camH": 1920,
+ "temVideo": false,
+ "rosto": {
+  "x": 0.5,
+  "y": 0.36,
+  "h": 0.22
+ },
+ "cortes": [
+  5.067,
+  7.933,
+  12.2,
+  15.7,
+  17.1,
+  17.767,
+  21.233,
+  24.233,
+  27.4,
+  30.067,
+  31.033,
+  33.733,
+  35.0,
+  36.0
+ ],
+ "trechos": [
+  [
+   0.0,
+   5.067
+  ],
+  [
+   5.5,
+   8.367
+  ],
+  [
+   8.867,
+   13.133
+  ],
+  [
+   13.6,
+   17.1
+  ],
+  [
+   17.4,
+   18.8
+  ],
+  [
+   19.067,
+   19.733
+  ],
+  [
+   20.167,
+   23.633
+  ],
+  [
+   23.867,
+   26.867
+  ],
+  [
+   27.433,
+   30.6
+  ],
+  [
+   30.867,
+   33.533
+  ],
+  [
+   33.867,
+   34.833
+  ],
+  [
+   35.033,
+   37.733
+  ],
+  [
+   38.167,
+   39.433
+  ],
+  [
+   39.733,
+   40.733
+  ],
+  [
+   40.933,
+   46.867
+  ]
+ ],
+ "respiro": 0.3,
+ "removidos": [],
+ "plano": {
+  "cenas": [
+   {
+    "de": 0,
+    "modo": "anim",
+    "custom": "filme",
+    "texto": "Você já percebeu que seu cachorro te segue pela casa inteira, até quando você vai ao banheiro? Mas o motivo por trás disso pode te surpreender. Os cães são animais sociais e criam vínculos muito fortes com seus humanos. Para eles, estar perto de você pode significar segurança, companhia e carinho. E tem mais. Alguns cães aprendem que seguir o dono pode render atenção, brincadeiras ou até um petisco. Mas atenção, se ele fica desesperado toda vez que você sai de perto, isso pode ser um sinal de ansiedade de separação. Agora me conta, seu cachorro também é sua sombra ou te deixa em paz? Comenta a raça dele aqui! E não esquece, no link da bio você encontra grupos de cães separados por raça para trocar experiências com outros tutores."
+   }
+  ]
+ },
+ "chave": [
+  10,
+  16,
+  25,
+  33,
+  38,
+  46,
+  63,
+  64,
+  74,
+  90,
+  95,
+  112,
+  122,
+  127
+ ]
+}
