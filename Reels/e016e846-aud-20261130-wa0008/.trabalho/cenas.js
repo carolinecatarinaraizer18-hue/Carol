@@ -366,8 +366,8 @@ const FILME = (() => {
         costuma: R(74), horario: R(80), associar: R(84), iluminacao: R(87), sons2: R(88), acontecimentos: R(93), momento: R(97), chegada: R(100), existe: R(101), hipotese: R(104),
         intensidade: R(114), cheiro: R(116), especie: R(123), relogio: R(125), embora: R(127), comprovado: R(132), agora: R(133), trabalhando: R(139), resolvendo: R(140),
         vivendo: R(143), seu: R(146), antecipando: R(150), felizes: R(155), sua: R(159), chegada2: R(161), paraVoce: R(162), paraEle: R(175), melhor: R(180),
-        agora2: R(183), conta2: R(185), maluco: R(190), felicidade: R(192), se2: R(196), segue: R(200), link: R(206), grupo: R(212), legenda: R(217), paraVoce2: R(221),
-        chegada3: R(227), paraEle2: R(228), melhor2: R(233), como2: R(237)
+        agora2: R(183), conta2: R(185), maluco: R(190), felicidade: R(192), se2: R(196), segue: R(200), link: R(206), grupo: R(212), legenda: R(216) + .9, paraVoce2: R(217),
+        chegada3: R(223), paraEle2: R(224), melhor2: R(229), como2: R(233)
       });
       DK = [[T.chegando + .5, T.portao - .2, 260, 640], [T.chegada2 - .2, T.chegada2 + .5, 640, 560]];
       DF = [[0, 1], [T.maluco - .1, 1]];

@@ -1,4 +1,4 @@
-PLANO (animacao-premium, 89.4 s) — estilo 100% animação: 1 cena própria "filme" em .trabalho/cenas.js
+PLANO (animacao-premium, 87.7 s) — estilo 100% animação: 1 cena própria "filme" em .trabalho/cenas.js
   escreva o storyboard frase → ação (estilos/ANIMACAO.md + estilos/animacao-premium/estilo.md e exemplo.js) e mostre ao aluno:
     0.0s  "Você já se perguntou como seu cachorro sabe que você está chegando"
     3.5s  "em casa mesmo antes de você abrir o portão?"
@@ -24,8 +24,7 @@ PLANO (animacao-premium, 89.4 s) — estilo 100% animação: 1 cena própria "fi
    67.8s  "Agora me conta. Seu cachorro também fica maluco de felicidade"
    71.4s  "quando você chega? Se você ama animais,"
    74.4s  "segue nosso perfil e clica no link da bio para entrar no grupo do seu "
-   78.0s  "favorito. Legenda para o Instagram."
-   80.9s  "Para você, é só mais uma chegada."
-   83.1s  "Para ele, pode ser o melhor momento do dia."
-   86.5s  "Como seu cachorro te recebe quando você chega em casa?"
-  destaques na legenda: chegando, portão, impressionante, extremamente, específicos, passos, capacidade, aprender, horário, iluminação, acontecimentos, consigam, intensidade, natural, comprovado, trabalhando, resolvendo, antecipando, chegada, parte, todas, felicidade, animais, perfil, Instagram, chegada, momento, cachorro
+   78.0s  "favorito. Para você, é só mais uma chegada."
+   81.4s  "Para ele, pode ser o melhor momento do dia."
+   84.8s  "Como seu cachorro te recebe quando você chega em casa?"
+  destaques na legenda: chegando, portão, impressionante, extremamente, específicos, passos, capacidade, aprender, horário, iluminação, acontecimentos, consigam, intensidade, natural, comprovado, trabalhando, resolvendo, antecipando, chegada, parte, todas, felicidade, animais, perfil, chegada, momento, cachorro
