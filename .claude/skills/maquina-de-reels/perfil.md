@@ -7,6 +7,7 @@
 - Cor de destaque:
 - Capa: com foto
 - Foto: 
+- Cortes: NENHUM — sempre usar `--sem-cortes` no `novo` (a aluna não quer cortes de fala nem de silêncio)
 - Estilo padrão: animacao-premium (template Animação Premium — usar em TODAS as edições, salvo pedido contrário)
 
 <!-- Exemplo preenchido:

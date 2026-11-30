@@ -1,17 +1,18 @@
-PLANO (animacao-premium, 41.9 s) — estilo 100% animação: 1 cena própria "filme" em .trabalho/cenas.js
+PLANO (animacao-premium, 47.1 s) — estilo 100% animação: 1 cena própria "filme" em .trabalho/cenas.js
   escreva o storyboard frase → ação (estilos/ANIMACAO.md + estilos/animacao-premium/estilo.md e exemplo.js) e mostre ao aluno:
     0.0s  "Você já percebeu que seu cachorro te segue pela casa inteira,"
     3.4s  "até quando você vai ao banheiro?"
-    5.1s  "Mas o motivo por trás disso pode te surpreender."
-    8.0s  "Os cães são animais sociais e criam vínculos muito fortes"
-   11.4s  "com seus humanos. Para eles,"
-   13.1s  "estar perto de você pode significar segurança, companhia e carinho."
-   17.1s  "E tem mais. Alguns cães aprendem que seguir o dono pode render atenção"
-   21.3s  "brincadeiras ou até um petisco."
-   23.1s  "Mas atenção, se ele fica desesperado toda vez que você sai"
-   26.8s  "de perto, isso pode ser um sinal de ansiedade de separação."
-   30.1s  "Agora me conta, seu cachorro também é sua sombra ou te deixa em paz?"
-   33.8s  "Comenta a raça dele aqui! E não esquece,"
-   36.0s  "no link da bio você encontra grupos de cães separados por raça"
-   39.5s  "para trocar experiências com outros tutores."
-  destaques na legenda: inteira, banheiro, surpreender, vínculos, humanos, significar, atenção, brincadeiras, desesperado, separação, cachorro, esquece, separados, experiências
+    5.5s  "Mas o motivo por trás disso pode te surpreender."
+    8.9s  "Os cães são animais sociais e criam vínculos muito fortes com seus"
+   12.7s  "humanos. Para eles,"
+   14.5s  "estar perto de você pode significar segurança,"
+   17.5s  "companhia e carinho. E tem mais."
+   20.2s  "Alguns cães aprendem que seguir o dono pode render atenção,"
+   23.9s  "brincadeiras ou até um petisco."
+   25.8s  "Mas atenção, se ele fica desesperado toda vez"
+   29.4s  "que você sai de perto, isso pode ser um sinal de ansiedade de separaçã"
+   33.9s  "Agora me conta, seu cachorro também é sua sombra ou te deixa em paz?"
+   38.2s  "Comenta a raça dele aqui! E não esquece,"
+   40.9s  "no link da bio você encontra grupos de cães separados por raça"
+   44.4s  "para trocar experiências com outros tutores."
+  destaques na legenda: inteira, banheiro, surpreender, vínculos, humanos, segurança, companhia, atenção, brincadeiras, desesperado, separação, cachorro, esquece, separados, experiências
