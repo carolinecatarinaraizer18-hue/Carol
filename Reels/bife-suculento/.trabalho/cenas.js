@@ -164,27 +164,35 @@ const FILME = (() => {
     if (o.gloss > 0) { X.save(); X.globalAlpha = o.gloss * .8; line([x - w * .25, y - h * .22, x + w * .05, y - h * .3], 7, '#fff4dc'); X.restore(); }
   }
   // fatia (face do corte): rosado por dentro, crosta dourada nas bordas
+  function slicePath(w, h, sd, sc = 1, sy = 1) {
+    return () => { const n = 40; for (let i = 0; i <= n; i++) { const a = i / n * TAU, c = Math.cos(a), s_ = Math.sin(a); const j = i === n ? 0 : (rnd(i * 3.7 + sd) - .5) * .12; const px = Math.sign(c) * Math.pow(Math.abs(c), .55) * w / 2 * sc * (1 + j), py = Math.sign(s_) * Math.pow(Math.abs(s_), .55) * h / 2 * sy * (1 + j * .5); i ? X.lineTo(px, py) : X.moveTo(px, py); } X.closePath(); };
+  }
+  // fatia: tira estreita, borda irregular, crosta marrom-escura selada nas laterais e no topo, miolo rosado só no centro
   function slice(x, y, w, h, rot, o = {}) {
+    const sd = (o.seed || 0) * 13 + 1;
     X.save(); X.translate(x, y); X.rotate(rot);
-    shadow(10, h * .45, w * .9, 14, .45);
-    const rad = Math.min(w, h) * .22, out = () => X.roundRect(-w / 2, -h / 2, w, h, rad);
-    surf(out, -w / 2, -h / 2, w, h, SEAR, { hatch: false, specA: .55, lw: 1 });
-    // crosta grossa nas laterais compridas (lados selados), fina nas pontas
-    const cw = w * .16, ch = h * .06, iw = w - cw * 2, ih = h - ch * 2;
-    X.save(); X.beginPath(); X.roundRect(-iw / 2, -ih / 2, iw, ih, rad * .7); X.fillStyle = '#a77a66'; X.fill();
-    const bw = iw - 8, bh = ih - 8;
-    const g = X.createRadialGradient(0, 0, 4, 0, 0, Math.max(bw, bh) * .6); g.addColorStop(0, '#ffb3b6'); g.addColorStop(.55, '#f27682'); g.addColorStop(1, '#c43c4c');
-    X.beginPath(); X.roundRect(-bw / 2, -bh / 2, bw, bh, rad * .6); X.fillStyle = g; X.fill();
-    X.clip();
-    X.strokeStyle = 'rgba(150,30,50,.22)'; X.lineWidth = 2; for (let k = 0; k < 9; k++) { X.beginPath(); X.moveTo(-bw / 2, -bh / 2 + k * bh / 8); X.quadraticCurveTo(0, -bh / 2 + k * bh / 8 + 10, bw / 2, -bh / 2 + k * bh / 8 + 4); X.stroke(); }
-    X.fillStyle = 'rgba(255,240,225,.5)'; X.beginPath(); X.ellipse(bw * .15, -bh * .2, bw * .12, bh * .05, .4, 0, TAU); X.fill();
-    const j = o.juice || 0;
-    X.globalAlpha = .3 + .5 * j; line([-bw * .25, -bh * .38, -bw * .18, bh * .3], 6, '#ffe6e8'); X.globalAlpha = 1;
+    shadow(10, h * .46, w * .9, 14, .5);
+    // espessura (lado selado visto em 3/4)
+    X.save(); X.translate(9, 7); X.beginPath(); slicePath(w, h, sd)(); X.fillStyle = '#240c03'; X.fill(); X.lineWidth = LW; X.strokeStyle = INK; X.stroke(); X.restore();
+    const out = slicePath(w, h, sd);
+    // crosta
+    X.save(); X.beginPath(); out(); const cg = X.createLinearGradient(-w / 2, 0, w / 2, 0); cg.addColorStop(0, '#2e1004'); cg.addColorStop(.18, '#7a3610'); cg.addColorStop(.5, '#8e4a1c'); cg.addColorStop(.82, '#6a2c0c'); cg.addColorStop(1, '#2a0e03'); X.fillStyle = cg; X.fill(); X.clip();
+    // faixa cinza-marrom e miolo rosado
+    X.beginPath(); slicePath(w, h, sd + 2, .66, .9)(); X.fillStyle = '#9b6b55'; X.fill();
+    X.beginPath(); slicePath(w, h, sd + 4, .44, .8)(); const pg = X.createRadialGradient(0, 0, 2, 0, 0, h * .42); pg.addColorStop(0, '#ff9ea6'); pg.addColorStop(.6, '#ea5f70'); pg.addColorStop(1, '#b93848'); X.fillStyle = pg; X.fill();
+    X.save(); X.clip(); X.strokeStyle = 'rgba(140,24,44,.25)'; X.lineWidth = 1.6; for (let k = 0; k < 10; k++) { X.beginPath(); X.moveTo(-w, -h / 2 + k * h / 9); X.lineTo(w, -h / 2 + k * h / 9 + 8); X.stroke(); } X.restore();
+    // marcas de selagem e grãos na crosta
+    for (let k = 0; k < 7; k++) { const yy = -h / 2 + 12 + k * h / 7; [-1, 1].forEach(d => line([d * w * .5, yy, d * w * .3, yy + 10], 5, 'rgba(20,6,0,.7)')); }
+    for (let k = 0; k < 22; k++) { const d = k % 2 ? 1 : -1, px = d * w * (.36 + rnd(k * 3 + sd) * .12), py = -h / 2 + rnd(k * 7 + sd) * h; X.fillStyle = k % 3 ? 'rgba(40,12,2,.6)' : 'rgba(255,200,110,.65)'; X.beginPath(); X.arc(px, py, 1.5 + rnd(k) * 1.8, 0, TAU); X.fill(); }
+    // brilho da crosta
+    X.globalAlpha = .55; line([-w * .4, -h * .38, -w * .38, h * .1], 4, '#ffd9a0'); X.globalAlpha = 1;
     X.restore();
-    // grãos da crosta
-    X.save(); X.beginPath(); out(); X.clip(); for (let k = 0; k < 16; k++) { const sd = k % 2 ? 1 : -1, px = sd * (w / 2 - cw * .5) + (rnd(k * 3 + (o.seed || 0)) - .5) * cw * .6, py = -h / 2 + rnd(k * 7 + (o.seed || 0)) * h; X.fillStyle = k % 3 ? 'rgba(60,22,4,.55)' : 'rgba(255,214,140,.6)'; X.beginPath(); X.arc(px, py, 2.4, 0, TAU); X.fill(); } X.restore();
-    if (o.gold > 0) { X.save(); X.globalAlpha = o.gold; X.beginPath(); out(); X.lineWidth = 6; X.strokeStyle = '#ffd66e'; X.stroke(); X.restore(); }
-    if (j > 0) for (let k = 0; k < 3; k++) { const dy = -bh * .2 + k * bh * .22 + (k === 1 ? 50 * ((TT * .5 + (o.seed || 0)) % 1) * j : 0), r = (5 + k * 1.5) * Math.min(1, j * 1.5); surf(ell(bw * .12 * (k - 1), dy, r, r * 1.25), -r, dy - r, r * 2, r * 2.5, ['#fff0f0', '#ff8a94', '#b02a3a'], { hatch: false, rim: false, lw: .4, specA: .95, alpha: .85 }); }
+    X.beginPath(); out(); X.lineWidth = LW; X.strokeStyle = INK; X.lineJoin = 'round'; X.stroke();
+    // topo selado (crosta do bife) no alto da fatia
+    X.save(); X.beginPath(); X.ellipse(0, -h / 2 + 6, w * .5, 9, 0, Math.PI, TAU); X.lineWidth = 7; X.strokeStyle = '#3a1404'; X.stroke(); X.restore();
+    if (o.gold > 0) { X.save(); X.globalAlpha = o.gold * .8; X.beginPath(); out(); X.lineWidth = 4; X.strokeStyle = '#ffc860'; X.stroke(); X.restore(); }
+    const j = o.juice || 0;
+    if (j > 0) for (let k = 0; k < 3; k++) { const dy = -h * .18 + k * h * .17 + (k === 1 ? 30 * ((TT * .5 + (o.seed || 0)) % 1) * j : 0), r = (3.5 + k) * Math.min(1, j * 1.5); surf(ell(w * .06 * (k - 1), dy, r, r * 1.3), -r, dy - r, r * 2, r * 2.6, ['#fff0f0', '#ff8a94', '#b02a3a'], { hatch: false, rim: false, lw: .4, specA: .95, alpha: .9 }); }
     X.restore();
   }
   function rosemary(x, y, len, rot, s = 1) {
@@ -321,11 +329,37 @@ const FILME = (() => {
     X.fillStyle = '#1c110a'; X.fillRect(x0, y0, x1 - x0, y1 - y0);
     const dw = 270;
     for (let x = Math.floor(x0 / dw) * dw; x < x1; x += dw) {
-      surf(rr(x + 10, y0 + 22, dw - 20, y1 - y0 - 40, 10), x + 10, y0 + 22, dw - 20, y1 - y0 - 40, WOODD, { spec: false });
-      X.save(); X.beginPath(); X.rect(x + 10, y0 + 22, dw - 20, y1 - y0 - 40); X.clip(); X.strokeStyle = 'rgba(20,8,2,.35)'; X.lineWidth = 2; for (let k = 0; k < 5; k++) { X.beginPath(); for (let yy = y0 + 22; yy < y1; yy += 30) X.lineTo(x + 40 + k * 45 + Math.sin(yy * .02 + k + x) * 7, yy); X.stroke(); } X.restore();
-      X.save(); X.lineWidth = 3; X.strokeStyle = 'rgba(255,200,150,.18)'; X.beginPath(); X.roundRect(x + 40, y0 + 56, dw - 80, y1 - y0 - 110, 8); X.stroke(); X.restore();
-      const hx_ = (x / dw) % 2 ? x + dw - 46 : x + 46;
-      surf(rr(hx_ - 8, y0 + 70, 16, 150, 8), hx_ - 8, y0 + 70, 16, 150, COPPER, { hatch: false, lw: .7, specA: .9 });
+      const c = Math.round(x / dw), dy = y0 + 200;
+      // gaveta
+      surf(rr(x + 10, y0 + 18, dw - 20, 168, 10), x + 10, y0 + 18, dw - 20, 168, WOODD, { spec: false });
+      X.save(); X.lineWidth = 3; X.strokeStyle = 'rgba(255,200,150,.18)'; X.beginPath(); X.roundRect(x + 30, y0 + 38, dw - 60, 128, 8); X.stroke(); X.restore();
+      surf(rr(x + dw / 2 - 60, y0 + 92, 120, 18, 9), x + dw / 2 - 60, y0 + 92, 120, 18, COPPER, { hatch: false, lw: .7, specA: .9 });
+      if (c === 2 || c === 21) {
+        // forno embutido com luz acesa
+        surf(rr(x + 10, dy, dw - 20, 560, 12), x + 10, dy, dw - 20, 560, STEEL, { specA: .3 });
+        surf(rr(x + 30, dy + 20, dw - 60, 22, 11), x + 30, dy + 20, dw - 60, 22, ['#ffffff', '#c4ccd4', '#69727c'], { hatch: false, specA: 1 });
+        X.save(); X.beginPath(); X.roundRect(x + 34, dy + 70, dw - 68, 300, 14); X.clip(); const ig = X.createLinearGradient(0, dy + 70, 0, dy + 370); ig.addColorStop(0, '#3a2418'); ig.addColorStop(1, '#120a06'); X.fillStyle = ig; X.fillRect(x, dy, dw, 400); glow(x + dw / 2, dy + 260, 160, '255,140,50', .35 + .08 * Math.sin(TT * 3 + c)); line([x + 40, dy + 280, x + dw - 40, dy + 280], 4, 'rgba(200,200,210,.5)'); X.globalAlpha = .3; line([x + 60, dy + 350, x + 120, dy + 90], 12, '#ffffff'); X.restore();
+        X.lineWidth = LW; X.strokeStyle = INK; X.beginPath(); X.roundRect(x + 34, dy + 70, dw - 68, 300, 14); X.stroke();
+        [x + 70, x + dw / 2, x + dw - 70].forEach(kx => { surf(ell(kx, dy + 430, 20, 20), kx - 20, dy + 410, 40, 40, STEEL, { hatch: false, specA: .9, lw: .7 }); line([kx, dy + 430, kx, dy + 414], 4, INK); });
+        surf(rr(x + 30, dy + 480, dw - 60, 60, 10), x + 30, dy + 480, dw - 60, 60, DARK, { hatch: false, spec: false, lw: .7 });
+        txt(String(180 + 20 * Math.round(2 + Math.sin(TT * .7))) + '°', x + dw / 2, dy + 510, 30, { fill: '#ff9a50' });
+      } else {
+        surf(rr(x + 10, dy, dw - 20, 1850 - dy - 30, 10), x + 10, dy, dw - 20, 1850 - dy - 30, WOODD, { spec: false });
+        X.save(); X.beginPath(); X.rect(x + 10, dy, dw - 20, 1850 - dy); X.clip(); X.strokeStyle = 'rgba(20,8,2,.35)'; X.lineWidth = 2; for (let k = 0; k < 5; k++) { X.beginPath(); for (let yy = dy; yy < 1850; yy += 30) X.lineTo(x + 40 + k * 45 + Math.sin(yy * .02 + k + x) * 7, yy); X.stroke(); }
+        X.fillStyle = 'rgba(30,14,6,.35)'; X.beginPath(); X.ellipse(x + 90 + (c % 2) * 80, dy + 260 + (c % 3) * 90, 12, 22, 0, 0, TAU); X.fill(); X.restore();
+        X.save(); X.lineWidth = 3; X.strokeStyle = 'rgba(255,200,150,.18)'; X.beginPath(); X.roundRect(x + 36, dy + 34, dw - 72, 1850 - dy - 100, 8); X.stroke(); X.lineWidth = 2; X.strokeStyle = 'rgba(0,0,0,.35)'; X.beginPath(); X.roundRect(x + 40, dy + 38, dw - 72, 1850 - dy - 100, 8); X.stroke(); X.restore();
+        const hx_ = c % 2 ? x + dw - 46 : x + 46;
+        surf(rr(hx_ - 8, dy + 40, 16, 150, 8), hx_ - 8, dy + 40, 16, 150, COPPER, { hatch: false, lw: .7, specA: .9 });
+        // brilho que passa no puxador de cobre
+        const gu = (TT * .45 + c * .37) % 1; if (gu < .3) { const gy = dy + 40 + 150 * gu / .3; glow(hx_, gy, 26, '255,235,200', .8 * Math.sin(gu / .3 * Math.PI)); sparkle(hx_, gy, .35, Math.sin(gu / .3 * Math.PI)); }
+        // pano de prato pendurado no puxador da gaveta
+        if (c % 3 === 1) { X.save(); X.translate(x + dw / 2 - 70, y0 + 100); X.rotate(Math.sin(TT * 1.3 + c) * .02);
+          const pth = () => { X.moveTo(0, 0); X.lineTo(140, 0); X.quadraticCurveTo(148, 160, 138, 330); X.lineTo(4, 336); X.quadraticCurveTo(-8, 160, 0, 0); X.closePath(); };
+          X.fillStyle = 'rgba(0,0,0,.3)'; X.save(); X.translate(8, 10); X.beginPath(); pth(); X.fill(); X.restore();
+          X.save(); X.beginPath(); pth(); X.clip(); X.fillStyle = c % 2 ? '#f4ead8' : '#e9efe2'; X.fillRect(-10, 0, 170, 350); X.fillStyle = c % 2 ? 'rgba(229,57,53,.7)' : 'rgba(60,110,60,.6)'; for (let j = 0; j < 9; j++) { X.fillRect(j * 18 - 6, 0, 8, 350); X.fillRect(-10, j * 40 + 30, 170, 9); } const g = X.createLinearGradient(0, 0, 140, 0); g.addColorStop(0, 'rgba(255,255,255,.3)'); g.addColorStop(1, 'rgba(40,20,10,.35)'); X.fillStyle = g; X.fillRect(-10, 0, 170, 350); X.restore();
+          X.beginPath(); pth(); X.lineWidth = LW; X.strokeStyle = INK; X.lineJoin = 'round'; X.stroke();
+          for (let j = 0; j < 9; j++) line([8 + j * 16, 334, 8 + j * 16, 352], 3, INK); X.restore(); }
+      }
     }
     // rodapé + piso de madeira escura
     X.fillStyle = '#0e0905'; X.fillRect(x0, y1 - 18, x1 - x0, 18);
@@ -823,7 +857,7 @@ const FILME = (() => {
         const s = E.back(p(t, T.fica - .12 + k * .05, .4)); if (s <= 0) continue;
         const x = 372 + k * 70, y = 1000 + k * 6;
         X.save(); X.translate(x, y + 40); X.scale(s, s); X.translate(-x, -y - 40);
-        slice(x, y, 104, 190, .42, { gold: gold * (.55 + .45 * Math.sin(t * 6 + k)), juice, seed: k * .37 });
+        slice(x, y, 72, 196, .42, { gold: gold * (.55 + .45 * Math.sin(t * 6 + k)), juice, seed: k * .37 });
         X.restore();
       }
       // brilho que passa na crosta
@@ -866,12 +900,11 @@ const FILME = (() => {
   function chatBadge(t, x, y) {
     const ic = E.back(p(t, T.grupo - .05, .45)); if (ic <= 0) return;
     X.save(); X.translate(x, y + Math.sin(t * 2) * 8); X.scale(ic * 2, ic * 2); X.rotate(Math.sin(t * 2.2) * .06);
-    shadow(4, 70, 56, 10, .4); surf(ell(0, 0, 62, 62), -62, -62, 124, 124, GREEN, { hatch: false, specA: .7, lw: 1.1 });
+    shadow(0, 72, 56, 10, .4); surf(ell(0, 0, 62, 62), -62, -62, 124, 124, GREEN, { hatch: false, rim: false, specA: .7, lw: 1.1 }); X.save(); X.lineWidth = 3; X.strokeStyle = 'rgba(255,255,255,.35)'; X.beginPath(); X.arc(0, 0, 54, Math.PI * 1.05, Math.PI * 1.6); X.stroke(); X.restore();
     surf(() => { X.moveTo(-32, -22); X.quadraticCurveTo(-32, -36, -16, -36); X.lineTo(16, -36); X.quadraticCurveTo(32, -36, 32, -22); X.lineTo(32, 6); X.quadraticCurveTo(32, 20, 16, 20); X.lineTo(-6, 20); X.lineTo(-24, 36); X.lineTo(-20, 20); X.quadraticCurveTo(-32, 20, -32, 6); X.closePath(); }, -32, -36, 64, 72, ['#ffffff', '#f4fff6', '#cfe9d6'], { hatch: false, rim: false, lw: .7 });
     [-13, 0, 13].forEach((dx, k) => { X.fillStyle = '#1f9d55'; X.beginPath(); X.arc(dx, -8 - 4 * Math.max(0, Math.sin(t * 8 - k)), 5, 0, TAU); X.fill(); });
     const nb = E.back(p(t, T.receitas, .3)); if (nb > 0) { X.save(); X.translate(48, -48); X.scale(nb, nb); surf(ell(0, 0, 22, 22), -22, -22, 44, 44, REDP, { hatch: false, lw: .7 }); txt('+1', 0, 1, 20, { fill: '#ffffff' }); X.restore(); }
     X.restore();
-    for (let k = 0; k < 4; k++) { const u = (t * .5 + k / 4) % 1; X.save(); X.globalAlpha = Math.sin(u * Math.PI) * ic * .8; X.translate(x + (k - 1.5) * 50 + Math.sin(u * 6 + k) * 14, y + 180 - u * 120); X.scale(.5, .5); surf(rr(-40, -24, 80, 48, 20), -40, -24, 80, 48, ['#ffffff', '#f4fff6', '#cfe9d6'], { hatch: false, rim: false, lw: .8 }); X.restore(); }
   }
   function arrowL(x, y, s) { if (s <= 0) return; X.save(); X.translate(x, y); X.scale(-s, s); surf(poly([-50, -16, 10, -16, 10, -40, 56, 0, 10, 40, 10, 16, -50, 16]), -50, -40, 106, 80, ['#ffffff', '#fff3f0', '#e8c9c4'], { hatch: false, lw: 1.1 }); X.restore(); }
   function ctaCard1(t) {
@@ -901,7 +934,7 @@ const FILME = (() => {
     shadow(540, y + 230, 430, 22, .55);
     surf(rr(110, y + 150, 860, 46, 22), 110, y + 150, 860, 46, ['#b9783e', '#8a521e', '#4e2a0c'], { hatch: false, spec: false });
     surf(rr(110, y + 50, 860, 120, 36), 110, y + 50, 860, 120, BOARD, { specA: .3 });
-    for (let k = 0; k < 7; k++) { const s = 1 + .12 * bump(t, T.entra + .1 + k * .06, .35); const x = 290 + k * 82, yy = y + 110 + Math.sin(t * 2 + k) * 2; X.save(); X.translate(x, yy); X.scale(s, s); X.translate(-x, -yy); slice(x, yy, 80, 150, 1.15, { gold: .5 + .3 * Math.sin(t * 4 + k), juice: .6, seed: k * .3 }); X.restore(); }
+    for (let k = 0; k < 7; k++) { const s = 1 + .12 * bump(t, T.entra + .1 + k * .06, .35); const x = 290 + k * 82, yy = y + 110 + Math.sin(t * 2 + k) * 2; X.save(); X.translate(x, yy); X.scale(s, s); X.translate(-x, -yy); slice(x, yy, 58, 150, 1.15, { gold: .5 + .3 * Math.sin(t * 4 + k), juice: .6, seed: k * .3 }); X.restore(); }
     rosemary(170, y + 150, 150, -.3, 1); rosemary(860, y + 140, 130, -2.8, 1);
   }
   function ctaProducts(t) {
