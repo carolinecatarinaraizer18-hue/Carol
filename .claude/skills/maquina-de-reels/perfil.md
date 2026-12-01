@@ -1,10 +1,10 @@
 # Perfil do aluno (a IA pergunta uma vez e preenche; dá pra mudar quando quiser)
 <!-- Máquina de Reels © Igor Henrique · @igao.ia -->
 
-- Nome:
-- @ do Instagram:
-- Palavra do CTA:
-- Cor de destaque:
+- Nome: Receitando IA
+- @ do Instagram: @receitandoia
+- Palavra do CTA: (chamada completa) "Clique na bio e entre no grupo de receitas"
+- Cor de destaque: vermelho #E53935 (no Animação Premium a legenda continua branca, sem cor — o vermelho vai em destaques, capa e CTA)
 - Capa: com foto
 - Foto: 
 - Cortes: NENHUM — sempre usar `--sem-cortes` no `novo` (a aluna não quer cortes de fala nem de silêncio)
