@@ -3,7 +3,7 @@
 
 - Nome: Receitando IA
 - @ do Instagram: @receitandoia
-- Palavra do CTA: (chamada completa) "Clique na bio e entre no grupo de receitas"
+- Palavra do CTA: (chamada completa) "Entra no grupo de receitas no WhatsApp — link na bio" + produtos de cozinha na bio (ver "Final" abaixo)
 - Cor de destaque: vermelho #E53935 (no Animação Premium a legenda continua branca, sem cor — o vermelho vai em destaques, capa e CTA)
 - Capa: com foto
 - Foto: 
@@ -17,7 +17,7 @@
 <!-- Exemplo preenchido:
 - Nome: Ana Souza
 - @ do Instagram: ana.edita
-- Palavra do CTA: QUERO
+- Palavra do CTA: (chamada completa) "Entra no grupo de receitas no WhatsApp — link na bio" + produtos de cozinha na bio (ver "Final" abaixo)
 - Cor de destaque: #22C55E
 - Capa: com foto        (ou: sem foto)
 - Foto: /caminho/da/foto-de-rosto.jpg   (a IA roda "maquina.py avatar <foto>" para o círculo dos cards finais)
