@@ -694,7 +694,7 @@ const FILME = (() => {
   function hand(x, y, s, rot, flip, shine, t) {
     X.save(); X.translate(x, y); X.rotate(rot); X.scale(flip ? -s : s, s);
     // manga dobrada clara (camiseta creme), pele contínua do pulso aos dedos
-    surf(poly([-66, 168, 66, 168, 84, 330, -84, 330]), -84, 168, 168, 162, ['#ffffff', '#f1e9dc', '#c4b294'], { specA: .3 });
+    surf(poly([-66, 168, 66, 168, 100, 940, -100, 940]), -100, 168, 200, 772, ['#ffffff', '#f1e9dc', '#c4b294'], { specA: .3 });
     const G = () => { const g = X.createLinearGradient(-90, -210, 80, 190); g.addColorStop(0, '#ffe6d2'); g.addColorStop(.45, '#f4b994'); g.addColorStop(1, '#bf7350'); return g; };
     const F = [[-46, 118, -.16, -10], [-15, 138, -.04, -4], [16, 132, .05, 5], [44, 106, .17, 11]];
     const fingerPath = (fx, L, a, cx_) => () => { X.moveTo(fx * .8, 20); X.quadraticCurveTo(fx + Math.sin(a) * L * .55, -50 - Math.cos(a) * L * .45, fx + Math.sin(a) * L + cx_, -58 - Math.cos(a) * L); };
@@ -739,17 +739,7 @@ const FILME = (() => {
     X.save(); X.translate(ZC, 0);
     // parede: prateleira com potes e relógio... (fundo da mesa)
     shelf(560, 1000, 430); jar(600, 296, 96, 134, '#4a2210', 'GRANULADO'); jar(730, 316, 90, 114, '#f8de72', 'MANTEIGA'); plant(920, 430, t, .8);
-    // manteigueira
-    shadow(160, 1095, 120, 12, .3);
-    surf(ell(160, 1080, 120, 26), 40, 1054, 240, 52, ['#ffffff', '#e6f5ef', '#9ccab8'], { hatch: false, specA: .7 });
-    const cut = 1 - .3 * p(t, T.manteiga2 - .2, .3);
-    surf(rr(100, 1020, 120 * cut, 54, 8), 100, 1020, 120, 54, BUTTER, { hatch: false, specA: .9 });
-    surf(poly([150, 1002, 320, 960, 324, 972, 156, 1018]), 150, 960, 174, 58, STEEL, { hatch: false, lw: .7 });
-    // tigela de granulado
     const bx = 780, by = 990;
-    shadow(bx, by + 96, 200, 16, .3);
-    surf(ell(bx, by, 170, 40), bx - 170, by - 40, 340, 80, ['#8a5530', '#5a2a12', '#2a1206'], { hatch: false, rim: false, spec: false });
-    X.save(); X.beginPath(); X.ellipse(bx, by, 162, 34, 0, 0, TAU); X.clip(); X.scale(1, .22); sprinkles(bx, by / .22, 165, 110, 21); X.restore();
     // bolinha: enrola → cai na tigela → sai coberta → forminha
     const roll0 = T.enrola - .05, toBowl = p(t, T.passa2 - .05, .35), hop = p(t, T.granulado + .3, .35);
     const coat = E.io(p(t, T.granulado - .25, .5));
@@ -758,6 +748,29 @@ const FILME = (() => {
     if (toBowl > 0) { bxp = lerp(540, bx, toBowl); byp = lerp(700, by - 40, toBowl) - 160 * Math.sin(toBowl * Math.PI); }
     if (toBowl >= 1) { const rl = Math.sin((t - T.passa2 - .3) * 9) * 40 * (1 - p(t, T.granulado + .2, .2)); bxp = bx + rl; byp = by - 40; }
     if (hop > 0) { bxp = lerp(bx, CUPX[2], hop); byp = lerp(by - 40, CUPY - 46, hop) - 180 * Math.sin(hop * Math.PI); }
+    // mãos
+    const showA = E.back(p(t, T.unta - .15, .45)), toRoll = E.io(p(t, T.enrola - .3, .3)), leave = E.i(p(t, T.passa2 - .1, .35));
+    const shine = E.o(p(t, T.unta - .05, .45)) * (.75 + .25 * bump(t, T.manteiga2 - .05, .5));
+    if (showA > 0 && leave < 1) {
+      X.save(); X.beginPath(); X.rect(-600, -1000, 2300, 2000); X.clip();
+      const rollX = t > T.enrola ? Math.sin((t - T.enrola) * 13) * 34 : 0;
+      // mão de baixo (direita)
+      { const x = lerp(760, 590, toRoll) - rollX * toRoll + 600 * leave, y = lerp(620 + 500 * (1 - showA), 832, toRoll) + 300 * leave, r = lerp(.12, -Math.PI / 2, toRoll); hand(x, y, .9, r, false, shine, t); }
+      // mão de cima (esquerda)
+      { const x = lerp(320, 490, toRoll) + rollX * toRoll - 700 * leave, y = lerp(620 + 500 * (1 - showA), 566, toRoll) - 500 * leave, r = lerp(-.12, Math.PI / 2, toRoll); hand(x, y, .9, r, true, shine, t); }
+      if (ballVisible && toBowl <= 0) { brig(bxp, byp, br, { seed: 4, n: 50, coat: 0, noShadow: true }); X.save(); X.globalAlpha = .6; X.strokeStyle = 'rgba(255,220,190,.8)'; X.lineWidth = 4; X.beginPath(); X.ellipse(bxp, byp, br * .7, br * .3, (t - roll0) * 8, 0, Math.PI); X.stroke(); X.restore(); }
+      X.restore();
+    }
+    // manteigueira
+    shadow(160, 1095, 120, 12, .3);
+    surf(ell(160, 1080, 120, 26), 40, 1054, 240, 52, ['#ffffff', '#e6f5ef', '#9ccab8'], { hatch: false, specA: .7 });
+    const cut = 1 - .3 * p(t, T.manteiga2 - .2, .3);
+    surf(rr(100, 1020, 120 * cut, 54, 8), 100, 1020, 120, 54, BUTTER, { hatch: false, specA: .9 });
+    surf(poly([150, 1002, 320, 960, 324, 972, 156, 1018]), 150, 960, 174, 58, STEEL, { hatch: false, lw: .7 });
+    // tigela de granulado
+    shadow(bx, by + 96, 200, 16, .3);
+    surf(ell(bx, by, 170, 40), bx - 170, by - 40, 340, 80, ['#8a5530', '#5a2a12', '#2a1206'], { hatch: false, rim: false, spec: false });
+    X.save(); X.beginPath(); X.ellipse(bx, by, 162, 34, 0, 0, TAU); X.clip(); X.scale(1, .22); sprinkles(bx, by / .22, 165, 110, 21); X.restore();
     // fileira de forminhas
     CUPX.forEach((x, k) => {
       const s = E.back(p(t, T.granulado + .05 + (k > 2 ? k - 1 : k) * .07, .35)); if (s <= 0) return;
@@ -781,17 +794,6 @@ const FILME = (() => {
     surf(() => { X.moveTo(bx - 170, by); X.quadraticCurveTo(bx - 160, by + 110, bx, by + 112); X.quadraticCurveTo(bx + 160, by + 110, bx + 170, by); X.ellipse(bx, by, 170, 40, 0, 0, Math.PI, false); X.closePath(); }, bx - 170, by, 340, 112, ROSE, { specA: .5 });
     X.save(); X.setLineDash([2, 14]); X.lineCap = 'round'; line([bx - 140, by + 50, bx + 140, by + 50], 6, 'rgba(255,255,255,.8)'); X.restore();
     ring(t, bx, by - 30, T.granulado, 40, 200, '#ffe0b0', .5);
-    // mãos
-    const showA = E.back(p(t, T.unta - .15, .45)), toRoll = E.io(p(t, T.enrola - .3, .3)), leave = E.i(p(t, T.passa2 - .1, .35));
-    const shine = E.o(p(t, T.unta - .05, .45)) * (.75 + .25 * bump(t, T.manteiga2 - .05, .5));
-    if (showA > 0 && leave < 1) {
-      const rollX = t > T.enrola ? Math.sin((t - T.enrola) * 13) * 34 : 0;
-      // mão de baixo (direita)
-      { const x = lerp(760, 590, toRoll) - rollX * toRoll + 600 * leave, y = lerp(620 + 500 * (1 - showA), 832, toRoll) + 300 * leave, r = lerp(.12, -Math.PI / 2, toRoll); hand(x, y, .9, r, false, shine, t); }
-      // mão de cima (esquerda)
-      { const x = lerp(320, 490, toRoll) + rollX * toRoll - 700 * leave, y = lerp(620 + 500 * (1 - showA), 566, toRoll) - 500 * leave, r = lerp(-.12, Math.PI / 2, toRoll); hand(x, y, .9, r, true, shine, t); }
-      if (ballVisible && toBowl <= 0) { brig(bxp, byp, br, { seed: 4, n: 50, coat: 0, noShadow: true }); X.save(); X.globalAlpha = .6; X.strokeStyle = 'rgba(255,220,190,.8)'; X.lineWidth = 4; X.beginPath(); X.ellipse(bxp, byp, br * .7, br * .3, (t - roll0) * 8, 0, Math.PI); X.stroke(); X.restore(); }
-    }
     // faíscas: manteiga e bolinha pronta
     for (let k = 0; k < 6; k++) { const u = p(t, T.manteiga2 + k * .06, .6); sparkle(300 + k * 100, 560 + Math.sin(k * 2) * 80, .8 * Math.sin(u * Math.PI)); }
     if (t > T.bolinhas) for (let k = 0; k < 5; k++) { const u = p(t, T.bolinhas + k * .05, .5); sparkle(540 + Math.cos(k * 1.3) * (90 + 60 * u), 700 + Math.sin(k * 1.3) * (80 + 40 * u), .7 * Math.sin(u * Math.PI)); }
@@ -1017,10 +1019,10 @@ const FILME = (() => {
   }
   function pontoStamp(t) {
     const s = p(t, T.ponto2 - .05, .2), out = E.i(p(t, T.isso - .12, .25)); if (s <= 0 || out >= 1) return;
-    const sc = lerp(2.1, 1, E.o(s)) * (1 + .06 * bump(t, T.ponto2 + .15, .25)) * (1 - out);
+    const sc = lerp(1.4, 1, E.o(s)) * (1 + .04 * bump(t, T.ponto2 + .15, .25)) * (1 - out);
     const shv = t < T.ponto2 + .5 ? Math.sin(t * 80) * 6 * (1 - p(t, T.ponto2, .5)) : 0;
-    const x = 540, y = 500;
-    if (s >= 1) { rays(x, y, 170, 330, 16, t * .4, .45 * (1 - out), '255,240,170'); for (let k = 0; k < 12; k++) { const u = p(t, T.ponto2 + .1 + (k % 3) * .05, .5), an = k / 12 * TAU + .2; if (u > 0 && u < 1) line([x + Math.cos(an) * (190 + 110 * u), y + Math.sin(an) * (190 + 110 * u), x + Math.cos(an) * (215 + 160 * u), y + Math.sin(an) * (215 + 160 * u)], 9, '#fff3a0', 1 - u); } }
+    const x = 540, y = 545;
+    if (s >= 1) { rays(x, y, 170, 260, 16, t * .4, .45 * (1 - out), '255,240,170'); for (let k = 0; k < 12; k++) { const u = p(t, T.ponto2 + .1 + (k % 3) * .05, .5), an = k / 12 * TAU + .2; if (u > 0 && u < 1) line([x + Math.cos(an) * (190 + 110 * u), y + Math.sin(an) * (190 + 110 * u), x + Math.cos(an) * (215 + 160 * u), y + Math.sin(an) * (215 + 160 * u)], 9, '#fff3a0', 1 - u); } }
     X.save(); X.translate(x + shv, y); X.rotate(-.12); X.scale(sc, sc);
     shadow(8, 16, 180, 180, .35);
     const sp = () => { for (let i = 0; i <= 52; i++) { const an = i / 52 * TAU, r = i % 2 ? 160 : 174; i ? X.lineTo(Math.cos(an) * r, Math.sin(an) * r) : X.moveTo(Math.cos(an) * r, Math.sin(an) * r); } X.closePath(); };
