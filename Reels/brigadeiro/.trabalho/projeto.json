@@ -22,5 +22,62 @@
   ]
  ],
  "respiro": 0.3,
- "removidos": []
+ "removidos": [],
+ "plano": {
+  "cenas": [
+   {
+    "de": 0,
+    "modo": "anim",
+    "custom": "filme",
+    "texto": "Você tá fazendo brigadeiro errado! E o problema é o ponto. Anota: numa panela, uma lata de leite condensado, uma colher de manteiga e quatro colheres de chocolate em pó cinquenta por cento. Fogo baixo, mexendo sem parar. O segredo: quando você passa a colher e a massa desgruda do fundo da panela, tá no ponto! Isso leva uns dez minutos. Despeja num prato untado e espera esfriar. Unta a mão com manteiga, enrola as bolinhas e passa no granulado. Fica macio, brilhante e derrete na boca! Entra no grupo de receitas no WhatsApp, o link tá na bio. E os produtos de cozinha que eu uso também tão na bio!"
+   }
+  ],
+  "storyboard": [
+   [
+    0.0,
+    "GANCHO: 'VOCÊ TÁ FAZENDO / BRIGADEIRO / ERRADO!' (ERRADO vermelho, carimbo com tremor) sobre prato com brigadeiro duro/rachado e outro mole escorrendo; X vermelho em 'errado'"
+   ],
+   [
+    2.2,
+    "'O PONTO' + alvo vermelho/branco com '?' pulsante; anel em 'ponto'"
+   ],
+   [
+    3.34,
+    "câmera recua ao fogão (azulejo menta, grades de ferro); caderno 'BRIGADEIRO' com lápis em 'Anota'; panela de cobre cai no queimador em 'panela'"
+   ],
+   [
+    5.0,
+    "lata de leite condensado abre e derrama fio grosso brilhante; colher com manteiga solta o tablete que derrete; lata de chocolate em pó + colher medidora 4x com contagem 1-2-3-4; nuvem de pó; selo '50% CACAU'; checks vermelhos no caderno"
+   ],
+   [
+    10.68,
+    "zoom no fogão: botão gira ALTO→BAIXO, chama azul pequena; colher de pau mexe sem parar com setas circulares; massa vira chocolate e borbulha"
+   ],
+   [
+    12.62,
+    "close na panela: 'SEGREDO' com cadeado abrindo e brilho; colher passa abrindo caminho, massa desgruda e mostra o fundo de cobre (etiqueta FUNDO); carimbo verde 'PONTO CERTO ✓' com anel e faíscas"
+   ],
+   [
+    17.3,
+    "timer de cozinha 0→10 MIN; câmera vai à bancada: panela despeja no prato untado (brilho de manteiga); vapor diminui, termômetro desce e floco de gelo em 'esfriar'"
+   ],
+   [
+    20.96,
+    "mesa com papel de parede rosado: mãos untadas brilham; enrolam a bolinha; bolinha cai no granulado e sai coberta; fileira de forminhas"
+   ],
+   [
+    24.36,
+    "pedestal menta: brigadeiro perfeito balança 'macio', brilho especular forte e raios em 'brilhante', mordida com interior macio e gota em 'derrete', corações em 'boca'"
+   ],
+   [
+    26.96,
+    "CTA parede vermelha com poá: card 'Entra no grupo de receitas no WhatsApp' + pílula '👉 link na bio' e seta à direita em 'bio'; celular com chat verde genérico"
+   ],
+   [
+    30.14,
+    "card 'Produtos de cozinha que eu uso → link na bio' + prateleira com panela de cobre, colheres de pau, forminhas; '@receitandoia' digitado com cursor e sublinhado"
+   ]
+  ]
+ },
+ "chave": []
 }
