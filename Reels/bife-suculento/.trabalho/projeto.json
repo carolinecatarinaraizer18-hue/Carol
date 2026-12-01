@@ -22,5 +22,61 @@
   ]
  ],
  "respiro": 0.3,
- "removidos": []
+ "removidos": [],
+ "plano": {
+  "cenas": [
+   {
+    "de": 0,
+    "modo": "anim",
+    "custom": "filme",
+    "texto": "Seu bife fica duro e borrachudo por causa desse erro! Para de colocar a carne gelada na frigideira. Tira da geladeira vinte minutos antes e seca bem com papel toalha. Esquenta a frigideira até sair fumaça, com um fio de óleo. Coloca no máximo três bifes por vez. Se lotar, a carne cozinha e solta água. Sal só na hora de ir pro fogo. Dois minutos de cada lado, e não fica virando! Tira e deixa descansar dois minutos antes de cortar. Fica dourado por fora e suculento por dentro! Entra no grupo de receitas no WhatsApp, o link tá na bio. E os produtos de cozinha que eu uso também tão na bio!"
+   }
+  ],
+  "storyboard": [
+   [
+    0.0,
+    "GANCHO: 'SEU BIFE FICA / DURO?' (DURO? vermelho) sobre prato com bife cinza encolhido; pula em 'fica' e bate na mesa em 'duro' com TOC! (quica como pedra); garfo puxa e ele estica feito borracha em 'borrachudo' e volta; X vermelho + 'O ERRO / É ESSE!' carimbado em 'erro'"
+   ],
+   [
+    3.28,
+    "frigideira de ferro fria desliza na bancada de granito; bife congelado com gelo tremendo e flocos em 'carne'; 'CARNE GELADA' + placa PROIBIDO com tremor em 'gelada'; frigideira balança 'não' em 'frigideira'"
+   ],
+   [
+    5.64,
+    "geladeira inox abre com luz interna; bife sai em arco para a pedra de ardósia em 'geladeira'; relógio de parede 0→20 MIN em 'vinte minutos', gelo derrete e vira umidade; 'SECA BEM!', rolo de papel toalha desenrola em 'papel' e a folha pressiona o bife em 'toalha' (manchas úmidas)"
+   ],
+   [
+    9.44,
+    "fogão com azulejo grafite: chama acende na frigideira de ferro em 'Esquenta', termômetro frio→QUENTE, ar tremendo; fumaça sobe em 'fumaça' + 'ATÉ SAIR FUMAÇA'; garrafa de óleo faz fio dourado brilhante em 'fio de óleo'"
+   ],
+   [
+    12.7,
+    "'MÁX. 1-2-3 POR VEZ': bifes caem um por palavra com chiado; em 'Se lotar' câmera recua: frigideira LOTADA com 6 bifes que ficam cinza em 'cozinha', água sobe em 'solta água' com gotas azuis e X vermelho; frigideira certa com ✓ '3 POR VEZ'"
+   ],
+   [
+    17.44,
+    "close: saleiro sacode e grãos brilhantes caem em 'Sal'; selo 'NA HORA' carimbado em 'hora'; chama aumenta em 'fogo'"
+   ],
+   [
+    19.06,
+    "timer '2 MIN'; espátula entra em 'cada' e vira o bife em arco em 'lado' mostrando crosta dourada com marcas; espátula tenta de novo em 'não' e leva 'NÃO!' com tremor em 'virando'"
+   ],
+   [
+    21.72,
+    "bife voa para a tábua grossa em 'Tira'; vapor + selo de pausa 'DESCANSA' em 'descansar' com anel 2 MIN; faca do chef corta 5 vezes em 'cortar' abrindo fatias rosadas"
+   ],
+   [
+    24.66,
+    "close nas fatias em leque: brilho e faíscas na crosta + 'DOURADO POR FORA' em 'dourado'; alecrim cai em 'fora'; gotas de suco e poça brilhante + 'SUCULENTO POR DENTRO' em 'suculento'; flor de sal em 'dentro'"
+   ],
+   [
+    27.0,
+    "CTA parede vermelha listrada: card 'Entra no grupo de receitas no WhatsApp'; balão de chat verde genérico grande à esquerda e celular à direita; pílula '👉 link na bio' com seta em 'bio'; bancada com tábua e fatias embaixo"
+   ],
+   [
+    30.88,
+    "transição cruzada: card 'Produtos de cozinha que eu uso → link na bio' + barra com faca do chef, pegador e espátula, prateleira com frigideira de ferro e tábua; '@receitandoia' digitado com cursor e sublinhado em 'bio'"
+   ]
+  ]
+ }
 }
