@@ -380,15 +380,30 @@ const FILME = (() => {
     // o caminho da colher (massa desgruda e mostra o fundo)
     const hu = E.io(p(t, T.passa - .05, T.desgruda - T.passa + .25));
     if (hu > 0 && t < T.despeja) {
-      const pts = trailPts(sy), n = Math.max(1, Math.round(hu * 40)), open = (1 - .15 * E.io(p(t, T.isso, 1.2))) * (.4 + .3 * PRY / 100);
-      const path = () => { X.beginPath(); X.moveTo(pts[0][0], pts[0][1]); for (let k = 1; k <= n; k++) X.lineTo(pts[k][0], pts[k][1]); };
+      const pts = trailPts(sy), n = Math.max(1, Math.ceil(hu * 40)), hk = hu * 40 + 8 * p(t, T.desgruda + .15, .6);
+      const W = 64 * (PRY / 100) * (1 - .12 * E.io(p(t, T.isso, 1.2)));
+      const ws = []; for (let k = 0; k <= n; k++) ws.push(W * E.o(cl((hk - k) / 7)) * E.o(cl((k + 1) / 4)) * (1 + .16 * (rnd(k * 3.7) - .5)));
+      const top = k => pts[k][1] - ws[k] * .44, bot = k => pts[k][1] + ws[k] * .3;
+      const groove = () => { X.beginPath(); X.moveTo(pts[0][0], top(0)); for (let k = 1; k <= n; k++) X.lineTo(pts[k][0], top(k)); for (let k = n; k >= 0; k--) X.lineTo(pts[k][0], bot(k)); X.closePath(); };
+      const edge = (f) => { X.beginPath(); X.moveTo(pts[0][0], f(0)); for (let k = 1; k <= n; k++) X.lineTo(pts[k][0], f(k)); };
       X.save(); X.lineCap = 'round'; X.lineJoin = 'round';
-      path(); X.lineWidth = 92 * open; X.strokeStyle = mix(c, '#000000', .35); X.stroke();
-      path(); X.lineWidth = 74 * open; X.strokeStyle = INK; X.stroke();
-      path(); X.lineWidth = 66 * open; X.strokeStyle = '#c9773f'; X.stroke();
-      path(); X.lineWidth = 34 * open; X.strokeStyle = '#e9a06a'; X.stroke();
-      X.translate(-6, -8); path(); X.lineWidth = 10; X.strokeStyle = 'rgba(255,236,214,.9)'; X.stroke(); X.translate(6, 8);
-      X.translate(0, -42 * open); path(); X.lineWidth = 8; X.strokeStyle = 'rgba(255,225,200,.5)'; X.stroke();
+      groove(); X.fillStyle = '#b2612d'; X.fill();
+      X.save(); groove(); X.clip();
+      for (let k = 0; k < 6; k++) { const q = pts[Math.min(n, 4 + k * 6)]; if (!q) break; line([q[0] - 30, q[1] - 2, q[0] + 26, q[1] - 4], 3, 'rgba(255,205,160,.28)'); }
+      edge(top); X.lineWidth = W * .55; X.strokeStyle = 'rgba(28,9,2,.38)'; X.stroke();
+      edge(top); X.lineWidth = W * .26; X.strokeStyle = 'rgba(28,9,2,.55)'; X.stroke();
+      edge(bot); X.lineWidth = W * .14; X.strokeStyle = 'rgba(28,9,2,.3)'; X.stroke();
+      X.restore();
+      edge(top); X.lineWidth = LW * .9; X.strokeStyle = INK; X.stroke();
+      edge(bot); X.lineWidth = LW * .6; X.strokeStyle = 'rgba(30,22,18,.7)'; X.stroke();
+      // dobras de massa irregulares nas bordas
+      const lip = mix(c, '#ffffff', .12);
+      const ridge = (f, dy, wf) => { X.beginPath(); for (let k = 0; k <= n; k++) { const yy = f(k) + dy * ws[k] + Math.sin(k * 1.9) * ws[k] * .03; k ? X.lineTo(pts[k][0], yy) : X.moveTo(pts[k][0], yy); } };
+      [[top, -.06, .2], [bot, .06, .16]].forEach(([f, dy, wf]) => {
+        ridge(f, dy + .03, wf); X.lineWidth = W * wf + 4; X.strokeStyle = 'rgba(25,8,2,.35)'; X.stroke();
+        ridge(f, dy, wf); X.lineWidth = W * wf; X.strokeStyle = lip; X.stroke();
+        ridge(f, dy - wf * .35, wf); X.lineWidth = Math.max(2, W * wf * .22); X.strokeStyle = 'rgba(255,232,210,.5)'; X.stroke(); });
+      for (let k = 3; k < n; k += 7) { const w = ws[k]; if (w < 8) continue; const x = pts[k][0] + (rnd(k) - .5) * 10, yy = top(k) - w * .1; X.fillStyle = lip; X.beginPath(); X.ellipse(x, yy, w * .22, w * .1, 0, 0, TAU); X.fill(); X.strokeStyle = 'rgba(255,232,210,.5)'; X.lineWidth = 3; X.beginPath(); X.ellipse(x, yy, w * .16, w * .06, 0, Math.PI * 1.15, Math.PI * 1.8); X.stroke(); }
       X.restore();
       const sh = p(t, T.fundo - .05, .6); if (sh > 0 && sh < 1) { const k = Math.round(sh * 40); sparkle(pts[k][0], pts[k][1] - 4, .9 * Math.sin(sh * Math.PI)); }
     }
@@ -669,8 +684,8 @@ const FILME = (() => {
       X.lineWidth = 3; X.strokeStyle = INK; X.beginPath(); X.roundRect(-12, -170, 24, 290, 12); X.stroke();
       surf(ell(0, 160, 46, 46), -46, 114, 92, 92, tri(mix('#E53935', '#3b8be0', cool)), { hatch: false, specA: .9 });
       X.restore();
-      const sf = E.back(p(t, T.esfriar - .05, .4)) * (1 - tout); snowflake(820 + 400 * tout, 420, 44 * sf, sf > 0 ? 1 : 0);
-      ring(t, 820, 420, T.esfriar, 20, 140, '#bfe3ff', .6);
+      const sf = E.back(p(t, T.esfriar - .08, .35)) * (1 - tout); if (sf > 0) { const fx = 700 + 400 * tout, fy = 720; glow(fx, fy, 110 * sf, '170,215,255', .8); surf(ell(fx, fy, 62 * sf, 62 * sf), fx - 62, fy - 62, 124, 124, ['#eaf6ff', '#a9d6ff', '#5c9fe0'], { hatch: false, specA: .7 }); X.save(); X.translate(fx, fy); X.rotate(t * .8); X.translate(-fx, -fy); snowflake(fx, fy, 44 * sf, 1); X.restore(); }
+      ring(t, 700, 720, T.esfriar, 40, 170, '#bfe3ff', .6);
     }
     X.restore();
   }
@@ -678,22 +693,44 @@ const FILME = (() => {
   // ---------- 6. mãos untadas enrolando (mesa, origem ZC) ----------
   function hand(x, y, s, rot, flip, shine, t) {
     X.save(); X.translate(x, y); X.rotate(rot); X.scale(flip ? -s : s, s);
-    // manga com costura
-    surf(poly([-62, 120, 62, 120, 80, 290, -80, 290]), -80, 120, 160, 170, ROSE, { specA: .3 });
-    X.save(); X.setLineDash([10, 8]); line([-60, 150, 60, 150], 3, 'rgba(255,255,255,.85)'); X.restore();
-    surf(rr(-48, 46, 96, 90, 30), -48, 46, 96, 90, SKIN, { hatch: false, spec: false, lw: .9 });
-    surf(rr(-66, 112, 132, 26, 12), -66, 112, 132, 26, ['#ffffff', '#f6c7d3', '#c97089'], { hatch: false, spec: false, lw: .8 });
-    const F = [[-48, -58, 29, 118, -.12], [-16, -66, 31, 138, -.03], [17, -64, 31, 132, .05], [47, -54, 27, 106, .15]];
-    F.forEach(([fx, fy, w, L, a]) => { X.save(); X.translate(fx, fy); X.rotate(a); surf(rr(-w / 2, -L, w, L + 34, w / 2), -w / 2, -L, w, L + 34, SKIN, { hatch: false, specA: .35, lw: .9 });
-      X.fillStyle = 'rgba(255,236,232,.95)'; X.beginPath(); X.ellipse(0, -L + 15, w * .3, w * .36, 0, 0, TAU); X.fill(); X.lineWidth = 2; X.strokeStyle = 'rgba(150,80,60,.6)'; X.stroke();
-      line([-w * .28, -L * .45, w * .28, -L * .45], 2.5, 'rgba(160,90,60,.45)'); line([-w * .25, -L * .18, w * .25, -L * .18], 2.5, 'rgba(160,90,60,.35)'); X.restore(); });
-    X.save(); X.translate(-62, 18); X.rotate(-.95); surf(rr(-17, -100, 34, 118, 17), -17, -100, 34, 118, SKIN, { hatch: false, specA: .35, lw: .9 }); X.fillStyle = 'rgba(255,236,232,.95)'; X.beginPath(); X.ellipse(0, -80, 10, 12, 0, 0, TAU); X.fill(); X.lineWidth = 2; X.strokeStyle = 'rgba(150,80,60,.6)'; X.stroke(); X.restore();
-    const palm = () => { X.moveTo(-66, -62); X.quadraticCurveTo(0, -80, 64, -58); X.quadraticCurveTo(80, 10, 54, 76); X.quadraticCurveTo(0, 94, -52, 76); X.quadraticCurveTo(-84, 0, -66, -62); X.closePath(); };
-    surf(palm, -84, -80, 164, 174, SKIN, { specA: .3 });
-    X.save(); X.lineCap = 'round'; X.strokeStyle = 'rgba(160,90,60,.5)'; X.lineWidth = 3; X.beginPath(); X.moveTo(-50, -30); X.quadraticCurveTo(0, -42, 52, -34); X.moveTo(-50, -4); X.quadraticCurveTo(-10, -12, 34, 8); X.moveTo(-34, 10); X.quadraticCurveTo(-26, 46, -8, 70); X.stroke(); X.restore();
-    // bochecha rosada da palma
-    glow(0, 30, 70, '255,140,140', .18);
-    if (shine > 0) { X.save(); X.globalAlpha = shine; X.beginPath(); palm(); X.clip(); X.fillStyle = 'rgba(255,240,170,.35)'; X.fillRect(-100, -100, 200, 210); X.strokeStyle = 'rgba(255,255,255,.9)'; X.lineCap = 'round'; X.lineWidth = 10; X.beginPath(); X.moveTo(-50, 50); X.quadraticCurveTo(-60, -20, -20, -60); X.stroke(); X.lineWidth = 5; X.beginPath(); X.moveTo(20, 60); X.quadraticCurveTo(50, 20, 50, -30); X.stroke(); X.restore(); }
+    // manga dobrada clara (camiseta creme), pele contínua do pulso aos dedos
+    surf(poly([-66, 168, 66, 168, 84, 330, -84, 330]), -84, 168, 168, 162, ['#ffffff', '#f1e9dc', '#c4b294'], { specA: .3 });
+    const G = () => { const g = X.createLinearGradient(-90, -210, 80, 190); g.addColorStop(0, '#ffe6d2'); g.addColorStop(.45, '#f4b994'); g.addColorStop(1, '#bf7350'); return g; };
+    const F = [[-46, 118, -.16, -10], [-15, 138, -.04, -4], [16, 132, .05, 5], [44, 106, .17, 11]];
+    const fingerPath = (fx, L, a, cx_) => () => { X.moveTo(fx * .8, 20); X.quadraticCurveTo(fx + Math.sin(a) * L * .55, -50 - Math.cos(a) * L * .45, fx + Math.sin(a) * L + cx_, -58 - Math.cos(a) * L); };
+    const thumb = () => { X.moveTo(-34, 50); X.quadraticCurveTo(-92, 10, -104, -58); };
+    const curl = Math.sin(t * 2.3) * 2;
+    // 1) contorno de tinta dos dedos
+    X.save(); X.lineCap = 'round'; X.lineJoin = 'round';
+    F.forEach(([fx, L, a, cx_], k) => { X.beginPath(); fingerPath(fx, L, a, cx_ + curl)(); X.lineWidth = (k === 3 ? 26 : 30) + LW * 2; X.strokeStyle = INK; X.stroke(); });
+    X.beginPath(); thumb(); X.lineWidth = 34 + LW * 2; X.strokeStyle = INK; X.stroke();
+    X.restore();
+    // 2) palma + pulso numa peça só
+    const palm = () => { X.moveTo(-64, -50); X.quadraticCurveTo(0, -74, 64, -48); X.quadraticCurveTo(82, 20, 56, 84); X.quadraticCurveTo(46, 120, 46, 176); X.lineTo(-46, 176); X.quadraticCurveTo(-46, 120, -58, 86); X.quadraticCurveTo(-86, 10, -64, -50); X.closePath(); };
+    X.beginPath(); palm(); X.fillStyle = G(); X.fill();
+    X.save(); X.beginPath(); palm(); X.clip(); X.save(); X.beginPath(); X.rect(20, -80, 90, 270); X.clip(); X.strokeStyle = 'rgba(120,50,30,.12)'; X.lineWidth = 1.6; X.beginPath(); for (let k = -200; k < 200; k += 9) { X.moveTo(k, 190); X.lineTo(k + 160, -80); } X.stroke(); X.restore();
+    X.translate(-4, -4); X.beginPath(); palm(); X.lineWidth = 8; X.strokeStyle = 'rgba(255,214,170,.5)'; X.stroke(); X.restore();
+    X.beginPath(); palm(); X.lineWidth = LW * .95; X.strokeStyle = INK; X.lineJoin = 'round'; X.stroke();
+    // 3) pele dos dedos por cima (cobre a junção: mão contínua)
+    X.save(); X.lineCap = 'round'; X.lineJoin = 'round'; X.strokeStyle = G();
+    F.forEach(([fx, L, a, cx_], k) => { X.beginPath(); fingerPath(fx, L, a, cx_ + curl)(); X.lineWidth = k === 3 ? 26 : 30; X.strokeStyle = G(); X.stroke();
+      X.save(); X.translate(-5, 0); X.beginPath(); fingerPath(fx, L * .92, a, cx_ + curl)(); X.lineWidth = 6; X.strokeStyle = 'rgba(255,240,228,.55)'; X.stroke(); X.restore();
+      const tx = fx + Math.sin(a) * L + cx_ + curl, ty = -58 - Math.cos(a) * L;
+      X.save(); X.translate(tx, ty + 10); X.rotate(a + (cx_ + curl) / L); X.fillStyle = 'rgba(255,232,226,.95)'; X.beginPath(); X.ellipse(0, 0, 8.5, 11, 0, 0, TAU); X.fill(); X.lineWidth = 2; X.strokeStyle = 'rgba(150,80,60,.7)'; X.stroke(); X.fillStyle = 'rgba(255,255,255,.8)'; X.beginPath(); X.ellipse(-2, -3, 3, 4, 0, 0, TAU); X.fill(); X.restore();
+      // dobras das falanges
+      [.45, .72].forEach(q => { const px = fx + Math.sin(a) * L * q + (cx_ + curl) * q * q, py = -58 - Math.cos(a) * L * q + 40 * (1 - q); line([px - 9, py, px + 9, py - 1], 2.5, 'rgba(150,80,55,.45)'); }); });
+    X.beginPath(); thumb(); X.lineWidth = 34; X.strokeStyle = G(); X.stroke();
+    X.save(); X.translate(-104, -50); X.rotate(-.5); X.fillStyle = 'rgba(255,232,226,.95)'; X.beginPath(); X.ellipse(0, 0, 9, 12, 0, 0, TAU); X.fill(); X.lineWidth = 2; X.strokeStyle = 'rgba(150,80,60,.7)'; X.stroke(); X.restore();
+    X.restore();
+    // linhas da palma, bochecha rosada
+    X.save(); X.lineCap = 'round'; X.strokeStyle = 'rgba(160,85,55,.5)'; X.lineWidth = 3; X.beginPath(); X.moveTo(-48, -20); X.quadraticCurveTo(0, -34, 54, -24); X.moveTo(-50, 8); X.quadraticCurveTo(-10, 0, 34, 22); X.moveTo(-30, 22); X.quadraticCurveTo(-22, 60, -6, 88); X.stroke(); X.restore();
+    glow(10, 40, 70, '255,130,130', .16);
+    // manga dobrada (barra virada)
+    surf(rr(-74, 160, 148, 40, 18), -74, 160, 148, 40, ['#ffffff', '#fbf6ee', '#d8ccb6'], { hatch: false, spec: false, lw: .9 });
+    X.save(); X.setLineDash([8, 7]); line([-60, 182, 60, 182], 3, 'rgba(150,120,90,.7)'); X.restore();
+    // brilho de manteiga
+    if (shine > 0) { X.save(); X.globalAlpha = shine; X.beginPath(); palm(); X.clip(); X.fillStyle = 'rgba(255,236,150,.32)'; X.fillRect(-100, -100, 200, 290); X.strokeStyle = 'rgba(255,255,255,.95)'; X.lineCap = 'round'; X.lineWidth = 11; X.beginPath(); X.moveTo(-44, 60); X.quadraticCurveTo(-54, -10, -18, -46); X.stroke(); X.lineWidth = 5; X.beginPath(); X.moveTo(22, 64); X.quadraticCurveTo(48, 24, 46, -24); X.stroke(); X.restore();
+      X.save(); X.globalAlpha = shine * .8; F.forEach(([fx, L, a]) => { const px = fx + Math.sin(a) * L * .6 - 6, py = -58 - Math.cos(a) * L * .6 + 16; line([px, py + 16, px + 2, py - 16], 5, '#ffffff'); }); X.restore(); }
     X.restore();
   }
   const CUPX = [200, 370, 540, 710, 880], CUPY = 1180;
@@ -746,13 +783,13 @@ const FILME = (() => {
     ring(t, bx, by - 30, T.granulado, 40, 200, '#ffe0b0', .5);
     // mãos
     const showA = E.back(p(t, T.unta - .15, .45)), toRoll = E.io(p(t, T.enrola - .3, .3)), leave = E.i(p(t, T.passa2 - .1, .35));
-    const shine = E.o(p(t, T.manteiga2 - .1, .5));
+    const shine = E.o(p(t, T.unta - .05, .45)) * (.75 + .25 * bump(t, T.manteiga2 - .05, .5));
     if (showA > 0 && leave < 1) {
       const rollX = t > T.enrola ? Math.sin((t - T.enrola) * 13) * 34 : 0;
       // mão de baixo (direita)
-      { const x = lerp(760, 590, toRoll) - rollX * toRoll + 600 * leave, y = lerp(700 + 500 * (1 - showA), 832, toRoll) + 300 * leave, r = lerp(.12, -Math.PI / 2, toRoll); hand(x, y, .9, r, false, shine, t); }
+      { const x = lerp(760, 590, toRoll) - rollX * toRoll + 600 * leave, y = lerp(620 + 500 * (1 - showA), 832, toRoll) + 300 * leave, r = lerp(.12, -Math.PI / 2, toRoll); hand(x, y, .9, r, false, shine, t); }
       // mão de cima (esquerda)
-      { const x = lerp(320, 490, toRoll) + rollX * toRoll - 700 * leave, y = lerp(700 + 500 * (1 - showA), 566, toRoll) - 500 * leave, r = lerp(-.12, Math.PI / 2, toRoll); hand(x, y, .9, r, true, shine, t); }
+      { const x = lerp(320, 490, toRoll) + rollX * toRoll - 700 * leave, y = lerp(620 + 500 * (1 - showA), 566, toRoll) - 500 * leave, r = lerp(-.12, Math.PI / 2, toRoll); hand(x, y, .9, r, true, shine, t); }
       if (ballVisible && toBowl <= 0) { brig(bxp, byp, br, { seed: 4, n: 50, coat: 0, noShadow: true }); X.save(); X.globalAlpha = .6; X.strokeStyle = 'rgba(255,220,190,.8)'; X.lineWidth = 4; X.beginPath(); X.ellipse(bxp, byp, br * .7, br * .3, (t - roll0) * 8, 0, Math.PI); X.stroke(); X.restore(); }
     }
     // faíscas: manteiga e bolinha pronta
@@ -858,10 +895,10 @@ const FILME = (() => {
     X.save(); X.translate(540, 500); X.rotate(-.02 + Math.sin(t * 1.2) * .006); X.scale(a, a); X.translate(-540, -500);
     X.fillStyle = 'rgba(60,8,8,.3)'; X.beginPath(); X.roundRect(102, 342, 880, 360, 34); X.fill();
     surf(rr(90, 330, 880, 360, 34), 90, 330, 880, 360, CREAM, { specA: .35 });
-    const L = [['Entra no grupo de receitas', 400, 54, INK, T.entra], ['no WhatsApp', 482, 84, RED, T.whats]];
-    L.forEach(([s, y, sz, c, t0]) => { const u = E.o(p(t, t0 - .05, .3)); if (u <= 0) return; X.save(); X.globalAlpha *= u; X.translate(0, 20 * (1 - u)); txt(s, 530, y, sz, { fill: c, maxW: 800 }); X.restore(); });
-    const pa = E.back(p(t, T.link - .05, .4)), pul = 1 + .08 * bump(t, T.bio, .3);
-    if (pa > 0) { X.save(); X.translate(470, 600); X.scale(pa * pul, pa * pul); surf(rr(-220, -46, 440, 92, 46), -220, -46, 440, 92, REDP, { hatch: false, lw: 1 }); txt('👉 link na bio', 0, 2, 46, { fill: '#ffffff', maxW: 390 }); X.restore(); }
+    txt('Entra no grupo de receitas', 530, 400, 54, { fill: INK, maxW: 800 });
+    { const u = E.o(p(t, T.whats - .05, .25)), b = 1 + .08 * bump(t, T.whats - .02, .3); X.save(); X.translate(530, 482); X.scale(b, b); X.globalAlpha *= .22 + .78 * u; txt('no WhatsApp', 0, 0, 84, { fill: mix('#9a8a80', RED, u), maxW: 800 }); X.restore(); }
+    const pa = E.o(p(t, T.link - .05, .3)), pul = 1 + .08 * bump(t, T.bio, .3) + .1 * bump(t, T.link - .05, .3);
+    { X.save(); X.translate(470, 600); X.scale(pul, pul); X.globalAlpha *= .25 + .75 * pa; surf(rr(-220, -46, 440, 92, 46), -220, -46, 440, 92, pa > .5 ? REDP : ['#d8c8c0', '#b8a49a', '#8a766c'], { hatch: false, lw: 1 }); txt('👉 link na bio', 0, 2, 46, { fill: '#ffffff', maxW: 390 }); X.restore(); }
     const ar = E.back(p(t, T.bio - .08, .35)); arrowR(790 + 10 * Math.abs(Math.sin(t * 6)), 590, ar * .8, -.55);
     if (t > T.bio) ring(t, 800, 585, T.bio, 20, 90, '#E53935', .5);
     X.restore();
@@ -879,7 +916,7 @@ const FILME = (() => {
   }
   function ctaShelf(t) {
     const a0 = T.produtos;
-    const card = E.back(p(t, a0 - .05, .45));
+    const card = 1 + .05 * bump(t, a0, .3);
     X.save(); X.translate(540, 430); X.scale(card, card); X.rotate(.015); X.translate(-540, -430);
     X.fillStyle = 'rgba(60,8,8,.3)'; X.beginPath(); X.roundRect(102, 342, 880, 190, 30); X.fill();
     surf(rr(90, 330, 880, 190, 30), 90, 330, 880, 190, CREAM, { specA: .35 });
@@ -889,8 +926,8 @@ const FILME = (() => {
     // prateleira de madeira com utensílios
     shelf(110, 970, 930);
     const pop = (x, t0, draw) => { const s = E.back(p(t, t0 - .05, .45)); if (s <= 0) return; const wob = .05 * Math.sin(t * 2 + x) * Math.exp(-(t - t0) * 0) * .4 + .25 * Math.exp(-(t - t0) * 3) * Math.sin((t - t0) * 9); X.save(); X.translate(x, 930); X.scale(s, s); X.rotate(wob * .4); draw(); X.restore(); };
-    pop(270, a0, () => { shadow(0, 2, 170, 12, .3); X.save(); X.translate(-270, -930); potGeneric(270, 790, 150, 46, 120, () => { X.fillStyle = '#5e2c14'; X.fillRect(100, 740, 340, 140); X.save(); X.globalAlpha = .7; line([180, 790, 300, 778], 6, '#c08060'); X.restore(); }); X.restore(); });
-    pop(540, a0 + .2, () => { shadow(0, 2, 80, 10, .3); surf(poly([-62, -150, 62, -150, 52, 0, -52, 0]), -62, -150, 124, 150, ['#ffffff', '#cfe9df', '#7cb4a0'], { specA: .6 }); [[-24, -.18], [8, .05], [34, .22]].forEach(([dx, r]) => { X.save(); X.translate(dx, -130); X.rotate(r); surf(rr(-9, -170, 18, 180, 9), -9, -170, 18, 180, WOODL, { hatch: false, spec: false, lw: .8 }); surf(ell(0, -180, 22, 32), -22, -212, 44, 64, WOODL, { hatch: false, lw: .8 }); X.restore(); }); surf(poly([-62, -150, 62, -150, 52, 0, -52, 0]), -62, -100, 124, 100, ['#ffffff', '#cfe9df', '#7cb4a0'], { specA: .4, hatch: false }); });
+    pop(270, a0 - .32, () => { shadow(0, 2, 170, 12, .3); X.save(); X.translate(-270, -930); potGeneric(270, 790, 150, 46, 120, () => { X.fillStyle = '#5e2c14'; X.fillRect(100, 740, 340, 140); X.save(); X.globalAlpha = .7; line([180, 790, 300, 778], 6, '#c08060'); X.restore(); }); X.restore(); });
+    pop(540, a0 - .1, () => { shadow(0, 2, 80, 10, .3); surf(poly([-62, -150, 62, -150, 52, 0, -52, 0]), -62, -150, 124, 150, ['#ffffff', '#cfe9df', '#7cb4a0'], { specA: .6 }); [[-24, -.18], [8, .05], [34, .22]].forEach(([dx, r]) => { X.save(); X.translate(dx, -130); X.rotate(r); surf(rr(-9, -170, 18, 180, 9), -9, -170, 18, 180, WOODL, { hatch: false, spec: false, lw: .8 }); surf(ell(0, -180, 22, 32), -22, -212, 44, 64, WOODL, { hatch: false, lw: .8 }); X.restore(); }); surf(poly([-62, -150, 62, -150, 52, 0, -52, 0]), -62, -100, 124, 100, ['#ffffff', '#cfe9df', '#7cb4a0'], { specA: .4, hatch: false }); });
     pop(800, T.cozinha, () => { shadow(0, 2, 110, 10, .3); for (let k = 0; k < 6; k++) { X.save(); X.translate(0, -k * 14); cup(0, -50, 170, 50, k % 2 ? ROSE : ['#fff2d8', '#f0cf98', '#c39a5e']); X.restore(); } brig(0, -150, 52, { seed: 23, n: 40, noShadow: true }); });
     for (let k = 0; k < 6; k++) { const u = (t * .7 + k / 6) % 1; sparkle(160 + k * 150, 620 + (k % 2) * 160 - 50 * u, .7 * Math.sin(u * Math.PI) * p(t, a0, .4)); }
   }
@@ -898,17 +935,17 @@ const FILME = (() => {
     if (!vis(ZE - 60, 200, ZF, 1600)) return;
     X.save(); X.translate(ZE, 0);
     ctaCounter(t);
-    const out1 = E.i(p(t, T.produtos - .3, .3));
+    const out1 = E.io(p(t, T.produtos - .28, .3));
     if (out1 < 1) {
-      X.save(); X.translate(0, -1300 * out1);
+      X.save(); X.translate(-1150 * out1, 0); X.globalAlpha *= 1 - .4 * out1;
       [[170, 1150, 9], [930 - 30, 1150, 13]].forEach(([x, y, s], k) => { const a = E.back(p(t, T.entra + .2 + k * .12, .4)); if (a <= 0) return; X.save(); X.translate(x, y); X.scale(a, a); X.translate(-x, -y); cup(x, y - 10, 130, 44, ROSE); brig(x, y - 44, 56, { seed: s, n: 40 }); X.restore(); });
-      X.save(); X.translate(0, 900 * (1 - E.back(p(t, T.grupo - .3, .5)))); phone(t); X.restore();
+      { const ps = E.back(p(t, T.entra + .05, .45)); if (ps > 0) { X.save(); X.translate(560, 985); X.scale(ps, ps); X.rotate(.25 * (1 - E.o(p(t, T.entra + .05, .45)))); X.translate(-560, -985); phone(t); X.restore(); } }
       ctaCard1(t);
       X.restore();
     }
-    const in2 = E.o(p(t, T.produtos - .15, .45));
+    const in2 = E.io(p(t, T.produtos - .28, .3));
     if (in2 > 0) {
-      X.save(); X.translate(0, 1300 * (1 - in2));
+      X.save(); X.translate(1150 * (1 - in2), 0);
       ctaShelf(t);
       // @ digitado com cursor e sublinhado
       const nm = E.back(p(t, T.que - .25, .35));
@@ -932,7 +969,7 @@ const FILME = (() => {
 
   // ---------- textos de tela ----------
   function hookText(t) {
-    const out = p(t, T.problema - .1, .35); if (out >= 1) return;
+    const out = p(t, T.ponto - .2, .3); if (out >= 1) return;
     const lines = [['VOCÊ TÁ FAZENDO', 370, 80, '#ffffff', -.02], ['BRIGADEIRO', 478, 112, '#ffffff', 0], ['ERRADO!', 622, 150, RED, -.05]];
     lines.forEach(([s, y, sz, col, rot], k) => {
       const u = p(t, -.16 - (2 - k) * .02, .38);
@@ -946,16 +983,16 @@ const FILME = (() => {
     });
   }
   function target(t) {
-    const a = E.back(p(t, T.problema - .05, .4)), out = E.i(p(t, T.anota - .12, .3)); if (a <= 0 || out >= 1) return;
+    const a = E.back(p(t, T.ponto - .07, .35)), out = E.i(p(t, T.anota - .12, .3)); if (a <= 0 || out >= 1) return;
     const s = a * (1 - out), pul = 1 + .07 * bump(t, T.ponto - .03, .3) + .025 * Math.sin(t * 7);
     X.save(); X.translate(540, 600); X.scale(s * pul, s * pul);
     X.save(); X.rotate(t * 1.2); X.setLineDash([16, 14]); X.lineWidth = 6; X.strokeStyle = 'rgba(255,255,255,.9)'; X.beginPath(); X.arc(0, 0, 175, 0, TAU); X.stroke(); X.restore();
     [[150, REDP], [114, ['#ffffff', '#fbeff0', '#d8b8bc']], [78, REDP], [42, ['#ffffff', '#fbeff0', '#d8b8bc']]].forEach(([r, c], k) => surf(ell(0, 0, r, r), -r, -r, r * 2, r * 2, c, { hatch: false, spec: k === 0, rim: k === 0, lw: k ? .7 : 1.1 }));
     txt('?', 0, 4, 120 * (1 + .1 * Math.sin(t * 9)), { fill: '#ffffff', sw: 16, stroke: INK });
     X.restore();
-    const la = E.back(p(t, T.problema + .05, .35)) * (1 - out);
+    const la = E.back(p(t, T.ponto - .05, .3)) * (1 - out);
     if (la > 0) { X.save(); X.translate(540, 380); X.scale(la, la); txt('O PONTO', 0, 0, 120, { fill: '#ffffff', sw: 22, stroke: INK, maxW: 760 }); X.restore(); }
-    ring(t, 540, 600, T.ponto, 150, 380, '#ffffff', .6);
+    ring(t, 540, 600, T.ponto + .15, 150, 380, '#ffffff', .6);
   }
   function padlock(x, y, s, open) {
     X.save(); X.translate(x, y); X.scale(s, s);
@@ -1036,7 +1073,7 @@ const FILME = (() => {
       PUN.push([T.voce, .04], [T.errado, .08], [T.ponto, .04], [T.panela, .05], [T.cinquenta, .04], [T.segredo + .3, .03], [T.ponto2, .07], [T.granulado, .03], [T.brilhante, .04], [T.bio, .03]);
       SHK.push([T.errado, 14, .4], [T.panela, 9, .3], [T.cinquenta, 6, .25], [T.ponto2, 10, .35], [T.derrete, 5, .25]);
       const S = [
-        [0, 'impact', .22], [T.errado, 'stamp', .3], [T.errado + .02, 'thud', .2], [T.problema, 'pop', .2], [T.ponto, 'ding', .2],
+        [0, 'impact', .22], [T.errado, 'stamp', .3], [T.errado + .02, 'thud', .2], [T.ponto - .07, 'pop', .2], [T.ponto + .15, 'ding', .2],
         [T.anota - .1, 'whoosh', .2], [T.anota + .05, 'pop', .18], [T.anota + .15, 'giz', .12], [T.panela - .05, 'drop', .22], [T.panela, 'thud', .3],
         [T.lata - .1, 'pop', .2], [T.lata + .12, 'snap', .2], [T.condensado, 'drop', .2], [T.colher, 'swish', .14], [T.manteiga + .27, 'drop', .2],
         [T.po - .05, 'whoosh', .15], [T.cinquenta, 'stamp', .28], [T.cento, 'pop2', .14],
@@ -1044,7 +1081,7 @@ const FILME = (() => {
         [T.segredo - .12, 'zoomin', .2], [T.segredo, 'shimmer', .25], [T.segredo + .3, 'click', .3], [T.passa, 'swish', .18], [T.desgruda, 'swish', .14], [T.fundo, 'shimmer', .2], [T.fundo + .02, 'pop2', .14],
         [T.ponto2, 'stamp', .34], [T.ponto2 + .05, 'ding', .22],
         [T.isso - .05, 'whoosh', .16], [T.isso, 'pop', .18], [T.minutos + .3, 'ding', .22],
-        [T.despeja - .25, 'whoosh', .18], [T.despeja + .12, 'drop', .18], [T.untado, 'shimmer', .2], [T.espera, 'pop', .16], [T.esfriar, 'shimmer', .18],
+        [T.despeja - .25, 'whoosh', .18], [T.despeja + .12, 'drop', .18], [T.untado, 'shimmer', .2], [T.espera, 'pop', .16], [T.esfriar - .08, 'shimmer', .18],
         [T.unta - .2, 'whoosh', .18], [T.unta, 'pop', .18], [T.manteiga2, 'shimmer', .2], [T.enrola, 'pop', .18], [T.enrola + .05, 'spin', .18], [T.bolinhas, 'ding', .18], [T.passa2, 'swish', .16], [T.passa2 + .32, 'drop', .16], [T.granulado, 'shimmer', .2],
         [T.fica - .2, 'whoosh', .18], [T.macio, 'spin', .2], [T.brilhante, 'shimmer', .3], [T.derrete, 'snap', .28], [T.boca, 'pop2', .2],
         [T.entra - .3, 'whoosh', .2], [T.entra, 'pop', .2], [T.grupo - .1, 'notif', .25], [T.receitas, 'pop2', .16], [T.whats, 'click', .25],
