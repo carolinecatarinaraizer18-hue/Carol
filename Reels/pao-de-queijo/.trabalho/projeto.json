@@ -22,5 +22,62 @@
   ]
  ],
  "respiro": 0.3,
- "removidos": []
+ "removidos": [],
+ "plano": {
+  "cenas": [
+   {
+    "de": 0,
+    "modo": "anim",
+    "custom": "filme",
+    "texto": "Para de comprar pão de queijo congelado! Esse aqui sai do liquidificador e fica mais gostoso que o da padaria. Bate no liquidificador: dois ovos, uma xícara de leite, meia xícara de óleo, duas xícaras de polvilho azedo, uma xícara de queijo parmesão ralado e uma pitada de sal. Bate até ficar lisinho. Despeja nas forminhas untadas, até três quartos. Forno a duzentos graus, por uns vinte e cinco minutos, até dourar. Sai crocante por fora e puxando por dentro! Entra no grupo de receitas no WhatsApp, o link tá na bio. E os produtos de cozinha que eu uso também tão na bio!"
+   }
+  ],
+  "storyboard": [
+   [
+    0.0,
+    "GANCHO: 'PARA DE COMPRAR / PÃO DE QUEIJO / CONGELADO!' carimbado sobre pacote congelado; X vermelho em 'congelado', pacote voa fora"
+   ],
+   [
+    2.2,
+    "câmera recua: bancada de madeira; liquidificador cai com impacto em 'liquidificador'"
+   ],
+   [
+    4.4,
+    "câmera vai ao prato: pão de queijo dourado com raios em 'gostoso'; selo 'melhor que o da padaria' em 'padaria'"
+   ],
+   [
+    5.9,
+    "volta ao liquidificador; tampa sai em 'liquidificador'; checklist de ingredientes no quadro de cortiça"
+   ],
+   [
+    7.3,
+    "ingredientes caem no copo na palavra: ovos (dois/ovos), leite (xícara), óleo (garrafa), polvilho (pacote kraft + nuvem), parmesão (ralador), sal (saleiro); nível sobe; check vermelho em cada"
+   ],
+   [
+    14.8,
+    "'Bate': tampa volta (click), redemoinho, tremor, linhas de velocidade; 'lisinho' massa cremosa brilhando"
+   ],
+   [
+    16.1,
+    "câmera desce: forminhas; massa despejada em fio, uma a uma; brilho de untada; '¾' em 'três quartos'"
+   ],
+   [
+    19.0,
+    "câmera desce ao forno: luz laranja, display 0→200° em 'duzentos', timer 0→25 min, pães crescem e douram em 'dourar'"
+   ],
+   [
+    22.8,
+    "close: pão na tábua, farelos/faíscas em 'crocante', brilho 'por fora', abre ao meio com fios de queijo em 'puxando por dentro', vapor"
+   ],
+   [
+    25.2,
+    "CTA parede vermelha: celular com chat verde genérico + card 'Entra no grupo de receitas no WhatsApp 👉 link na bio'; seta pra cima em 'bio'"
+   ],
+   [
+    28.4,
+    "utensílios (frigideira, espátula, batedor) + 'Produtos de cozinha que eu uso → link na bio'; '@receitandoia' digitado com cursor e sublinhado"
+   ]
+  ]
+ },
+ "chave": []
 }

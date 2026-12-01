@@ -1,0 +1,6 @@
+REVISÃO de previa.mp4
+volume: -14.0 LUFS, pico -0.8 dBFS
+folhas: /home/user/Carol/Reels/pao-de-queijo/.trabalho/revisao/folha-t-01.jpg, /home/user/Carol/Reels/pao-de-queijo/.trabalho/revisao/folha-t-02.jpg, /home/user/Carol/Reels/pao-de-queijo/.trabalho/revisao/folha-troca-01.jpg
+
+PROBLEMAS:
+  - pico alto: -0.8 dBFS (máximo −1)
