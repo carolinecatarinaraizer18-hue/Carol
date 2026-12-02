@@ -1,5 +1,5 @@
-REVISÃO de previa.mp4
-volume: -14.0 LUFS, pico -1.4 dBFS
+REVISÃO de reels-final.mp4
+volume: -13.9 LUFS, pico -2.2 dBFS
 folhas: /home/user/Carol/Reels/arroz-soltinho/.trabalho/revisao/folha-t-01.jpg, /home/user/Carol/Reels/arroz-soltinho/.trabalho/revisao/folha-t-02.jpg, /home/user/Carol/Reels/arroz-soltinho/.trabalho/revisao/folha-t-03.jpg, /home/user/Carol/Reels/arroz-soltinho/.trabalho/revisao/folha-troca-01.jpg
 
 Nenhum problema automático encontrado. Agora OLHE as folhas quadro a quadro (layout repetido? texto cortado? animação parada? algo cobrindo o rosto?).

@@ -615,36 +615,37 @@ const FILME = (() => {
     return [x + (o.dx || 0), by + (o.dy || 0) + (kt - 30) * sy];
   }
   function towelDrape(ky, o, t) {
-    const [x, by, sx, sy] = PS, R = PR + 8, H = PH, ry = R * ky, kt = -H - .75 * (ry + 64) - 34;
+    const [x, by, sx, sy] = PS, R = PR + 8, H = PH, ry = R * ky;
     X.save(); X.translate(x + (o.dx || 0), by + (o.dy || 0)); X.rotate(o.rot || 0); X.scale(sx, sy);
-    const sw = Math.sin(t * 2.2) * 4, L = [-R - 44, -H + 118 + sw], Rt = [R + 44, -H + 124 - sw], Fr = [10, -H + ry + 92];
-    const pth = () => {
-      X.moveTo(L[0], L[1]);
-      X.quadraticCurveTo(-R - 30, -H + 10, -R + 10, -H - ry * .6);
-      X.quadraticCurveTo(-R * .45, kt + 6, -18, kt); X.quadraticCurveTo(0, kt - 16, 18, kt);
-      X.quadraticCurveTo(R * .45, kt + 6, R - 10, -H - ry * .6);
-      X.quadraticCurveTo(R + 30, -H + 10, Rt[0], Rt[1]);
-      X.quadraticCurveTo(R * .75, -H + ry * .55, R * .45, -H + ry * .8 + 16);
-      X.quadraticCurveTo(R * .2, -H + ry + 30, Fr[0], Fr[1]);
-      X.quadraticCurveTo(-R * .2, -H + ry + 26, -R * .45, -H + ry * .8 + 12);
-      X.quadraticCurveTo(-R * .75, -H + ry * .5, L[0], L[1]); X.closePath(); };
+    const sw = Math.sin(t * 2.1) * 5;
+    const A = [-R * .82, -H - ry * .95], B = [R * .72, -H - ry * 1.2], C = [R + 46 + sw * .6, -H + 128], D = [-R - 28 - sw * .4, -H + 62];
+    const P = (u, v) => { const a = (1 - u) * (1 - v), b = u * (1 - v), c = u * v, d = (1 - u) * v;
+      let px = a * A[0] + b * B[0] + c * C[0] + d * D[0], py = a * A[1] + b * B[1] + c * C[1] + d * D[1];
+      py -= 78 * Math.sin(Math.PI * Math.min(1, u * 1.15)) * Math.sin(Math.PI * Math.min(1, v * 1.25)) ; // apoiado no domo da tampa
+      py += 10 * Math.sin(u * 9 + v * 5) * v; px += 6 * Math.sin(v * 7) * u; return [px, py]; };
+    const N = 14, pth = () => {
+      for (let k = 0; k <= N; k++) { const q = P(k / N, 0); k ? X.lineTo(q[0], q[1]) : X.moveTo(q[0], q[1]); }
+      for (let k = 1; k <= N; k++) { const q = P(1, k / N); X.lineTo(q[0], q[1]); }
+      for (let k = N - 1; k >= 0; k--) { const q = P(k / N, 1); X.lineTo(q[0], q[1]); }
+      for (let k = N - 1; k > 0; k--) { const q = P(0, k / N); X.lineTo(q[0], q[1]); }
+      X.closePath(); };
+    const crv = (f) => { X.beginPath(); for (let k = 0; k <= N; k++) { const q = f(k / N); k ? X.lineTo(q[0], q[1]) : X.moveTo(q[0], q[1]); } X.stroke(); };
     X.fillStyle = 'rgba(40,20,10,.25)'; X.save(); X.translate(8, 12); X.beginPath(); pth(); X.fill(); X.restore();
-    X.save(); X.beginPath(); pth(); X.clip(); X.fillStyle = '#fffaf0'; X.fillRect(-R - 60, kt - 30, 2 * R + 120, 500);
-    // listras acompanhando a barra (que cai) e as dobras
-    for (const [d, w, c] of [[30, 16, '#d0663a'], [52, 5, '#5fae3c'], [118, 16, '#d0663a'], [140, 5, '#5fae3c']]) {
-      X.lineWidth = w; X.strokeStyle = c; X.beginPath();
-      X.moveTo(L[0] + 6, L[1] - d); X.quadraticCurveTo(-R * .7, -H + ry * .5 - d, -R * .45, -H + ry * .8 + 12 - d); X.quadraticCurveTo(-R * .2, -H + ry + 26 - d, Fr[0], Fr[1] - d);
-      X.quadraticCurveTo(R * .2, -H + ry + 30 - d, R * .45, -H + ry * .8 + 16 - d); X.quadraticCurveTo(R * .7, -H + ry * .55 - d, Rt[0] - 6, Rt[1] - d); X.stroke();
+    X.save(); X.beginPath(); pth(); X.clip(); X.fillStyle = '#fffaf0'; X.fillRect(-R - 120, -H - ry * 3 - 120, 2 * R + 240, 2 * ry * 3 + 400);
+    X.lineCap = 'butt';
+    for (const [d, w, c] of [[.1, 15, '#d0663a'], [.16, 5, '#5fae3c'], [.84, 5, '#5fae3c'], [.9, 15, '#d0663a']]) {
+      X.lineWidth = w; X.strokeStyle = c; crv(u => P(u, d)); crv(v => P(d, v));
     }
-    const gg = X.createLinearGradient(-R, kt, R, -H + ry + 90); gg.addColorStop(0, 'rgba(255,255,255,.35)'); gg.addColorStop(.55, 'rgba(255,255,255,0)'); gg.addColorStop(1, 'rgba(70,25,10,.32)'); X.fillStyle = gg; X.fillRect(-R - 60, kt - 30, 2 * R + 120, 500);
-    // dobras: do topo (botão da tampa) para as pontas
-    for (const [ex, ey] of [L, Rt, Fr, [-R * .5, -H + ry * .8 + 14], [R * .5, -H + ry * .8 + 18]]) {
-      X.lineCap = 'round'; X.lineWidth = 7; X.strokeStyle = 'rgba(110,50,20,.22)'; X.beginPath(); X.moveTo(0, kt + 10); X.quadraticCurveTo(ex * .55 + 10, (kt + ey) / 2 - 20, ex * .92, ey - 12); X.stroke();
-      X.lineWidth = 3; X.strokeStyle = 'rgba(255,255,255,.6)'; X.beginPath(); X.moveTo(-6, kt + 12); X.quadraticCurveTo(ex * .55, (kt + ey) / 2 - 24, ex * .9 - 6, ey - 14); X.stroke();
+    const gg = X.createLinearGradient(A[0], A[1] - 60, C[0], C[1]); gg.addColorStop(0, 'rgba(255,255,255,.35)'); gg.addColorStop(.5, 'rgba(255,255,255,0)'); gg.addColorStop(1, 'rgba(70,25,10,.3)'); X.fillStyle = gg; X.fillRect(-R - 120, -H - ry * 3 - 120, 2 * R + 240, 2 * ry * 3 + 400);
+    X.lineCap = 'round';
+    for (const [u0, v0, u1, v1] of [[.55, .45, .98, .95], [.4, .55, .12, .97], [.7, .3, 1, .55], [.25, .4, .02, .7]]) {
+      const a0 = P(u0, v0), m = P((u0 + u1) / 2 + .04, (v0 + v1) / 2), a1 = P(u1, v1);
+      X.lineWidth = 7; X.strokeStyle = 'rgba(110,50,20,.22)'; X.beginPath(); X.moveTo(a0[0], a0[1]); X.quadraticCurveTo(m[0], m[1], a1[0], a1[1]); X.stroke();
+      X.lineWidth = 3; X.strokeStyle = 'rgba(255,255,255,.65)'; X.beginPath(); X.moveTo(a0[0] - 6, a0[1] + 2); X.quadraticCurveTo(m[0] - 6, m[1], a1[0] - 6, a1[1]); X.stroke();
     }
     X.restore();
     X.beginPath(); pth(); X.lineWidth = LW; X.strokeStyle = INK; X.lineJoin = 'round'; X.stroke();
-    for (const P of [L, Rt, Fr]) for (let k = -2; k <= 2; k++) line([P[0] + k * 6, P[1] - 2, P[0] + k * 6, P[1] + 12], 3, INK);
+    X.save(); X.setLineDash([5, 8]); X.lineWidth = 2; X.strokeStyle = 'rgba(150,80,40,.55)'; crv(u => P(u, .035)); crv(v => P(.03, v)); crv(u => P(u, .965)); crv(v => P(.97, v)); X.restore();
     X.restore();
   }
   function kettle(x, by, s, rot) {
@@ -1271,8 +1272,8 @@ const FILME = (() => {
         [T.desliga, .04], [T.abafado + .2, .03], [T.cinco, .03], [T.solta, .04], [T.soltinho, .06], [T.grao2, .03], [T.bio, .03], [T.produtos, .03], [T.bio2, .03]);
       SHK.push([0, 12, .4], [T.errado, 10, .35], [T.empapa + .1, 14, .45], [T.gruda, 8, .3], [T.na + .18, 9, .3], [T.tampa, 8, .25], [T.nao, 12, .4], [T.soltinho, 8, .3]);
       const S = [
-        [.04, 'impact', .9], [.04, 'shot', 1.6], [.05, 'thud', 1], [.08, 'whoosh', .5], [T.arroz, 'pop', 6], [T.arroz, 'pop2', 3], [T.errado, 'stamp', 4], [T.errado + .02, 'error', 4], [T.isso, 'swish', 2.5],
-        [T.empapa - .02, 'drop', 3.5], [T.empapa + .1, 'stamp', 4], [T.empapa + .12, 'error', 4],
+        [.04, 'impact', .9], [.04, 'shot', 1.6], [.05, 'thud', 1], [.08, 'whoosh', .5], [T.arroz, 'pop', 2.2], [T.arroz, 'pop2', 1.1], [T.errado, 'stamp', 4], [T.errado + .02, 'error', 4], [T.isso, 'swish', 2.5],
+        [T.empapa - .02, 'drop', 3.5], [T.empapa + .1, 'stamp', 2.8], [T.empapa + .12, 'error', 4],
         [2.95, 'whoosh', .2], [T.primeiro, 'pop', .18], [T.lava - .05, 'click', .2], [T.lava + .05, 'swish', .14], [T.arroz2, 'drop', .12], [T.agua, 'pop2', .12], [T.clarinha, 'shimmer', .24], [T.clarinha + .1, 'ding', .18],
         [T.tira, 'swish', .12], [T.amido, 'pop', .18], [T.gruda, 'stamp', .28], [T.gruda + .02, 'error', .12],
         [7.45, 'whoosh', .2], [T.na + .18, 'thud', .3], [T.panela + .08, 'click', .22], [T.panela + .25, 'whoosh', .12], [8.35, 'zoomin', .12], [T.um, 'pop', .14], [T.fio, 'drop', .12], [T.oleo, 'shimmer', .14],
