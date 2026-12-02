@@ -418,7 +418,7 @@ const FILME = (() => {
     const ra = E.o(p(t, T.amant - .05, .3)) * (1 - p(t, dr + .1, .3));
     rays(540, 700, 215, 300, 18, t * .5, ra * .8);
     glow(540, 700, 300, '255,226,150', ra * .5);
-    const fl = Math.sin(t * 2.2) * 6, hb = 1 + .08 * bump(t, T.amant - .03, .35), rot0 = -.06 + Math.sin(t * 1.7) * .02;
+    const fl = Math.sin(t * 2.2) * 6, hb = (1 + .08 * bump(t, T.amant - .03, .35)) * lerp(.55, 1, E.back(p(t, 1.88, .3))), rot0 = -.06 + Math.sin(t * 1.7) * .02;
     if (t < dr + 1) {
       for (let k = 0; k < 8; k++) {
         const u = E.o(p(t, dr + k * .035, .6)), fall = E.i(p(t, dr + .12 + k * .03, .55)), al = 1 - p(t, dr + .45 + k * .03, .3);
@@ -763,28 +763,34 @@ const FILME = (() => {
     }
     for (let k = 0; k < 6; k++) { const u = p(t, T.enrola + k * .08, .5); if (u > 0 && u < 1) { X.save(); X.globalAlpha = (1 - u) * .8; X.fillStyle = '#ffffff'; X.beginPath(); X.arc(260 + k * 110, 1080 - 70 * u, 18 + 20 * u, 0, TAU); X.fill(); X.restore(); } }
     for (let k = 0; k < 3; k++) { const u = p(t, T.enrola + .05 + k * .12, .3); if (u > 0 && u < 1) line([170, 1000 + k * 30, 260 - 40 * u, 1000 + k * 30], 6, '#ffffff', 1 - u); }
-    // mãos
-    const hin = E.o(p(t, T.massa - .3, .28)), lift = E.io(p(t, T.desgrudar, .35)) * (1 - E.io(p(t, T.maos + .15, .3)) * .6);
-    const hl = hin * (1 - E.i(p(t, T.nao - .2, .3)));
-    if (hl > 0) hand(400 - lift * 60, 1010 + 60 * press * 3 - lift * 170 + (1 - hl) * 700, 1.05, .38 - lift * .12, t, { spread: lift, flour: 1 - p(t, T.desgrudar + .1, .3) });
-    // mão direita: amassa com a esquerda, depois sobe (antecipação) e soca em 'sova'
-    let ry_ = 1010 + 60 * press * 3 - lift * 170, rrot = -.38 + lift * .12;
+    // mãos menores pelos lados: apertam a massa e soltam limpas alguns cm acima
+    const hin = E.o(p(t, T.massa - .3, .28)), lift = E.io(p(t, T.desgrudar, .3)) * (1 - E.io(p(t, T.maos + .2, .3)) * .5);
+    const hl = hin * (1 - E.i(p(t, T.nao - .2, .25))), sq = 22 * press * 10, fl0 = 1 - p(t, T.desgrudar + .05, .3);
+    const LX = 300 + sq - 30 * lift - (1 - hl) * 700, LY = 990 - 70 * lift;
+    let RX = 780 - sq + 30 * lift, RY = 990 - 70 * lift, rrot = -(Math.PI / 2 - .3);
     const ant = E.o(p(t, T.nao - .25, .3)), hit = E.i(p(t, T.sova - .1, .1));
-    if (t > T.nao - .25) { ry_ = lerp(lerp(ry_, 690, ant), 990, hit); rrot = lerp(-.26, -.5, ant) + .2 * hit; }
-    const rOut = E.i(p(t, T.sova + .4, .3));
-    if (hin > 0 && rOut < 1) hand(680 + lift * 60, ry_ + (1 - hin) * 700 + rOut * 900, 1.05, rrot, t, { spread: lift * (1 - ant), flip: true, curl: ant * 6, flour: 1 - p(t, T.desgrudar + .1, .3) });
-    // brilhos nos dedos limpos
-    for (let k = 0; k < 5; k++) { const u = p(t, T.desgrudar + .25 + k * .06, .5); if (u > 0 && u < 1) sparkle(340 + k * 100, 760 + (k % 2) * 40, .6 * Math.sin(u * Math.PI)); }
+    if (t > T.nao - .25) { RX = lerp(RX, 660, ant); RY = lerp(lerp(RY, 760, ant), 960, hit); rrot = lerp(rrot, -.6, ant) - .3 * hit; }
+    const rOut = E.i(p(t, T.sova + .2, .22));
+    RX += (1 - hin) * 700 + rOut * 800;
+    // fiapos de massa que esticam e arrebentam ao soltar
+    const fs = p(t, T.desgrudar, .22);
+    if (fs > 0 && fs < 1) [[LX + 120, LY - 40, 430], [RX - 120, RY - 40, 650]].forEach(([fx, fy, dx]) => { for (let j = 0; j < 3; j++) { const ex = lerp(fx, dx + j * 20, .5), ey = lerp(fy, 940, .5 + .5 * fs); line([fx + j * 8, fy + j * 6, ex, ey], 7 * (1 - fs) + 1, '#f4ddaa', 1 - fs); } });
+    if (hl > 0) hand(LX, LY, .72, Math.PI / 2 - .3 - .1 * lift, t, { spread: lift * .6, flour: fl0 });
+    if (hin > 0 && rOut < 1) hand(RX, RY, .72, rrot + .1 * lift, t, { spread: lift * .6 * (1 - ant), flip: true, curl: ant * 6, flour: fl0 });
+    // farinha caindo dos dedos limpos
+    for (let k = 0; k < 14; k++) { const u = p(t, T.desgrudar + .05 + (k % 7) * .05, .6); if (u <= 0 || u >= 1) continue; const bx = k < 7 ? LX + 110 : RX - 110; X.save(); X.globalAlpha = 1 - u; X.fillStyle = '#ffffff'; X.beginPath(); X.arc(bx + (rnd(k) - .5) * 60, LY - 30 + 160 * u * u + rnd(k * 3) * 20, 4 + rnd(k * 5) * 4, 0, TAU); X.fill(); X.restore(); }
+    // brilhos nas palmas limpas
+    for (let k = 0; k < 4; k++) { const u = p(t, T.desgrudar + .25 + k * .07, .5); if (u > 0 && u < 1) sparkle(k < 2 ? LX + 40 + k * 60 : RX - 40 - (k - 2) * 60, LY - 90 - (k % 2) * 30, .55 * Math.sin(u * Math.PI)); }
     // linhas de impacto no soco
-    for (let k = 0; k < 8; k++) { const u = p(t, T.sova, .35); if (u <= 0 || u >= 1) break; const an = Math.PI + k / 7 * Math.PI; line([680 + Math.cos(an) * (150 + 60 * u), 1000 + Math.sin(an) * (80 + 50 * u), 680 + Math.cos(an) * (210 + 120 * u), 1000 + Math.sin(an) * (110 + 90 * u)], 9, '#ffffff', 1 - u); }
+    for (let k = 0; k < 8; k++) { const u = p(t, T.sova, .3); if (u <= 0 || u >= 1) break; const an = Math.PI + k / 7 * Math.PI; line([640 + Math.cos(an) * (150 + 60 * u), 1000 + Math.sin(an) * (80 + 50 * u), 640 + Math.cos(an) * (210 + 120 * u), 1000 + Math.sin(an) * (110 + 90 * u)], 9, '#ffffff', 1 - u); }
     X.restore();
   }
   function handLabels(t) {
     // ✓ NÃO GRUDA (mãos) e X NÃO SOVA
     const ga = E.back(p(t, T.maos - .05, .35)) * (1 - E.i(p(t, T.nao - .2, .2)));
     if (ga > 0) { check(ZE + 820, 660, .5 * ga, p(t, T.maos, .3)); }
-    const xs = p(t, T.sova - .06, .2), xo = 1 - p(t, T.enrola - .1, .2);
-    if (xs > 0 && xo > 0) { X.save(); X.globalAlpha = xo; bigX(ZE + 600, 900, lerp(1.4, .9, E.o(xs)), xs, 260, 170); X.restore(); ring(t, ZE + 600, 900, T.sova, 120, 380, RED, .5); }
+    const xs = p(t, T.sova - .06, .2), xo = 1 - p(t, T.sova + .28, .18);
+    if (xs > 0 && xo > 0) { X.save(); X.globalAlpha = xo; bigX(ZE + 600, 900, lerp(1.4, .9, E.o(xs)), xs, 260, 170); X.restore(); if (t < T.sova + .46) ring(t, ZE + 600, 900, T.sova, 120, 380, RED, .46); }
   }
 
   // ---------- 7. geladeira retrô (ZF) ----------
@@ -1113,24 +1119,24 @@ const FILME = (() => {
   }
   function pegboard(t) {
     const a0 = T.produtos, x0 = 120, x1 = 960, y0 = 640, y1 = 1090;
-    const pa = E.o(p(t, T.e - .05, .35));
-    X.save(); X.translate(0, 60 * (1 - pa)); X.globalAlpha = pa;
+    const pa = E.io(p(t, T.e - .12, .3));
+    X.save(); X.translate(1150 * (1 - pa), 0);
     shadow(540, y1 + 10, 440, 14, .35);
     surf(rr(x0, y0, x1 - x0, y1 - y0, 20), x0, y0, x1 - x0, y1 - y0, MAPLE, { specA: .25 });
     for (let r = 0; r < 9; r++) for (let c = 0; c < 17; c++) { X.fillStyle = 'rgba(80,46,16,.45)'; X.beginPath(); X.arc(x0 + 30 + c * 48, y0 + 28 + r * 48, 4, 0, TAU); X.fill(); }
     X.restore();
-    const pop = (x, y, t0, draw) => { const s = E.back(p(t, t0 - .03, .45)); if (s <= 0) return; const wob = .25 * Math.exp(-(t - t0) * 3) * Math.sin((t - t0) * 9); X.save(); X.translate(x, y); X.scale(s, s); X.rotate(wob * .4 + Math.sin(t * 1.5 + x) * .01); draw(); X.restore(); };
+    const pop = (x, y, t0, draw) => { const s = E.back(p(t, t0 - .03, .45)); if (s <= 0) return; const wob = .25 * Math.exp(-(t - t0) * 3) * Math.sin((t - t0) * 9); X.save(); X.translate(x + 1150 * (1 - pa), y); X.scale(s, s); X.rotate(wob * .4 + Math.sin(t * 1.5 + x) * .01); draw(); X.restore(); };
     // rolo de massa
-    pop(540, 710, a0, () => { [-200, 200].forEach(d => surf(rr(d - 8, -30, 16, 30, 6), d - 8, -30, 16, 30, STEEL, { hatch: false, spec: false, lw: .6 })); surf(rr(-230, -2, 460, 54, 27), -230, -2, 460, 54, MAPLE, { specA: .6 }); [-1, 1].forEach(d => surf(rr(d * 270 - 36, 12, 72, 26, 13), d * 270 - 36, 12, 72, 26, HONEY, { hatch: false, lw: .8 })); });
+    pop(540, 710, T.e + .02, () => { [-200, 200].forEach(d => surf(rr(d - 8, -30, 16, 30, 6), d - 8, -30, 16, 30, STEEL, { hatch: false, spec: false, lw: .6 })); surf(rr(-230, -2, 460, 54, 27), -230, -2, 460, 54, MAPLE, { specA: .6 }); [-1, 1].forEach(d => surf(rr(d * 270 - 36, 12, 72, 26, 13), d * 270 - 36, 12, 72, 26, HONEY, { hatch: false, lw: .8 })); });
     // cortadores: coração, estrela, flor
     const cutter = (pth) => { X.lineWidth = 14 + LW * 2; X.strokeStyle = INK; X.lineJoin = 'round'; X.beginPath(); pth(); X.stroke(); X.lineWidth = 14; const g = X.createLinearGradient(-60, -60, 60, 60); g.addColorStop(0, '#ffffff'); g.addColorStop(.5, '#c3cad2'); g.addColorStop(1, '#6f7882'); X.strokeStyle = g; X.stroke(); X.lineWidth = 3; X.strokeStyle = 'rgba(255,255,255,.9)'; X.beginPath(); pth(); X.stroke(); };
-    pop(230, 870, a0 + .12, () => { line([0, -70, 0, -46], 4, INK); cutter(() => { X.moveTo(0, 50); X.bezierCurveTo(-80, -6, -50, -70, 0, -32); X.bezierCurveTo(50, -70, 80, -6, 0, 50); X.closePath(); }); });
-    pop(380, 870, a0 + .22, () => { line([0, -76, 0, -54], 4, INK); cutter(() => { for (let i = 0; i <= 10; i++) { const an = -Math.PI / 2 + i / 10 * TAU, r = i % 2 ? 26 : 56; i ? X.lineTo(Math.cos(an) * r, Math.sin(an) * r) : X.moveTo(Math.cos(an) * r, Math.sin(an) * r); } X.closePath(); }); });
-    pop(530, 870, a0 + .32, () => { line([0, -74, 0, -52], 4, INK); cutter(() => { for (let i = 0; i <= 60; i++) { const an = i / 60 * TAU, r = 44 + 9 * Math.cos(an * 6); i ? X.lineTo(Math.cos(an) * r, Math.sin(an) * r) : X.moveTo(Math.cos(an) * r, Math.sin(an) * r); } X.closePath(); }); });
+    pop(230, 870, T.e + .1, () => { line([0, -70, 0, -46], 4, INK); cutter(() => { X.moveTo(0, 50); X.bezierCurveTo(-80, -6, -50, -70, 0, -32); X.bezierCurveTo(50, -70, 80, -6, 0, 50); X.closePath(); }); });
+    pop(380, 870, T.e + .17, () => { line([0, -76, 0, -54], 4, INK); cutter(() => { for (let i = 0; i <= 10; i++) { const an = -Math.PI / 2 + i / 10 * TAU, r = i % 2 ? 26 : 56; i ? X.lineTo(Math.cos(an) * r, Math.sin(an) * r) : X.moveTo(Math.cos(an) * r, Math.sin(an) * r); } X.closePath(); }); });
+    pop(530, 870, T.e + .24, () => { line([0, -74, 0, -52], 4, INK); cutter(() => { for (let i = 0; i <= 60; i++) { const an = i / 60 * TAU, r = 44 + 9 * Math.cos(an * 6); i ? X.lineTo(Math.cos(an) * r, Math.sin(an) * r) : X.moveTo(Math.cos(an) * r, Math.sin(an) * r); } X.closePath(); }); });
     // assadeira pendurada
-    pop(790, 900, T.cozinha, () => { line([0, -150, 0, -120], 4, INK); X.rotate(.04); surf(rr(-120, -126, 240, 250, 18), -120, -126, 240, 250, STEEL, { specA: .5 }); surf(rr(-100, -106, 200, 210, 12), -100, -106, 200, 210, ['#e9eef2', '#b8c0c8', '#7a848e'], { hatch: false, spec: false, rim: false, lw: .6 }); X.save(); X.globalAlpha = .5; line([-80, 80, 60, -90], 12, '#ffffff'); X.restore(); });
+    pop(790, 900, a0 + .05, () => { line([0, -150, 0, -120], 4, INK); X.rotate(.04); surf(rr(-120, -126, 240, 250, 18), -120, -126, 240, 250, STEEL, { specA: .5 }); surf(rr(-100, -106, 200, 210, 12), -100, -106, 200, 210, ['#e9eef2', '#b8c0c8', '#7a848e'], { hatch: false, spec: false, rim: false, lw: .6 }); X.save(); X.globalAlpha = .5; line([-80, 80, 60, -90], 12, '#ffffff'); X.restore(); });
     // prateleirinha com tigela
-    pop(360, 1060, T.cozinha + .12, () => { surf(rr(-210, 0, 420, 16, 6), -210, 0, 420, 16, HONEY, { hatch: false, spec: false, lw: .8 }); X.save(); X.scale(.38, .38); bowl(0, -190, 230, 60, 180, () => { surf(ell(0, -180, 150, 34), -150, -214, 300, 68, DOUGH, { hatch: false, rim: false, lw: .8 }); }); X.restore(); X.save(); X.translate(170, -40); vanillaBottle(0, 40, .55); X.restore(); });
+    pop(360, 1060, T.cozinha, () => { surf(rr(-210, 0, 420, 16, 6), -210, 0, 420, 16, HONEY, { hatch: false, spec: false, lw: .8 }); X.save(); X.scale(.38, .38); bowl(0, -190, 230, 60, 180, () => { surf(ell(0, -180, 150, 34), -150, -214, 300, 68, DOUGH, { hatch: false, rim: false, lw: .8 }); }); X.restore(); X.save(); X.translate(170, -40); vanillaBottle(0, 40, .55); X.restore(); });
     for (let k = 0; k < 6; k++) { const u = (t * .7 + k / 6) % 1; sparkle(170 + k * 150, 760 + (k % 2) * 200 - 50 * u, .55 * Math.sin(u * Math.PI) * p(t, a0, .4)); }
   }
   function ctaF(t) {
@@ -1149,7 +1155,7 @@ const FILME = (() => {
           X.save(); X.translate(540, 515); X.scale(b, b); X.globalAlpha *= .3 + .7 * u; txt('no WhatsApp', 0, 0, 84, { fill: mix('#9a8a80', RED, u), maxW: 820 }); X.restore();
         });
         X.restore(); }
-      X.save(); X.translate(0, 900 * E.i(sw)); X.globalAlpha = 1 - sw;
+      X.save(); X.translate(-1150 * sw, 0);
       chatBubble(t, 280, 900);
       { const ps = E.back(p(t, T.entra + .1, .45)); if (ps > 0) { X.save(); X.translate(720, 990); X.scale(ps, ps); X.rotate(.25 * (1 - E.o(p(t, T.entra + .1, .45)))); X.translate(-720, -990); phone(t); X.restore(); } }
       const pa = E.back(p(t, T.link - .04, .35)), pul = 1 + .08 * bump(t, T.bio, .3);
@@ -1188,7 +1194,7 @@ const FILME = (() => {
 
   // ---------- textos de tela (sempre abaixo de y 320) ----------
   function hookText(t) {
-    const out = p(t, 1.78, .22);
+    const out = p(t, 1.7, .19);
     if (out >= 1) return;
     const L = [['PARA DE COMPRAR', 372, 84, '#ffffff'], ['BISCOITO DE', 474, 84, '#ffffff'], ['PACOTE!', 606, 150, RED]];
     L.forEach(([s, y, sz, col], k) => {
@@ -1208,7 +1214,7 @@ const FILME = (() => {
     // NÃO GRUDA
     { const a = p(t, T.maos - .05, .3), o = p(t, T.nao - .2, .15); if (a > 0 && o < 1) bigText('NÃO GRUDA!', 540, 395, 96, '#ffffff', lerp(1.25, 1, E.o(a)) * (1 - .15 * o), cl(a * 3) * (1 - o), { inner: ['#2fae6a', 8], maxW: 900, rot: -.02 }); }
     // NÃO SOVA!
-    { const a = p(t, T.sova - .05, .2), o = p(t, T.enrola - .1, .2); if (a > 0 && o < 1) { const shv = t < T.sova + .5 ? Math.sin(t * 85) * 9 * (1 - p(t, T.sova, .5)) : 0; bigText('NÃO SOVA!', 540 + shv, 410, 150, RED, lerp(1.4, 1, E.o(a)) * (1 - .15 * o), cl(a * 3) * (1 - o), { inner: ['#ffffff', 10], rot: -.05, maxW: 860 }); } }
+    { const a = p(t, T.sova - .05, .2), o = p(t, T.sova + .28, .18); if (a > 0 && o < 1) { const shv = t < T.sova + .5 ? Math.sin(t * 85) * 9 * (1 - p(t, T.sova, .5)) : 0; bigText('NÃO SOVA!', 540 + shv, 410, 150, RED, lerp(1.4, 1, E.o(a)) * (1 - .15 * o), cl(a * 3) * (1 - o), { inner: ['#ffffff', 10], rot: -.05, maxW: 860 }); } }
     // ENROLA
     { const a = p(t, T.enrola - .03, .3), o = p(t, T.geladeira - .35, .2); if (a > 0 && o < 1) bigText('ENROLA', 540, 400, 104, '#fff4d6', lerp(1.25, 1, E.o(a)) * (1 - .15 * o), cl(a * 3) * (1 - o), { inner: ['#cfa267', 8], rot: -.03 }); }
     // CORTA AS RODELAS
@@ -1238,8 +1244,9 @@ const FILME = (() => {
       KEYS.push(
         [0, .01, ZA + 540, 905, 1.1],
         [.01, 1.45, ZA + 540, 900, 1.15],
-        [1.45, 1.92, ZA + 560, 960, 1.0],
-        [1.92, 2.3, ZB + 540, 870, 1.3],
+        [1.45, 1.89, ZA + 560, 960, 1.0],
+        [1.89, 1.9, ZB + 540, 860, 1.4],
+        [1.9, 2.3, ZB + 540, 870, 1.3],
         [2.3, T.voce - .1, ZB + 540, 900, 1.04],
         [T.voce - .1, T.que - .2, ZC + 540, 850, .98],
         [T.que - .2, T.tigela - .35, ZC + 540, 845, 1.04],
