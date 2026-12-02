@@ -22,5 +22,57 @@
   ]
  ],
  "respiro": 0.3,
- "removidos": []
+ "removidos": [],
+ "plano": {
+  "cenas": [
+   {
+    "de": 0,
+    "modo": "anim",
+    "custom": "filme",
+    "texto": "Você faz arroz errado! E é por isso que ele empapa. Primeiro: lava o arroz até a água sair clarinha. Isso tira o amido que gruda. Na panela, um fio de óleo e dois dentes de alho picados. Doura o alho e coloca uma xícara de arroz. Refoga até ele ficar branquinho e fazer barulho de areia. Agora o segredo: duas xícaras de água fervendo e uma colher de chá de sal. Fogo baixo, tampa, e não mexe! Uns quinze minutos, até a água secar. Desliga e deixa abafado mais cinco minutos. Solta com o garfo: fica soltinho, grão por grão! Entra no grupo de receitas no WhatsApp, o link tá na bio. E os produtos de cozinha que eu uso também tão na bio!"
+   }
+  ],
+  "storyboard": [
+   [
+    0.0,
+    "GANCHO: 'VOCÊ FAZ / ARROZ / ERRADO!' (ERRADO! vermelho, carimbo com tremor) + prato de borda verde com bloco de arroz empapado e colher fincada entrando com zoom-punch e impacto; em 'empapa' a colher levanta o bloco inteiro grudado (fios de goma) e X vermelho"
+   ],
+   [
+    3.0,
+    "LAVAR: cuba inox com torneira de parede, peneira com arroz cru sobre tigela de vidro; '1º LAVA O ARROZ'; torneira abre em 'lava', água turva escorrendo; em 'clarinha' a água fica azul-clara ('CLARINHA!'); 'tira o amido': partículas brancas voam e formam o selo AMIDO = COLA riscada em 'gruda'"
+   ],
+   [
+    7.6,
+    "FOGÃO branco esmaltado 4 bocas (tampa de vidro levantada): panela de alumínio cai no fogo em 'panela', chama acende; garrafa despeja fio de óleo; tábua com alho: dentes 1-2 em 'dois dentes', faca pica em 'picados', alho voa pra panela e doura com chiado; xícara medidora despeja o arroz"
+   ],
+   [
+    13.3,
+    "REFOGA: close de cima, colher de pau girando, grãos ficam branquinhos em 'branquinho'; ondas sonoras + ampulheta 'barulho de areia'"
+   ],
+   [
+    16.1,
+    "'O SEGREDO' com brilho; chaleira verde esmaltada despeja água (contador chega a 2 em 'duas'), fervura com bolhas e termômetro 100 °C em 'fervendo'; colher de chá despeja sal brilhante em 'sal'"
+   ],
+   [
+    20.1,
+    "close no botão: gira pra BAIXO e a chama diminui; tampa de vidro cai e encaixa com click; colher se aproxima e leva 'NÃO MEXE!' e recua; timer chega a 15 em 'quinze'; água seca e aparecem furinhos de vapor"
+   ],
+   [
+    24.2,
+    "botão volta a desligar, chama apaga com fumacinha; pano de prato voa da alça do forno e cobre a panela ('ABAFADO'); relógio '+5 MIN' em 'cinco'"
+   ],
+   [
+    26.5,
+    "tampa e pano saem com nuvem de vapor; garfo solta o arroz e grãos pulam; selo 'SOLTINHO' com check; lupa mostra grão por grão"
+   ],
+   [
+    29.3,
+    "CTA vermelho com estampa de tigelas: faixa 'Entra no grupo de receitas no WhatsApp', celular com chat (mensagens em grupo/receitas/WhatsApp/link), balão verde, etiqueta pendurada '👉 link na bio' com seta em 'bio'; bancada de granito com tigelas fumegando"
+   ],
+   [
+    32.14,
+    "faixa vira para 'Produtos de cozinha que eu uso → link na bio'; celular cai e painel perfurado desce no lugar com colher de pau, peneira, panela com tampa de vidro e chaleira; '@receitandoia' digitado com cursor e sublinhado"
+   ]
+  ]
+ }
 }
