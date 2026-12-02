@@ -1164,7 +1164,7 @@ const FILME = (() => {
     if (sw < 1) {
       const fx = 1 - E.i(p(t, T.e - .14, .16)), a = E.back(p(t, T.entra - .02, .45));
       if (fx > 0 && a > 0) { X.save(); X.translate(540, 480); X.scale(a * fx, a); X.translate(-540, -480);
-        azCard(80, 340, 920, 280, -.015 + Math.sin(t * 1.2) * .005, () => {
+        azCard(100, 340, 880, 280, -.015 + Math.sin(t * 1.2) * .005, () => {
           txt('Entra no grupo', 540, 430, 72, { maxW: 820 });
           const u = E.o(p(t, T.whats - .05, .25)), b = 1 + .08 * bump(t, T.whats - .02, .3);
           X.font = FONT(52); const w1 = X.measureText('de receitas no ').width, w2 = X.measureText('WhatsApp').width, x0 = 540 - (w1 + w2) / 2;
@@ -1184,7 +1184,7 @@ const FILME = (() => {
     if (sw > 0) {
       const fx = E.o(p(t, T.e + .02, .16));
       if (fx > 0) { X.save(); X.translate(540, 480); X.scale(fx * (1 + .015 * bump(t, T.produtos, .3)), 1); X.translate(-540, -480);
-        azCard(80, 340, 920, 280, .012, () => {
+        azCard(100, 340, 880, 280, .012, () => {
           txt('Produtos de cozinha', 540, 430, 68, { maxW: 820 });
           const l2 = E.o(p(t, T.cozinha - .05, .3)); if (l2 > 0) { X.save(); X.globalAlpha *= l2; X.font = FONT(50); const w1 = X.measureText('que eu uso ').width, w2 = X.measureText('→ link na bio').width, x0 = 540 - (w1 + w2) / 2; txt('que eu uso ', x0, 532, 50, { align: 'left' }); txt('→ link na bio', x0 + w1, 532, 50, { align: 'left', fill: RED }); X.restore(); }
         });
@@ -1315,12 +1315,13 @@ const FILME = (() => {
         [26.7, 28.3, ZH + 560, 908, 1.48],
         [28.3, 28.6, ZI + 540, 960, 1.0],
         [28.6, T.e - .2, ZI + 540, 950, 1.08],
-        [T.e - .2, DUR, ZI + 540, 958, 1.03]
+        [T.e - .2, T.e + .25, ZI + 540, 958, 1.0],
+        [T.e + .25, DUR, ZI + 540, 958, 1.02]
       );
       PUN.push([T.pudim, .03], [T.furinho, .06], [T.demais, .07], [T.calda, .03], [T.forma, .03], [T.fogo, .03], [T.caramelo, .03], [T.dourado, .04], [T.laterais, .02], [T.tigela, .02], [T.lata, .03], [T.condensado, .02], [T.medida, .02], [T.tres, .02], [T.ovos, .03], [T.fouet, .02], [T.liquid, .06], [T.peneira, .03], [T.forma2, .03], [T.aluminio, .02], [T.forno, .03], [T.graus, .04], [T.banho, .03], [T.meia, .03], [T.horas, .03], [T.des + .5, .06], [T.lisinho, .03], [T.cremoso, .03], [T.furinho2, .06], [T.bio, .03], [T.produtos, .03], [T.bio2, .03]);
       SHK.push([0, 12, .4], [T.furinho, 10, .35], [T.demais, 14, .45], [T.liquid, 10, .35], [T.des + .5, 9, .3], [T.furinho2, 8, .3]);
       const S = [
-        [.05, 'impact', .5], [.06, 'thud', .4], [.09, 'whoosh', .14], [T.pudim, 'pop', .14], [T.cheio, 'pop2', .12], [T.cheio + .05, 'swish', .1], [T.furinho, 'stamp', .32], [T.furinho + .02, 'error', .12],
+        [.05, 'impact', .9], [.06, 'thud', .7], [.09, 'whoosh', .2], [T.pudim, 'pop', .14], [T.cheio, 'pop2', .12], [T.cheio + .05, 'swish', .1], [T.furinho, 'stamp', .32], [T.furinho + .02, 'error', .12],
         [2.05, 'swish', .14], [2.3, 'pop', .16], [T.bater - .05, 'spin', .26], [T.bater + .1, 'zap', .1], [T.demais - .1, 'stamp', .34], [T.demais - .08, 'error', .14], [2.7, 'pop2', .1],
         [3.3, 'whoosh', .2], [T.calda, 'pop', .18], [T.xicara, 'pop', .16], [T.acucar, 'swish', .14], [T.acucar + .1, 'shimmer', .12], [T.forma, 'thud', .18],
         [T.fogo - .05, 'click', .22], [T.fogo, 'whoosh', .12], [T.virar, 'pop2', .08], [T.caramelo, 'shimmer', .24], [T.dourado, 'ding', .2],
