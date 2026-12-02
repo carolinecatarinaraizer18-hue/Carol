@@ -22,5 +22,65 @@
   ]
  ],
  "respiro": 0.3,
- "removidos": []
+ "removidos": [],
+ "plano": {
+  "cenas": [
+   {
+    "de": 0,
+    "modo": "anim",
+    "custom": "filme",
+    "texto": "Seu pudim fica cheio de furinho? O erro é bater demais! Primeiro a calda: uma xícara de açúcar na forma, no fogo, até virar caramelo dourado. Espalha pelas laterais. Agora, numa tigela: uma lata de leite condensado, a mesma medida de leite e três ovos. Mistura com um fouet, sem bater no liquidificador, e passa na peneira. Despeja na forma, cobre com papel alumínio e leva ao forno a cento e sessenta graus, em banho-maria, por uma hora e meia. Gela por seis horas e desenforma. Fica lisinho, cremoso e sem nenhum furinho! Entra no grupo de receitas no WhatsApp, o link tá na bio. E os produtos de cozinha que eu uso também tão na bio!"
+   }
+  ],
+  "storyboard": [
+   [
+    0.0,
+    "GANCHO: 'SEU PUDIM FICA / CHEIO DE / FURINHO?' (FURINHO? vermelho, carimbo com tremor) sobre pudim feio com textura de esponja no prato; lupa passa mostrando os furos (círculos vermelhos); em 'erro é bater demais' liquidificador pequeno bate forte, bolhas voam pro pudim, X vermelho + 'BATER DEMAIS!'"
+   ],
+   [
+    3.4,
+    "CALDA: fogão de vidro preto no mármore, forma de alumínio com furo no meio; 'A CALDA'; xícara de porcelana despeja açúcar em 'açúcar'; chama azul acende em 'fogo'; açúcar derrete branco→âmbar com bolhas, raios e 'CARAMELO DOURADO'; 'Espalha pelas laterais': forma levanta e inclina, calda cobre as paredes, setas circulares"
+   ],
+   [
+    9.2,
+    "TIGELA de porcelana sálvia: ficha 'Na tigela' com checks vermelhos; lata genérica abre e derrama fio grosso; garrafa de leite enche a mesma lata ('mesma medida'), lata despeja o leite; 3 ovos pulam do pratinho e quebram com contador 1-2-3"
+   ],
+   [
+    13.9,
+    "zoom: fouet girando suave (massa lisa, sem espuma); liquidificador surge de lado e leva X + 'SEM LIQUIDIFICADOR!'"
+   ],
+   [
+    16.7,
+    "peneira sobre jarra de porcelana: tigela derrama, fios lisos escorrem, bolhinhas ficam presas na tela ('segura as bolhas')"
+   ],
+   [
+    17.8,
+    "jarra despeja fio liso na forma caramelizada; papel alumínio cai brilhante, cobre e é apertado nas bordas"
+   ],
+   [
+    20.3,
+    "FORNO de embutir inox com vidro escuro: porta abre, assadeira entra, fecha e acende; display rola até 160 °C; zoom em corte: forma no banho-maria (água ondulando, vapor); timer 1h → 1h30"
+   ],
+   [
+    24.4,
+    "geladeira inox abre com luz fria, forma entra na prateleira, termômetro 4 °C, relógio gira rápido '6 HORAS'"
+   ],
+   [
+    25.5,
+    "desenforma: prato desce, vira em arco, forma sobe e sai, pudim liso balança com calda âmbar escorrendo; anel e faíscas"
+   ],
+   [
+    26.3,
+    "close: reflexo correndo em 'lisinho', colher tira porção cremosa, lupa sem achar furo, selo '0 FURINHOS' com check"
+   ],
+   [
+    28.4,
+    "CTA vermelho com estampa de pudins: placa com borda de azulejo 'Entra no grupo de receitas no WhatsApp', celular com chat + balão verde genérico, '👉 link na bio' com seta em 'bio'"
+   ],
+   [
+    31.76,
+    "placa vira para 'Produtos de cozinha que eu uso → link na bio'; trilho de latão com fouet e peneira, prateleira com forma e tigela; '@receitandoia' digitado com cursor e sublinhado; bandeja de mini pudins no mármore"
+   ]
+  ]
+ }
 }
