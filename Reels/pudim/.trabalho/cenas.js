@@ -3,6 +3,12 @@
 // louça de porcelana, forma de alumínio com furo no meio, luz âmbar entrando na diagonal.
 // ZA pudim furado (gancho) · ZB fogão/calda · ZC tigela (lata, leite, ovos, fouet) · ZD peneira · ZE forma + papel alumínio
 // · ZF forno de embutir inox (corte do banho-maria) · ZG geladeira · ZH desenforma + pudim perfeito · ZI CTA vermelho.
+// legenda: o agrupamento do motor junta palavras curtas ao grupo anterior mesmo depois de ponto final
+// ("laterais. Agora", "ovos. Mistura"). Aqui só reparte os grupos no fim de frase (. ! ?) — sem mexer em textos/tempos nem no motor.
+if (window.MQ && typeof MQ.grupos === 'function' && !MQ.__fimFrase) {
+  const g0 = MQ.grupos; MQ.__fimFrase = true;
+  MQ.grupos = (...a) => { const out = []; for (const [s0, e0] of g0(...a)) { let st = s0; for (let i = s0; i < e0; i++) if (/[.!?…]$/.test(MQ.WORDS[i].w)) { out.push([st, i]); st = i + 1; } out.push([st, e0]); } return out; };
+}
 const FILME = (() => {
   const INK = '#1E1612', TAU = Math.PI * 2, RED = '#E53935';
   let X, T = {}, TT = 0, LW = 4, DUR = 34.5, V = { x0: 0, y0: 0, x1: 1080, y1: 1920 }, CZ = 1, CY = 960;
@@ -206,7 +212,7 @@ const FILME = (() => {
     X.fillStyle = 'rgba(60,40,20,.3)'; X.fillRect(x0, CAB, x1 - x0, 14);
   }
   function towel(x, y, t, c) {
-    X.save(); X.translate(x, y); X.rotate(Math.sin(t * 1.3 + c) * .02);
+    X.save(); X.translate(x, y); X.rotate(Math.sin(t * 1.6 + c) * .05);
     const pth = () => { X.moveTo(0, 0); X.lineTo(130, 0); X.quadraticCurveTo(140, 150, 130, 300); X.lineTo(4, 306); X.quadraticCurveTo(-8, 150, 0, 0); X.closePath(); };
     X.fillStyle = 'rgba(40,30,20,.25)'; X.save(); X.translate(8, 10); X.beginPath(); pth(); X.fill(); X.restore();
     X.save(); X.beginPath(); pth(); X.clip(); X.fillStyle = '#f3ead8'; X.fillRect(-10, 0, 160, 320);
@@ -231,7 +237,9 @@ const FILME = (() => {
       surf(ell(kx, CAB + 360, 15, 15), kx - 15, CAB + 345, 30, 30, BRASS, { hatch: false, lw: .7, specA: 1 });
       const gu = (TT * .4 + c * .37) % 1; if (gu < .25) sparkle(kx, CAB + 360, .4, Math.sin(gu / .25 * Math.PI));
       if (((c % 3) + 3) % 3 === 1) towel(x + dw / 2 - 65, CAB + 100, t, c);
+      const g2 = (TT * .45 + c * .23) % 1; if (g2 < .3) { const u = g2 / .3; sparkle(x + dw / 2 - 30 + 60 * u, CAB + 92, .45, Math.sin(u * Math.PI)); }
     }
+    X.save(); X.globalCompositeOperation = 'lighter'; for (let bx = Math.floor(x0 / 1100) * 1100 - 1100 + (TT * 160) % 1100; bx < x1 + 400; bx += 1100) { X.fillStyle = 'rgba(255,200,130,.08)'; X.beginPath(); X.moveTo(bx, CAB); X.lineTo(bx + 140, CAB); X.lineTo(bx - 160, FL); X.lineTo(bx - 300, FL); X.closePath(); X.fill(); } X.restore();
     X.fillStyle = '#cdbf9f'; X.fillRect(x0, FL - 20, x1 - x0, 20);
     for (let x = Math.floor(x0 / 160) * 160; x < x1; x += 160) { const fg = X.createLinearGradient(0, FL, 0, 2000); fg.addColorStop(0, ((x / 160) % 2) ? '#a8774a' : '#97683e'); fg.addColorStop(1, '#6a4422'); X.fillStyle = fg; X.fillRect(x, FL, 160, 200); line([x, FL, x, 2100], 2, 'rgba(60,30,10,.4)'); }
   }
@@ -290,7 +298,7 @@ const FILME = (() => {
     const body = frust(Rt, Rb, H, ky);
     surf(body, -Rb, -H, 2 * Rb, H + Rb * ky, ug ? ['#fbefc8', '#e9cf8e', '#c29d5c'] : CUST, { specA: ug ? .12 : .5, rimC: 'rgba(255,190,110,.55)' });
     X.save(); X.beginPath(); body(); X.clip();
-    X.lineWidth = 46; X.strokeStyle = `rgba(178,92,18,${ug ? .3 : .55})`; X.beginPath(); X.ellipse(0, -H + 14, Rt * 1.02, Rt * ky, 0, 0, Math.PI); X.stroke();
+    X.lineWidth = 46; X.strokeStyle = `rgba(178,92,18,${ug ? .45 : .55})`; X.beginPath(); X.ellipse(0, -H + 14, Rt * 1.02, Rt * ky, 0, 0, Math.PI); X.stroke();
     X.lineWidth = 20; X.strokeStyle = `rgba(160,76,10,${ug ? .25 : .5})`; X.beginPath(); X.ellipse(0, -H + 6, Rt * 1.02, Rt * ky, 0, 0, Math.PI); X.stroke();
     if (ug > 0) for (let k = 0; k < 80; k++) {
       const u = rnd(k * 3.7 + 1) * 2 - 1, v = rnd(k * 5.3 + 2), xx = u * lerp(Rt, Rb, v) * .93;
@@ -324,7 +332,7 @@ const FILME = (() => {
     X.beginPath(); body(); X.lineWidth = LW; X.strokeStyle = INK; X.lineJoin = 'round'; X.stroke();
     // topo com calda âmbar translúcida
     const top = ell(0, -H, Rt, Rt * ky);
-    surf(top, -Rt, -H - Rt * ky, 2 * Rt, 2 * Rt * ky, ug ? ['#ecc888', '#c9924a', '#8e5a1c'] : ['#ffc46a', '#cf741c', '#7a3406'], { hatch: false, specA: ug ? .08 : .75, rimC: 'rgba(255,220,150,.5)' });
+    surf(top, -Rt, -H - Rt * ky, 2 * Rt, 2 * Rt * ky, ug ? ['#f2b45e', '#c06a1c', '#7a3a08'] : ['#ffc46a', '#cf741c', '#7a3406'], { hatch: false, specA: ug ? .3 : .75, rimC: 'rgba(255,220,150,.5)' });
     if (ug) for (let k = 0; k < 16; k++) { const a = rnd(k * 2.9) * TAU, d = .45 + rnd(k * 6.1) * .45, xx = Math.cos(a) * Rt * d, yy = -H + Math.sin(a) * Rt * ky * d, r = 4 + rnd(k) * 7; X.fillStyle = 'rgba(90,46,10,.7)'; X.beginPath(); X.ellipse(xx, yy, r, r * .5, 0, 0, TAU); X.fill(); }
     surf(ell(0, -H + 2, 46, 46 * ky), -46, -H - 15, 92, 34, ['#7a3406', '#4a1e02', '#2a0f00'], { hatch: false, spec: false, rim: false, lw: .8 });
     if (!ug) { X.fillStyle = 'rgba(255,248,226,.9)'; X.beginPath(); X.ellipse(-Rt * .45, -H - Rt * ky * .38, Rt * .26, 7, -.1, 0, TAU); X.fill(); X.beginPath(); X.ellipse(Rt * .4, -H + Rt * ky * .45, Rt * .12, 4, .1, 0, TAU); X.fill(); X.beginPath(); X.ellipse(-Rt * .12, -H + Rt * ky * .62, Rt * .08, 3, 0, 0, TAU); X.fill(); }
@@ -333,7 +341,7 @@ const FILME = (() => {
 
   // forma de pudim de alumínio (anel com furo no meio). kind: sugar|custard · melt 0→1 (branco→âmbar) · coat: calda nas paredes
   function formaD(x, by, s, o = {}) {
-    const H = 170, R = 240, Rb = 196, ky = .42, tr = 46;
+    const H = 170, R = 240, Rb = 196, ky = o.ky || .42, tr = 46;
     X.save(); X.translate(x, by); X.rotate(o.rot || 0); X.scale(s, s);
     if (o.shadow !== false) shadow(0, Rb * ky * .5, Rb * 1.15, Rb * ky * .7, .38);
     const rim = () => X.ellipse(0, -H, R - 10, (R - 10) * ky, 0, 0, TAU);
@@ -359,7 +367,9 @@ const FILME = (() => {
         if (ga > 0) for (let k = 0; k < 70; k++) { const a = rnd(k * 1.3) * TAU, d = Math.sqrt(rnd(k * 2.7)) * .92; X.fillStyle = k % 3 ? `rgba(255,255,255,${ga})` : `rgba(150,150,160,${ga * .6})`; X.fillRect(Math.cos(a) * rx * d - 2, yl + Math.sin(a) * ry * d - 2, 4, 4); }
         const m = o.melt || 0;
         if (m > .15 && m < 1.4) for (let k = 0; k < 9; k++) { const ph = (TT * 1.6 + rnd(k * 4.4)) % 1, a = rnd(k * 3.3) * TAU, d = .2 + rnd(k * 5.5) * .65, bx = Math.cos(a) * rx * d, byy = yl + Math.sin(a) * ry * d, r = (5 + rnd(k) * 9) * Math.sin(ph * Math.PI) * cl(m * 2) * (o.bub || 1); if (r < .5) continue; X.strokeStyle = 'rgba(255,236,190,.9)'; X.lineWidth = 2.5; X.beginPath(); X.ellipse(bx, byy, r, r * .6, 0, 0, TAU); X.stroke(); X.fillStyle = 'rgba(255,255,255,.7)'; X.beginPath(); X.arc(bx - r * .3, byy - r * .25, r * .22, 0, TAU); X.fill(); }
-        if (m > .6) { X.fillStyle = `rgba(255,250,220,${.8 * cl((m - .6) * 2.5)})`; X.beginPath(); X.ellipse(-rx * .35, yl - ry * .3, rx * .22, 6, -.1, 0, TAU); X.fill(); }
+        if (m > .6) { X.fillStyle = `rgba(255,250,220,${.8 * cl((m - .6) * 2.5)})`; X.beginPath(); X.ellipse(-rx * .35, yl - ry * .3, rx * .22, 6, -.1, 0, TAU); X.fill(); X.strokeStyle = `rgba(255,236,190,${.6 * cl((m - .6) * 2.5)})`; X.lineWidth = 4; X.beginPath(); X.ellipse(0, yl, rx * .8, ry * .8, 0, Math.PI * 1.1, Math.PI * 1.5); X.stroke(); X.beginPath(); X.ellipse(0, yl, rx * .6, ry * .6, 0, Math.PI * .1, Math.PI * .4); X.stroke(); }
+        const md = (o.mound || 0) * (1 - cl(m * 1.3));
+        if (md > .02) { const hx0 = 150, hy0 = yl - 6, hr = 120 * Math.sqrt(md); X.save(); X.beginPath(); X.moveTo(hx0 - hr, hy0 + 8); X.quadraticCurveTo(hx0 - hr * .4, hy0 - 70 * md, hx0, hy0 - 78 * md); X.quadraticCurveTo(hx0 + hr * .4, hy0 - 70 * md, hx0 + hr, hy0 + 8); X.quadraticCurveTo(hx0, hy0 + 30, hx0 - hr, hy0 + 8); X.closePath(); const gg = X.createLinearGradient(hx0 - hr, hy0 - 70, hx0 + hr, hy0 + 20); gg.addColorStop(0, '#ffffff'); gg.addColorStop(.6, '#f1efe9'); gg.addColorStop(1, '#c9c4ba'); X.fillStyle = gg; X.fill(); X.lineWidth = LW; X.strokeStyle = INK; X.stroke(); X.clip(); for (let k = 0; k < 40; k++) { X.fillStyle = k % 3 ? '#ffffff' : 'rgba(140,140,150,.5)'; X.fillRect(hx0 - hr + rnd(k * 1.7) * 2 * hr, hy0 - 75 * md + rnd(k * 3.1) * 90 * md, 4, 4); } X.restore(); }
       } else { X.fillStyle = 'rgba(255,255,255,.7)'; X.beginPath(); X.ellipse(-rx * .4, yl - ry * .35, rx * .2, 5, -.1, 0, TAU); X.fill(); }
       X.restore();
     }
@@ -376,7 +386,7 @@ const FILME = (() => {
     X.beginPath(); body(); X.fillStyle = metalH(-R, R, o.dark || 0); X.fill();
     hatchR(body, -R, -H, 2 * R, H + Rb * ky);
     X.save(); X.beginPath(); body(); X.clip(); for (let k = 1; k < 4; k++) { const yy = -H + k * H / 4, rr0 = lerp(R, Rb, k / 4); X.lineWidth = 4; X.strokeStyle = 'rgba(255,255,255,.55)'; X.beginPath(); X.ellipse(0, yy, rr0, rr0 * ky, 0, .1, Math.PI - .1); X.stroke(); X.lineWidth = 2; X.strokeStyle = 'rgba(60,70,80,.35)'; X.beginPath(); X.ellipse(0, yy + 4, rr0, rr0 * ky, 0, .1, Math.PI - .1); X.stroke(); }
-    if (o.glow > 0) { const gg = X.createLinearGradient(0, 0, 0, -H * .6); gg.addColorStop(0, `rgba(255,140,40,${.55 * o.glow})`); gg.addColorStop(1, 'rgba(255,140,40,0)'); X.fillStyle = gg; X.fillRect(-R, -H, 2 * R, H + Rb * ky); }
+    if (o.glow > 0) { const gg = X.createLinearGradient(0, 0, 0, -H * .6); gg.addColorStop(0, `rgba(255,140,40,${.22 * o.glow})`); gg.addColorStop(.3, 'rgba(255,140,40,0)'); gg.addColorStop(1, 'rgba(255,140,40,0)'); X.fillStyle = gg; X.fillRect(-R, -H, 2 * R, H + Rb * ky); }
     X.restore();
     X.beginPath(); body(); X.lineWidth = LW; X.strokeStyle = INK; X.lineJoin = 'round'; X.stroke();
     X.beginPath(); X.ellipse(0, -H, R, R * ky, 0, 0, TAU); X.lineWidth = 16 + LW * 2; X.strokeStyle = INK; X.stroke(); X.lineWidth = 16; X.strokeStyle = '#e1e6eb'; X.stroke();
@@ -427,7 +437,7 @@ const FILME = (() => {
   }
   function flames(cx, cy, rx, ry, a, t) {
     if (a <= 0) return;
-    glow(cx, cy - 10, rx * 1.2, '255,150,60', .35 * a);
+    glow(cx, cy + ry * .9, rx * .7, '255,150,60', .18 * a);
     for (let k = 0; k < 15; k++) {
       const an = Math.PI * (.04 + .92 * k / 14), x = cx + Math.cos(an) * rx, y = cy + Math.sin(an) * ry;
       const h = (34 + 12 * Math.sin(t * 23 + k * 1.7) + 8 * Math.sin(t * 37 + k)) * a, w = 13;
@@ -662,10 +672,12 @@ const FILME = (() => {
     if (t > 3.9 || !vis(ZA - 100, 0, ZA + 1180, 1920)) return;
     X.save(); X.translate(ZA, 0);
     teapot(150, 1066, .85, t); milkBottle(905, 1072, .72);
-    const mv = E.io(p(t, 2.12, .38)), px = lerp(540, 320, mv), sc = lerp(1.12, .8, mv);
+    const mv = E.io(p(t, 2.12, .38)), px = lerp(540, 320, mv), sc = lerp(1.12, .8, mv) * (1 + .22 * (1 - E.back(p(t, 0, .32))));
     const bob = 1 + .03 * bump(t, T.pudim - .03, .3) + .03 * bump(t, T.cheio - .03, .3) + .05 * bump(t, T.furinho - .03, .3);
     plateP(px, 1068, 350 * sc, 92 * sc);
-    pudimD(px, 1064, sc * bob, { ugly: 1, pool: .35, shadow: false });
+    pudimD(px, 1064, sc * bob, { ugly: 1, pool: .35, shadow: false, sy: 1 - .08 * bump(t, .1, .25) });
+    for (let k = 0; k < 8; k++) { const u = p(t, 0, .5); if (u >= 1) break; const a = Math.PI + k / 7 * Math.PI; sparkle(px + Math.cos(a) * (300 + 120 * u), 1064 + Math.sin(a) * (60 + 140 * u) - 100, .6 * (1 - u)); }
+    ring(t, px, 960, -.05, 200, 520, '#ffffff', .5);
     const fo = 1 - p(t, 2.05, .15);
     if (fo > 0) [[-120, -60], [70, -110], [160, -40], [-30, -20], [-170, -125], [20, -150]].forEach(([dx, dy], k) => { const u = E.back(p(t, T.furinho - .03 + k * .05, .3)); if (u <= 0) return; X.save(); X.globalAlpha = fo; X.lineWidth = 7; X.strokeStyle = RED; X.beginPath(); X.arc(px + dx * sc, 1064 + dy * sc, 24 * u, 0, TAU); X.stroke(); X.restore(); });
     // lupa passando pelos furinhos
@@ -680,7 +692,7 @@ const FILME = (() => {
       const sp = p(t, T.bater - .06, .12), foam = E.o(p(t, T.bater, .5));
       blender(790, 1066, .9 * ba, sp, t, foam);
       for (let k = 0; k < 16; k++) { const u = p(t, 2.66 + k * .04, .6); if (u <= 0 || u >= 1) continue; const [bx, byy] = arcP(E.io(u), 790, 760, px - 160 + rnd(k) * 320, 900 + rnd(k * 3) * 120, 140); const r = 8 + rnd(k * 2) * 12; X.save(); X.globalAlpha = 1 - E.i(u); X.fillStyle = 'rgba(255,255,255,.9)'; X.beginPath(); X.arc(bx, byy, r, 0, TAU); X.fill(); X.lineWidth = 3; X.strokeStyle = INK; X.stroke(); X.fillStyle = '#ffffff'; X.beginPath(); X.arc(bx - r * .35, byy - r * .35, r * .3, 0, TAU); X.fill(); X.restore(); }
-      const xs = p(t, T.demais - .03, .2);
+      const xs = p(t, T.demais - .14, .14);
       if (xs > 0) { bigX(790, 900, lerp(1.4, .9, E.o(xs)), xs, 150, 190); ring(t, 790, 900, T.demais, 120, 330, RED, .5); }
     }
     X.restore();
@@ -704,21 +716,21 @@ const FILME = (() => {
     rays(540, 860, 300, 440, 20, t * .4, ra * .7); glow(540, 860, 420, '255,190,90', ra * .5);
     const sp = p(t, T.espalha - .05, 1.3), lift = 80 * E.o(p(t, T.espalha - .12, .3)) * (1 - E.io(p(t, 9.0, .3)));
     const rot = .22 * Math.sin((t - T.espalha) * 7) * Math.sin(Math.PI * cl(sp));
-    const sugarIn = E.o(p(t, T.acucar + .1, .55)), melt = E.io(p(t, T.ate - .05, 1.15)) + .15 * bump(t, T.dourado - .03, .4);
+    const sugarIn = E.o(p(t, T.acucar + .05, .5)), mound = E.o(p(t, T.acucar + .05, .6)), melt = E.io(p(t, T.fogo + .15, T.dourado - T.fogo - .15)) + .12 * bump(t, T.dourado - .03, .4);
     const fb = 1 + .05 * bump(t, T.forma - .03, .3);
-    formaD(540, 1050 - lift, 1.1 * fb, { rot, level: .3 * sugarIn, kind: 'sugar', melt, coat: E.io(cl(sp * 1.1)), slosh: -rot * 2.4, glow: fa * .8, bub: 1 - cl(sp * 2) });
+    formaD(540, 1000 - lift, 1.1 * fb, { rot, ky: .62, level: .3 * sugarIn, mound, kind: 'sugar', melt, coat: E.io(cl(sp * 1.1)), slosh: -rot * 2.4, glow: 0, bub: 1 - cl(sp * 2) });
     if (lift > 1) shadow(540, 1060, 260, 30, .2);
-    flames(540, 1068, 210, 70, fa, t);
+    flames(540, 1000, 215, 134, fa, t);
     if (t > T.fogo - .05 && t < T.fogo + .4) for (let k = 0; k < 6; k++) { const u = p(t, T.fogo - .05 + k * .03, .3); if (u > 0 && u < 1) sparkle(400 + k * 55, 1080 - 60 * u, .4 * Math.sin(u * Math.PI)); }
     // brilho dourado
     if (t > T.dourado - .05 && t < T.espalha + .6) for (let k = 0; k < 7; k++) { const u = (t * .9 + k / 7) % 1; sparkle(400 + k * 46, 830 - 30 * u + (k % 2) * 30, .55 * Math.sin(u * Math.PI)); }
     // xícara de açúcar
     const ca = E.back(p(t, T.xicara - .06, .4)) * (1 - E.i(p(t, T.forma + .35, .3)));
     if (ca > 0) {
-      const tilt = -1.9 * E.io(p(t, T.acucar - .1, .3)), cx = 770, cy = 600 - 20 * (1 - ca), s = 1.2 * ca;
+      const tilt = -1.9 * E.io(p(t, T.acucar - .1, .3)), cx = 770, cy = 520 - 20 * (1 - ca), s = 1.2 * ca;
       teacup(cx, cy, tilt, s, 1 - p(t, T.acucar + .15, .5));
       const st = p(t, T.acucar + .05, .01) * (1 - p(t, T.forma + .2, .2));
-      if (st > 0) { const [lx, ly] = rotPt(cx, cy, tilt, s, -92, -54); for (let k = 0; k < 28; k++) { const u = (t * 2.3 + k / 28) % 1; sparkle(lx - 10 + Math.sin(k * 2.3) * 12 - u * 30, lerp(ly, 900, u), .14 + .06 * (k % 3), st, '#ffffff'); } }
+      if (st > 0) { const [lx, ly] = rotPt(cx, cy, tilt, s, -80, -54); const ty = 1000 - 51 * 1.1 - 80 * 1.1 * mound; stream(fall(lx, ly, 705, ty, 8), 18, '#ffffff', st); for (let k = 0; k < 30; k++) { const u = (t * 2.6 + k / 30) % 1, gx = lerp(lx, 705, u * u) + Math.sin(k * 2.3) * 16, gy = lerp(ly, ty, u); X.save(); X.globalAlpha = st; X.fillStyle = k % 4 ? '#ffffff' : '#c9c4ba'; X.fillRect(gx - 3, gy - 3, 6, 6); X.strokeStyle = 'rgba(30,22,18,.5)'; X.lineWidth = 1; X.strokeRect(gx - 3, gy - 3, 6, 6); X.restore(); } }
       const pa = E.back(p(t, T.xicara - .04, .35)) * (1 - E.i(p(t, T.fogo - .1, .25)));
       if (pa > 0) pill(330, 700, '1 xícara de açúcar', 46, REDP, '#ffffff', pa, -.03);
     }
@@ -726,11 +738,11 @@ const FILME = (() => {
     // setas circulares em 'laterais'
     const la = E.o(p(t, T.laterais - .05, .3)) * (1 - p(t, 9.15, .2));
     if (la > 0) {
-      X.save(); X.globalAlpha = la; X.translate(540, 1050 - lift - 187); X.scale(1, .42);
+      X.save(); X.globalAlpha = la; X.translate(540, 1000 - lift - 187); X.scale(1, .62);
       for (let k = 0; k < 2; k++) { const a0 = t * 3 + k * Math.PI; X.lineWidth = 16; X.strokeStyle = INK; X.beginPath(); X.arc(0, 0, 330, a0, a0 + 1.6); X.stroke(); X.lineWidth = 9; X.strokeStyle = '#ffffff'; X.stroke();
         const ex = Math.cos(a0 + 1.6) * 330, ey = Math.sin(a0 + 1.6) * 330, d = a0 + 1.6 + Math.PI / 2; X.fillStyle = '#ffffff'; X.strokeStyle = INK; X.lineWidth = 4; X.beginPath(); X.moveTo(ex + Math.cos(d) * 30, ey + Math.sin(d) * 30); X.lineTo(ex + Math.cos(d + 2.3) * 26, ey + Math.sin(d + 2.3) * 26); X.lineTo(ex + Math.cos(d - 2.3) * 26, ey + Math.sin(d - 2.3) * 26); X.closePath(); X.fill(); X.stroke(); }
       X.restore();
-      pill(540, 640, 'pelas laterais', 40, ['#ffe0a8', '#e8962e', '#9a5208'], '#ffffff', E.back(p(t, T.laterais - .05, .35)) * (1 - p(t, 9.15, .2)), .02);
+      pill(540, 560, 'pelas laterais', 42, ['#ffe0a8', '#e8962e', '#9a5208'], '#ffffff', E.back(p(t, T.laterais - .05, .35)) * (1 - p(t, 9.15, .2)), .02);
     }
     X.restore();
   }
@@ -777,7 +789,7 @@ const FILME = (() => {
   function bowlScene(t) {
     if (t < 8.7 || t > 17.4 || !vis(ZC - 100, 0, ZC + 1180, 1920)) return;
     X.save(); X.translate(ZC, 0);
-    checklist(t, E.back(p(t, T.tigela - .05, .45)) * (1 - E.i(p(t, T.mistura - .2, .25))));
+    checklist(t, E.back(p(t, T.agora - .12, .3)) * (1 - E.i(p(t, T.mistura - .2, .25))));
     // pratinho com 3 ovos
     const used = EGGT().reduce((a, tk) => a + (t > tk - .16 ? 1 : 0), 0), da = 1 - E.i(p(t, T.mistura - .2, .25));
     if (da > 0) { X.save(); X.translate(820, 1076); X.scale(da, da); eggDish(0, 0, 3 - used); X.restore(); }
@@ -910,7 +922,7 @@ const FILME = (() => {
     surf(rr(220, 372, 640, 94, 12), 220, 372, 640, 94, DARKG, { hatch: false, specA: .2 });
     surf(rr(430, 386, 220, 66, 10), 430, 386, 220, 66, ['#2a1a0a', '#140c04', '#000000'], { hatch: false, spec: false, rim: false, lw: .7 });
     glow(540, 419, 130, '255,170,60', .12 + .25 * lit);
-    const v = 160 * E.io(p(t, T.cento - .05, T.graus - T.cento + .15));
+    const v = 160 * E.io(p(t, T.cento - .1, 21.5 - T.cento + .1));
     drum(466, 419, odo(v, 2)); drum(506, 419, odo(v, 1)); drum(546, 419, v); txt('°C', 604, 421, 32, { fill: '#ffbf5a' });
     [290, 370, 710, 790].forEach((kx, k) => { surf(ell(kx, 419, 27, 27), kx - 27, 392, 54, 54, INOX, { hatch: false, lw: .8, specA: .9 }); X.save(); X.translate(kx, 419); X.rotate(k === 1 ? -2.4 + 2.2 * E.o(p(t, T.forno, .3)) : k === 2 ? -2.4 + 1.9 * E.io(p(t, T.cento - .05, .7)) : -2.4 + k * .3); line([0, 0, 0, -20], 5, INK); X.restore(); });
     glow(820, 450, 14, '120,255,140', .9 * lit);
@@ -950,6 +962,7 @@ const FILME = (() => {
     surf(rr(176, 1182, 728, FL - 1196, 10), 176, 1182, 728, FL - 1196, CREAM, { spec: false });
     X.save(); X.lineWidth = 5; X.strokeStyle = 'rgba(134,160,122,.7)'; X.beginPath(); X.roundRect(214, 1218, 652, FL - 1270, 8); X.stroke(); X.restore();
     surf(rr(420, 1240, 240, 22, 11), 420, 1240, 240, 22, BRASS, { hatch: false, specA: .9, lw: .8 });
+    { const u = (t * .8) % 1; sparkle(430 + 220 * u, 1091, .5, Math.sin(u * Math.PI)); const u2 = (t * .8 + .5) % 1; sparkle(430 + 220 * u2, 1251, .5, Math.sin(u2 * Math.PI)); }
     X.restore();
   }
 
@@ -1075,7 +1088,7 @@ const FILME = (() => {
     X.restore();
   }
   function phone(t) {
-    X.save(); X.translate(300, 930); X.scale(.74, .74); X.rotate(-.07 + Math.sin(t * 1.4) * .012);
+    X.save(); X.translate(300, 930); X.scale(.9, .9); X.rotate(-.07 + Math.sin(t * 1.4) * .012);
     shadow(10, 300, 190, 18, .5);
     surf(rr(-180, -290, 360, 640, 52), -180, -290, 360, 640, ['#6a6e76', '#33363c', '#141518'], { specA: .35 });
     X.save(); X.beginPath(); X.roundRect(-160, -270, 320, 600, 38); X.clip();
@@ -1100,7 +1113,7 @@ const FILME = (() => {
   }
   function chatBubble(t, x, y) {
     const a = E.back(p(t, T.grupo - .05, .45)); if (a <= 0) return;
-    X.save(); X.translate(x, y + Math.sin(t * 2) * 8); X.rotate(.05 + Math.sin(t * 2.2) * .03); X.scale(a, a);
+    const pu = a * (1 + .04 * Math.sin(t * 5) + .1 * (bump(t, T.receitas, .3) + bump(t, T.whats, .3) + bump(t, T.link, .3))); X.save(); X.translate(x, y + Math.sin(t * 2) * 8); X.rotate(.05 + Math.sin(t * 2.2) * .03); X.scale(pu, pu);
     const pth = () => { X.roundRect(-160, -96, 320, 162, 44); X.moveTo(-90, 60); X.lineTo(-150, 116); X.lineTo(-30, 64); };
     X.fillStyle = 'rgba(60,8,8,.35)'; X.save(); X.translate(8, 12); X.beginPath(); pth(); X.fill(); X.restore();
     surf(pth, -160, -96, 320, 212, GREEN, { hatch: false, specA: .6, lw: 1.1 });
@@ -1120,7 +1133,7 @@ const FILME = (() => {
     // bandeja com mini pudins
     shadow(530, y + 66, 380, 16, .45);
     surf(poly([170, y + 26, 890, y + 26, 910, y + 66, 150, y + 66]), 150, y + 26, 760, 40, ['#c98a56', '#8a5530', '#4e2c12'], { hatch: false, specA: .4 });
-    for (let k = 0; k < 6; k++) { const s = .2 * (1 + .1 * bump(t, T.entra + .1 + k * .06, .35)); pudimD(230 + k * 120, y + 50, s, { pool: .3, drip: .8 }); }
+    for (let k = 0; k < 6; k++) { const s = .2 * (1 + .1 * bump(t, T.entra + .1 + k * .06, .35)); pudimD(230 + k * 120, y + 50, s, { pool: .3, drip: .8, sy: 1 + .07 * Math.sin(t * 6 + k * 1.3) }); }
   }
   function hangSieve(x, y) {
     line([x, y, x, y + 70], 10, INK); line([x, y, x, y + 70], 5, '#c3cad2');
@@ -1197,23 +1210,23 @@ const FILME = (() => {
 
   // ---------- textos de tela (sempre abaixo de y 320) ----------
   function hookText(t) {
-    const out = p(t, 2.0, .18);
+    const out = p(t, 2.1, .13);
     if (out >= 1) return;
     const L = [['SEU PUDIM FICA', 380, 92, '#ffffff'], ['CHEIO DE', 484, 92, '#ffffff'], ['FURINHO?', 618, 150, RED]];
     L.forEach(([s, y, sz, col], k) => {
-      let sc = 1 - .2 * out, shv = 0;
+      let sc = (1 - .2 * out) * (1 + .06 * (1 - E.o(p(t, 0, .3)))), shv = t < .45 ? Math.sin(t * 80 + k * 2) * 8 * (1 - p(t, 0, .45)) : 0;
       if (k === 0) sc *= 1 + .08 * bump(t, T.pudim - .03, .3);
       if (k === 1) sc *= 1 + .1 * bump(t, T.cheio - .03, .3);
-      if (k === 2) { sc *= 1 + .2 * bump(t, T.furinho - .03, .26); if (t > T.furinho - .03 && t < T.furinho + .5) shv = Math.sin(t * 90) * 9 * (1 - p(t, T.furinho, .5)); }
+      if (k === 2) { sc *= 1 + .2 * bump(t, T.furinho - .03, .26); if (t > T.furinho - .03 && t < T.furinho + .5) shv += Math.sin(t * 90) * 9 * (1 - p(t, T.furinho, .5)); }
       bigText(s, 540 + shv, y, sz, col, sc, 1 - out, { inner: k === 2 ? ['#ffffff', 10] : null, rot: k === 2 ? -.04 + Math.sin(t * 3) * .01 : -.015, maxW: k === 2 ? 760 : 920 });
     });
   }
   function labelsText(t) {
-    { const a = p(t, T.demais - .05, .2), o = p(t, 3.22, .16); if (a > 0 && o < 1) { const shv = t < T.demais + .5 ? Math.sin(t * 85) * 9 * (1 - p(t, T.demais, .5)) : 0; bigText('BATER DEMAIS!', 540 + shv, 420, 128, RED, lerp(1.4, 1, E.o(a)) * (1 - .15 * o), cl(a * 3) * (1 - o), { inner: ['#ffffff', 10], rot: -.05, maxW: 940 }); } }
+    { const a = p(t, T.demais - .14, .14), o = p(t, 3.22, .16); if (a > 0 && o < 1) { const shv = t < T.demais + .5 ? Math.sin(t * 85) * 9 * (1 - p(t, T.demais, .5)) : 0; bigText('BATER DEMAIS!', 540 + shv, 420, 128, RED, lerp(1.4, 1, E.o(a)) * (1 - .15 * o), cl(a * 3) * (1 - o), { inner: ['#ffffff', 10], rot: -.05, maxW: 940 }); } }
     { const a = p(t, T.calda - .04, .3), o = p(t, T.xicara - .2, .16); if (a > 0 && o < 1) bigText('A CALDA', 540, 420, 130, '#ffd27a', lerp(1.3, 1, E.o(a)) * (1 - .15 * o), cl(a * 3) * (1 - o), { inner: ['#8a4108', 9], rot: -.03 }); }
     { const a = p(t, T.caramelo - .04, .3), o = p(t, T.espalha - .15, .2); if (a > 0 && o < 1) bigText('CARAMELO DOURADO', 540, 420, 96, '#ffcf5a', lerp(1.3, 1, E.o(a)) * (1 - .15 * o) * (1 + .08 * bump(t, T.dourado - .03, .3)), cl(a * 3) * (1 - o), { inner: ['#8a4108', 8], rot: -.03, maxW: 960 }); }
-    { const a = p(t, T.liquid - .05, .2), o = p(t, 16.36, .1); if (a > 0 && o < 1) { const shv = t < T.liquid + .5 ? Math.sin(t * 85) * 8 * (1 - p(t, T.liquid, .5)) : 0; bigText('SEM LIQUIDIFICADOR!', 540 + shv, 410, 96, RED, lerp(1.35, 1, E.o(a)) * (1 - .15 * o), cl(a * 3) * (1 - o), { inner: ['#ffffff', 9], rot: -.04, maxW: 960 }); } }
-    { const a = p(t, T.graus - .05, .25), o = p(t, T.banho - .32, .16); if (a > 0 && o < 1) bigText('160 °C', 540, 410, 140, '#ffbf5a', lerp(1.35, 1, E.o(a)) * (1 - .15 * o), cl(a * 3) * (1 - o), { inner: ['#7a3406', 9], rot: -.03 }); }
+    { const a = p(t, T.liquid - .05, .2), o = p(t, 16.36, .1); if (a > 0 && o < 1) { const shv = t < T.liquid + .5 ? Math.sin(t * 85) * 8 * (1 - p(t, T.liquid, .5)) : 0; bigText('SEM LIQUIDIFICADOR!', 540 + shv, 410, 86, RED, lerp(1.35, 1, E.o(a)) * (1 - .15 * o), cl(a * 3) * (1 - o), { inner: ['#ffffff', 9], rot: -.04, maxW: 860 }); } }
+    { const a = p(t, 21.46, .16), o = p(t, T.banho - .32, .16); if (a > 0 && o < 1) bigText('160 °C', 540, 410, 140, '#ffbf5a', lerp(1.35, 1, E.o(a)) * (1 - .15 * o), cl(a * 3) * (1 - o), { inner: ['#7a3406', 9], rot: -.03 }); }
     { const a = p(t, T.banho - .04, .28), o = p(t, T.por - .1, .18); if (a > 0 && o < 1) bigText('BANHO-MARIA', 540, 410, 116, '#bfe2ff', lerp(1.3, 1, E.o(a)) * (1 - .15 * o), cl(a * 3) * (1 - o), { inner: ['#2c56a0', 9], rot: -.03, maxW: 940 }); }
   }
   function timerBadge(t) {
@@ -1272,17 +1285,18 @@ const FILME = (() => {
         produtos: R(107), cozinha: R(109), que2: R(110), bio2: R(116)
       });
       KEYS.push(
-        [0, .01, ZA + 540, 930, 1.02],
-        [.01, 2.1, ZA + 540, 925, 1.06],
+        [0, .01, ZA + 540, 930, 1.16],
+        [.01, .32, ZA + 540, 928, 1.03],
+        [.32, 2.1, ZA + 540, 925, 1.06],
         [2.1, 2.5, ZA + 560, 930, 1.0],
         [2.5, 3.3, ZA + 560, 926, 1.04],
         [3.3, 3.62, ZB + 540, 900, 1.0],
         [3.62, T.fogo - .1, ZB + 540, 905, 1.05],
         [T.fogo - .1, T.caramelo, ZB + 540, 915, 1.13],
         [T.caramelo, T.espalha, ZB + 540, 920, 1.18],
-        [T.espalha, 9.1, ZB + 540, 905, 1.08],
-        [9.1, 9.45, ZC + 540, 900, 1.0],
-        [9.45, 13.78, ZC + 540, 895, 1.04],
+        [T.espalha, 9.0, ZB + 540, 905, 1.08],
+        [9.0, 9.28, ZC + 540, 900, 1.0],
+        [9.28, 13.78, ZC + 540, 895, 1.04],
         [13.78, 14.2, ZC + 500, 860, 1.3],
         [14.2, 16.55, ZC + 510, 858, 1.34],
         [16.55, 16.9, ZD + 540, 880, 1.04],
@@ -1300,24 +1314,25 @@ const FILME = (() => {
         [26.3, 26.7, ZH + 540, 905, 1.42],
         [26.7, 28.3, ZH + 560, 908, 1.48],
         [28.3, 28.6, ZI + 540, 960, 1.0],
-        [28.6, DUR, ZI + 540, 958, 1.03]
+        [28.6, T.e - .2, ZI + 540, 950, 1.08],
+        [T.e - .2, DUR, ZI + 540, 958, 1.03]
       );
       PUN.push([T.pudim, .03], [T.furinho, .06], [T.demais, .07], [T.calda, .03], [T.forma, .03], [T.fogo, .03], [T.caramelo, .03], [T.dourado, .04], [T.laterais, .02], [T.tigela, .02], [T.lata, .03], [T.condensado, .02], [T.medida, .02], [T.tres, .02], [T.ovos, .03], [T.fouet, .02], [T.liquid, .06], [T.peneira, .03], [T.forma2, .03], [T.aluminio, .02], [T.forno, .03], [T.graus, .04], [T.banho, .03], [T.meia, .03], [T.horas, .03], [T.des + .5, .06], [T.lisinho, .03], [T.cremoso, .03], [T.furinho2, .06], [T.bio, .03], [T.produtos, .03], [T.bio2, .03]);
-      SHK.push([T.furinho, 10, .35], [T.demais, 14, .45], [T.liquid, 10, .35], [T.des + .5, 9, .3], [T.furinho2, 8, .3]);
+      SHK.push([0, 12, .4], [T.furinho, 10, .35], [T.demais, 14, .45], [T.liquid, 10, .35], [T.des + .5, 9, .3], [T.furinho2, 8, .3]);
       const S = [
-        [0, 'impact', .22], [T.pudim, 'pop', .14], [T.cheio, 'pop2', .12], [T.cheio + .05, 'swish', .1], [T.furinho, 'stamp', .32], [T.furinho + .02, 'error', .12],
-        [2.05, 'swish', .14], [2.3, 'pop', .16], [T.bater - .05, 'spin', .26], [T.bater + .1, 'zap', .1], [T.demais, 'stamp', .34], [T.demais + .02, 'error', .14], [2.7, 'pop2', .1],
+        [0, 'impact', .5], [0, 'thud', .4], [.04, 'whoosh', .14], [T.pudim, 'pop', .14], [T.cheio, 'pop2', .12], [T.cheio + .05, 'swish', .1], [T.furinho, 'stamp', .32], [T.furinho + .02, 'error', .12],
+        [2.05, 'swish', .14], [2.3, 'pop', .16], [T.bater - .05, 'spin', .26], [T.bater + .1, 'zap', .1], [T.demais - .1, 'stamp', .34], [T.demais - .08, 'error', .14], [2.7, 'pop2', .1],
         [3.3, 'whoosh', .2], [T.calda, 'pop', .18], [T.xicara, 'pop', .16], [T.acucar, 'swish', .14], [T.acucar + .1, 'shimmer', .12], [T.forma, 'thud', .18],
         [T.fogo - .05, 'click', .22], [T.fogo, 'whoosh', .12], [T.virar, 'pop2', .08], [T.caramelo, 'shimmer', .24], [T.dourado, 'ding', .2],
         [T.espalha - .1, 'swish', .14], [T.espalha + .25, 'swish', .1], [T.laterais, 'spin', .16], [T.laterais + .1, 'shimmer', .12],
-        [9.1, 'whoosh', .18], [T.tigela, 'pop', .18], [T.uma2, 'pop', .16], [T.lata + .1, 'snap', .16], [T.leite1, 'swish', .12], [T.condensado, 'drop', .14], [T.condensado + .05, 'tick', .1],
+        [9.0, 'whoosh', .18], [T.agora - .1, 'pop', .14], [T.tigela, 'pop', .18], [T.uma2, 'pop', .16], [T.lata + .1, 'snap', .16], [T.leite1, 'swish', .12], [T.condensado, 'drop', .14], [T.condensado + .05, 'tick', .1],
         [T.mesma, 'pop', .16], [T.medida, 'swish', .1], [T.medida + .2, 'drop', .1], [T.leite2, 'drop', .14], [T.leite2 + .05, 'tick', .1],
         [T.tres, 'snap', .16], [T.tres + .25, 'drop', .1], [T.ovos, 'snap', .16], [T.ovos + .25, 'drop', .1], [T.ovos + .2, 'snap', .14], [T.ovos + .45, 'tick', .1],
         [13.78, 'zoomin', .14], [T.mistura, 'swish', .12], [T.fouet, 'pop', .14], [T.fouet + .1, 'swish', .1], [T.sem, 'swish', .14], [T.bater2, 'spin', .12], [T.liquid, 'stamp', .32], [T.liquid + .02, 'error', .13],
         [16.55, 'whoosh', .18], [T.passa, 'swish', .12], [T.peneira, 'shimmer', .18], [T.peneira + .2, 'drop', .08],
         [17.7, 'whoosh', .16], [T.despeja, 'pop', .14], [T.despeja + .15, 'swish', .1], [T.forma2, 'ding', .16], [T.cobre, 'swish', .14], [T.cobre + .33, 'thud', .16], [T.papel, 'shimmer', .16],
         [T.aluminio, 'tick', .1], [T.aluminio + .2, 'tick', .1], [T.aluminio + .4, 'tick', .1], [T.aluminio + .6, 'click', .14],
-        [20.2, 'whoosh', .18], [T.leva - .06, 'click', .16], [T.leva + .05, 'swish', .14], [T.forno - .02, 'click', .2], [T.forno + .15, 'zap', .08], [T.cento - .05, 'riser', .12], [T.cento + .2, 'tick', .1], [T.sessenta, 'tick', .1], [T.graus, 'ding', .22],
+        [20.2, 'whoosh', .18], [T.leva - .06, 'click', .16], [T.leva + .05, 'swish', .14], [T.forno - .02, 'click', .2], [T.forno + .15, 'zap', .08], [T.cento - .05, 'riser', .12], [T.cento + .2, 'tick', .1], [T.sessenta, 'tick', .1], [21.48, 'ding', .22],
         [22.18, 'zoomin', .16], [T.banho, 'shimmer', .2], [T.banho + .2, 'drop', .08], [T.uma, 'pop', .16], [T.hora, 'tick', .1], [T.meia, 'ding', .2],
         [24.22, 'whoosh', .18], [T.gela, 'click', .18], [T.gela + .25, 'thud', .14], [T.seis, 'spin', .2], [T.horas, 'ding', .16],
         [25.3, 'whoosh', .16], [T.des - .05, 'swish', .14], [T.des + .14, 'whoosh', .14], [T.des + .5, 'thud', .26], [T.des + .58, 'swish', .14], [T.des + .62, 'shimmer', .22],
