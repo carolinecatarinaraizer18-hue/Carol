@@ -508,14 +508,14 @@ const FILME = (() => {
     if (split < .34) { X.save(); X.globalAlpha = 1 - split * 3; egg(cx, 1024 - 166, 120, 160, 0, { peeled: true }); X.restore(); }
   }
   function hookLupa(t) {
-    const a = E.back(p(t, T.verde - .12, .32)) * (1 - E.i(p(t, 3.12, .14)));
+    const a = E.back(p(t, T.verde - .12, .32)) * (1 - E.i(p(t, 2.94, .12)));
     if (a <= 0) return;
     const hx2 = SXw(ZA + 690), hy = SY(966);
     X.save(); X.translate(hx2, hy); X.scale(a, a); X.translate(-hx2, -hy);
     lupa(hx2, hy, 118, () => { X.translate(hx2, hy); X.scale(1.9, 1.9); X.translate(-hx2, -hy); halfEgg(hx2, hy + 4, 128 * CZ * .62, 'verde', { shadow: false }); }, .6);
     X.restore();
     const xs = p(t, T.verde + .04, .18);
-    if (xs > 0) { X.save(); X.globalAlpha = 1 - p(t, 3.1, .12); bigX(hx2, hy, .5 * lerp(1.4, 1, E.o(xs)), xs, 150, 120); X.restore(); ring(t, hx2, hy, T.verde + .04, 90, 230, RED, .5); }
+    if (xs > 0) { X.save(); X.globalAlpha = 1 - p(t, 2.94, .12); bigX(hx2, hy, .5 * lerp(1.4, 1, E.o(xs)), xs, 150, 120); X.restore(); ring(t, hx2, hy, T.verde + .04, 90, 230, RED, .5); }
   }
 
   // ---------- 2. PARA! água fria (ZP) ----------
@@ -678,11 +678,11 @@ const FILME = (() => {
     if (tip > .3 && tip < 1 && t < T.vinagre + .5) { const u = p(t, T.vinagre - .02, .4); line([sx - 40, sy + 10, sx - 50, sy + 60 + 80 * u], 8 + LW * 1.4, INK, 1 - u); line([sx - 40, sy + 10, sx - 50, sy + 60 + 80 * u], 8, 'rgba(255,240,180,.95)', 1 - u); }
   }
   function fingerPress(t) {
-    const ain = p(t, 7.35, .12), aout = p(t, 8.1, .12); if (ain <= 0 || aout >= 1) return;
+    const ain = p(t, 7.35, .12), aout = p(t, 8.12, .2); if (ain <= 0 || aout >= 1) return;
     const px = PX - 200, py = 1036, pr = bump(t, T.abaixa + .08, .2) + bump(t, T.abaixa + .3, .2) + bump(t, T.fogo - .04, .2);
-    const off = 900 * (1 - E.o(ain)) + 900 * E.i(aout);
+    const off = 900 * (1 - E.o(ain)) + 800 * aout;
     // mão sobe da borda de baixo: indicador aponta para cima, antebraço desce e sai pela borda inferior
-    X.save(); X.translate(px - .51 * off, py + 4 + 10 * (1 - pr) + off); X.rotate(-1.1);
+    X.save(); X.translate(px - (aout > 0 ? .15 : .51) * off, py + 4 + 10 * (1 - pr) + off); X.rotate(-1.1);
     // antebraço desce para a esquerda e sai pela borda; palma fechada, indicador esticado, polegar por cima
     limbs([
       [[-200, 10, -520, 30, -900, 50, -1400, 70], 150],
@@ -978,19 +978,19 @@ const FILME = (() => {
     surf(top, cx - 270, by - 82, 540, 164, WOOD, { specA: .35 });
     X.save(); X.beginPath(); top(); X.clip(); X.strokeStyle = 'rgba(150,96,40,.3)'; X.lineWidth = 2.2; for (let k = 0; k < 7; k++) { X.beginPath(); X.ellipse(cx + 40, by + 10, 60 + k * 36, 16 + k * 11, 0, 0, TAU); X.stroke(); } X.restore();
     surf(rr(cx - 340, by - 14, 74, 26, 12), cx - 340, by - 14, 74, 26, OAKD, { hatch: false, lw: .7 });
-    const ia = E.back(p(t, 25.06, .35));
+    const ia = E.back(p(t, 24.97, .3));
     eggCup(cx - 170, by - 10, .9 * ia, t, () => { egg(0, -170, 58, 76, 0, { peeled: true }); });
     const gl = p(t, T.amarelinha - .1, .4) * (1 + .2 * Math.sin(t * 5));
-    const hs = E.back(p(t, 25.1, .35)) * (1 + .1 * bump(t, T.amarelinha - .02, .3));
+    const hs = E.back(p(t, 24.97, .3)) * (1 + .1 * bump(t, T.amarelinha - .02, .3));
     halfEgg(cx - 10, by - 36, 108, 'hero', { s: hs, glow: gl });
-    halfEgg(cx + 150, by + 14, 90, 'hero', { s: E.back(p(t, 25.2, .35)), glow: gl * .8, rot: .05 });
+    halfEgg(cx + 150, by + 14, 90, 'hero', { s: E.back(p(t, 24.99, .3)), glow: gl * .8, rot: .05 });
     if (gl > 0) { rays(SXw(cx - 10), SY(by - 36), 70, 250, 14, t * .5, .35 * cl(gl) * (1 - p(t, 26.0, .3))); for (let k = 0; k < 6; k++) sparkle(cx - 60 + k * 50, by - 110 - (k % 2) * 40, .5 * bump(t, T.amarelinha + k * .06, .6)); }
     // sal e cebolinha
     for (let k = 0; k < 10; k++) { X.fillStyle = 'rgba(255,255,255,.95)'; X.fillRect(cx - 60 + rnd(k * 2) * 260, by - 20 + rnd(k * 3) * 60, 5, 5); }
     for (let k = 0; k < 6; k++) { X.save(); X.translate(cx - 80 + rnd(k * 5) * 280, by + 30 + rnd(k * 7) * 30); X.rotate(rnd(k) * 3); surf(rr(-12, -4, 24, 8, 4), -12, -4, 24, 8, ['#c6ec9e', '#4f9e32', '#24611a'], { hatch: false, rim: false, spec: false, lw: .4 }); X.restore(); }
   }
   function compareBadge(t) {
-    const a = E.back(p(t, T.sem - .04, .32)) * (1 - E.i(p(t, 26.86, .12))); if (a <= 0) return;
+    const a = E.back(p(t, T.sem - .04, .32)) * (1 - E.i(p(t, 26.82, .12))); if (a <= 0) return;
     const x = 800, y = 700;
     X.save(); X.translate(x, y); X.scale(a, a); X.rotate(Math.sin(t * 3) * .03);
     shadow(6, 112, 110, 14, .35);
@@ -1065,7 +1065,7 @@ const FILME = (() => {
     const fb = E.back(p(t, T.receitas + .1, .4)) * k; if (fb > 0) { X.save(); X.translate(790, 1170); X.scale(fb * .8, fb * .8); X.rotate(Math.sin(t * 2) * .04); halfEgg(0, -60, 100, 'hero', { glow: .5 + .3 * Math.sin(t * 4) }); X.restore(); }
   }
   function ctaCard(t, flip) {
-    const ent = E.back(p(t, 27.0, .35)); if (ent <= 0) return;
+    const ent = E.back(p(t, 26.95, .35)); if (ent <= 0) return;
     // varal de barbante
     X.beginPath(); X.moveTo(20, 330); X.quadraticCurveTo(540, 352, 1060, 330); X.lineWidth = 5 + LW * 1.4; X.strokeStyle = INK; X.stroke(); X.lineWidth = 5; X.strokeStyle = '#e2c38c'; X.stroke();
     const sx = Math.cos(Math.PI * flip); if (Math.abs(sx) < .02) { pins(t); return; }
@@ -1197,7 +1197,7 @@ const FILME = (() => {
     if (t > T.cinco) ring(t, 540, 430, T.cinco, 120, 300, '#7cc4ea', .5);
   }
   function solta(t) {
-    const a = E.back(p(t, T.solta - .08, .34)) * (1 - E.i(p(t, 21.02, .14))); if (a <= 0) return;
+    const a = E.back(p(t, T.solta - .08, .34)) * (1 - E.i(p(t, 20.96, .12))); if (a <= 0) return;
     const x = 540, y = 720, r = 176, gap = E.io(p(t, T.solta, .6));
     X.save(); X.translate(x, y); X.scale(a, a); X.translate(-x, -y);
     lupa(x, y, r, () => {
@@ -1240,14 +1240,14 @@ const FILME = (() => {
       [[-60, 900, .3], [70, 916, -.5], [0, 930, .9]].forEach(([x, y, r], k) => BOWL_EGGS.push({ x, y, r, t0: T.joga + k * .14, d: .62 }));
       KEYS.push(
         [0, .01, ZA + 540, 880, 1.3], [.01, .34, ZA + 540, 880, 1.26], [.34, 1.9, ZA + 560, 876, 1.3], [1.9, 2.3, ZA + 540, 884, 1.3], [2.3, 3.0, ZA + 560, 884, 1.32],
-        [3.08, 3.09, ZP + 480, 880, 1.24], [3.09, 3.4, ZP + 480, 880, 1.28], [3.4, 4.86, ZP + 480, 882, 1.3],
-        [4.86, 4.87, PX + 40, 870, 1.22], [4.87, 5.2, PX + 40, 870, 1.26], [5.2, 6.0, PX + 40, 868, 1.28], [6.0, 6.4, PX + 40, 866, 1.27], [6.4, 7.35, PX + 40, 866, 1.28],
+        [3.08, 3.081, ZP + 480, 880, 1.24], [3.081, 3.4, ZP + 480, 880, 1.28], [3.4, 4.86, ZP + 480, 882, 1.3],
+        [4.86, 4.861, PX + 40, 870, 1.22], [4.861, 5.2, PX + 40, 870, 1.26], [5.2, 6.0, PX + 40, 868, 1.28], [6.0, 6.4, PX + 40, 866, 1.27], [6.4, 7.35, PX + 40, 866, 1.28],
         [7.35, 7.7, PX + 40, 900, 1.3], [7.7, 8.3, PX + 40, 904, 1.3], [8.3, 8.65, PX + 40, 866, 1.28], [8.65, 9.6, PX + 40, 864, 1.29], [9.6, 10.4, PX + 40, 872, 1.3],
-        [10.4, 10.41, ZT + 540, 960, 1.0], [10.41, 16.45, ZT + 540, 962, 1.015],
-        [16.45, 16.46, PX + 431, 650, .65], [16.46, 17.3, PX + 436, 656, .655], [17.3, 17.75, BWL, 870, 1.26], [17.75, 19.0, BWL, 870, 1.3], [19.0, 20.2, BWL, 868, 1.32], [20.2, 21.1, BWL, 870, 1.34],
-        [21.1, 21.11, SKX + 40, 860, 1.26], [21.11, 21.45, SKX + 40, 860, 1.3], [21.45, 22.4, SKX + 40, 862, 1.34], [22.4, 22.8, ZS + 470, 820, 1.3], [22.8, 23.85, ZS + 470, 818, 1.34], [23.85, 24.2, ZS + 450, 810, 1.26], [24.2, 25.0, ZS + 450, 808, 1.3],
-        [25.0, 25.01, ZH + 500, 900, 1.28], [25.01, 25.35, ZH + 500, 900, 1.32], [25.35, 26.95, ZH + 500, 902, 1.34],
-        [26.97, 26.98, ZI + 540, 960, 1.0], [27.0, DUR, ZI + 540, 958, 1.01]
+        [10.4, 10.401, ZT + 540, 960, 1.0], [10.401, 16.45, ZT + 540, 962, 1.015],
+        [16.45, 16.451, PX + 431, 650, .65], [16.451, 17.3, PX + 436, 656, .655], [17.3, 17.75, BWL, 870, 1.26], [17.75, 19.0, BWL, 870, 1.3], [19.0, 20.2, BWL, 868, 1.32], [20.2, 21.1, BWL, 870, 1.34],
+        [21.1, 21.101, SKX + 40, 860, 1.26], [21.101, 21.45, SKX + 40, 860, 1.3], [21.45, 22.4, SKX + 40, 862, 1.34], [22.4, 22.8, ZS + 470, 820, 1.3], [22.8, 23.85, ZS + 470, 818, 1.34], [23.85, 24.2, ZS + 450, 810, 1.26], [24.2, 25.0, ZS + 450, 808, 1.3],
+        [25.0, 25.001, ZH + 500, 900, 1.28], [25.001, 25.35, ZH + 500, 900, 1.32], [25.35, 26.95, ZH + 500, 902, 1.34],
+        [26.97, 26.971, ZI + 540, 960, 1.0], [27.0, DUR, ZI + 540, 958, 1.01]
       );
       PUN.push([T.ovo, .03], [T.casca, .05], [T.verde, .05], [T.para, .06], [T.fria, .05], [T.ferve, .03], [T.primeiro, .03], [T.vinagre, .03], [T.abaixa, .02], [T.ovos, .03],
         [T.seis, .015], [T.nove, .015], [T.doze, .015], [T.mais, .03], [T.joga + .6, .04], [T.gelo, .04], [T.cinco, .03], [T.solta, .03],
