@@ -22,5 +22,53 @@
   ]
  ],
  "respiro": 0.3,
- "removidos": []
+ "removidos": [],
+ "plano": {
+  "cenas": [
+   {
+    "de": 0,
+    "modo": "anim",
+    "custom": "filme",
+    "texto": "Seu ovo cozido gruda na casca e a gema fica verde? Para de colocar ovo na água fria! Ferve a água primeiro, com uma colher de vinagre. Abaixa o fogo e coloca os ovos com uma colher, devagar. Agora marca o tempo: seis minutos pra gema mole, nove pra gema cremosa, e doze pra gema dura. Nem um minuto a mais! Tira e joga direto numa tigela com água e gelo, por cinco minutos. Isso solta a casca. Bate de leve na pia, rola na palma da mão e a casca sai inteirinha! Gema amarelinha, sem anel verde. Entra no grupo de receitas no WhatsApp, o link tá na bio. E os produtos de cozinha que eu uso também tão na bio!"
+   }
+  ],
+  "storyboard": [
+   [
+    0.0,
+    "GANCHO: 'SEU OVO / GRUDA NA / CASCA?' (CASCA? vermelho, carimbo com tremor) + ovo mal descascado (crateras na clara, cacos de casca grudados) entrando com zoom-punch e impacto no pires; em 'gruda na casca' dedos com unha pinçam um caco e arrancam clara junto; em 'gema fica verde' o ovo abre ao meio com anel cinza-esverdeado, lupa e X vermelho"
+   ],
+   [
+    3.24,
+    "'PARA!' vermelho; panela de inox com água fria azul, cubos de gelo e termômetro azul; ovo cai em 'ovo' com respingo; X vermelho grande em 'água fria' + flocos de neve"
+   ],
+   [
+    4.94,
+    "cooktop de indução preto vitrocerâmico + panela esmaltada amarela de borda azul-marinho; anel vermelho acende sob a panela em 'ferve'; fervura forte com bolhas e vapor; selo '1º' em 'primeiro'; garrafa 'VINAGRE' enche a colher em 'colher' e a colher derrama na água em 'vinagre'"
+   ],
+   [
+    7.42,
+    "close no painel touch: dedo aperta '−', nível 9 → 4 em 'abaixa o fogo' (bolhas ficam suaves); escumadeira desce ovos um a um em 'ovos' e 'colher'; 3º ovo desce bem devagar com seta tracejada em 'devagar'"
+   ],
+   [
+    10.46,
+    "timer de dois sinos (amarelo esmaltado) chega a 6/9/12 NAS palavras; cards '6 MIN – GEMA MOLE' (gema líquida escorrendo), '9 MIN – CREMOSA' (alaranjada pastosa), '12 MIN – GEMA DURA' (amarela firme); em 'Nem um minuto a mais!' o ponteiro passa para 13, fica vermelho, sinos tremem e X vermelho"
+   ],
+   [
+    16.54,
+    "câmera volta à panela; ovos saltam em arco até a tigela de vidro com água e gelo em 'joga direto numa tigela' (respingos); cubos de gelo brilhantes caem em 'gelo'; timer digital '05:00' em 'cinco minutos'; lupa com corte mostrando a película se soltando da clara (vão com brilho) em 'solta a casca'"
+   ],
+   [
+    21.24,
+    "pia de cerâmica branca com torneira de latão: ovo bate 3 vezes na borda (bate/leve/pia) com rachaduras finas; mão de palma para cima (antebraço saindo pela esquerda) recebe o ovo e rola em 'rola na palma da mão' (rede de rachaduras); a casca sai inteira em espiral em 'sai inteirinha!' com brilho"
+   ],
+   [
+    25.14,
+    "HERÓI: tábua redonda de carvalho, porta-ovos de cerâmica azul com ovo liso, metades com gema amarela vibrante brilhando com raios em 'amarelinha'; em 'sem anel verde' medalhão com a gema verde do começo leva X"
+   ],
+   [
+    27.04,
+    "CTA vermelho: bilhete no varal com prendedores 'Entra no grupo de receitas no WhatsApp 👉 link na bio' + celular com chat verde genérico (mensagens em grupo/receitas/WhatsApp/link/bio) + balão 'Receita nova!'; seta em 'bio'; em 'E os produtos' o bilhete vira (flip) e um painel de carvalho entra com escumadeira, panela esmaltada, timer e porta-ovos; '@receitandoia' digitado com cursor e sublinhado até 'bio!'"
+   ]
+  ]
+ }
 }
