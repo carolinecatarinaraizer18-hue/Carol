@@ -1,0 +1,26 @@
+{
+ "versao": "1.0",
+ "entrada": "/home/user/Carol/Reels/_entrada/pudim/pudim.mp3",
+ "nome": "pudim",
+ "estilo": "animacao-premium",
+ "formato": "9:16",
+ "dur": 34.5,
+ "camN": 0,
+ "camW": 1080,
+ "camH": 1920,
+ "temVideo": false,
+ "rosto": {
+  "x": 0.5,
+  "y": 0.36,
+  "h": 0.22
+ },
+ "cortes": [],
+ "trechos": [
+  [
+   0.0,
+   34.5
+  ]
+ ],
+ "respiro": 0.3,
+ "removidos": []
+}
