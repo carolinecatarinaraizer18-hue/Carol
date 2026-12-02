@@ -862,7 +862,8 @@ const FILME = (() => {
     X.restore();
     steam(HX, topY - 10, 120, t, 3, .4 + .5 * p(t, T.macia - .1, .3), 16, '255,255,255', 7 + 4 * p(t, T.macia - .1, .3));
     // metade de cima voando
-    const fl = p(t, brk, .55), [px, py] = arcP(E.o(fl), HX, topY, HX - 70, HB + 6, 170);
+    const fl = p(t, brk, .55), go = E.i(p(t, T.macia - .45, .3)); let [px, py] = arcP(E.o(fl), HX, topY, HX - 70, HB + 6, 170);
+    if (go >= 1) return; if (go > 0) [px, py] = arcP(go, HX - 70, HB + 6, HX - 520, HB - 60, 120);
     fry(px, py, lerp(0, -1.62 - TAU, E.o(fl)), L - lo, W, pal, { crisp: 1, seed: 6, salt: .9 });
     // farelos
     for (let k = 0; k < 16; k++) { const u = p(t, brk, .7 + rnd(k) * .3); if (u <= 0 || u >= 1) continue; const a = -Math.PI * (.1 + .8 * rnd(k * 3.7)), v = 160 + 160 * rnd(k * 1.9); const cx = HX + Math.cos(a) * v * u, cy = topY + Math.sin(a) * v * u + 420 * u * u; if (cy > HB + 10) continue; X.save(); X.globalAlpha = 1 - u * .5; X.translate(cx, cy); X.rotate(u * 8 + k); surf(poly([-6, -4, 5, -6, 7, 4, -4, 6]), -7, -6, 14, 12, ['#ffe27a', '#e99a24', '#9a5208'], { hatch: false, rim: false, spec: false, lw: .4 }); X.restore(); }
