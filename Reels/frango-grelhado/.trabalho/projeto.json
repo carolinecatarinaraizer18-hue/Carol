@@ -22,5 +22,69 @@
   ]
  ],
  "respiro": 0.3,
- "removidos": []
+ "removidos": [],
+ "plano": {
+  "cenas": [
+   {
+    "de": 0,
+    "modo": "anim",
+    "custom": "filme",
+    "texto": "Seu frango grelhado fica seco e borrachudo? Para de jogar o peito inteiro na frigideira! Abre o filé ao meio, bem fino, e deixa quinze minutos numa salmoura: um litro de água e uma colher de sal. Seca bem com papel toalha. Tempera com alho, páprica e pimenta. Frigideira bem quente, um fio de azeite, e coloca o frango. Não mexe! Três minutos de cada lado, só vira uma vez. Tira do fogo e deixa descansar cinco minutos antes de cortar. Olha esse suco! Suculento por dentro e douradinho por fora! Entra no grupo de receitas no WhatsApp, o link tá na bio. E os produtos de cozinha que eu uso também tão na bio!"
+   }
+  ],
+  "storyboard": [
+   [
+    0,
+    "GANCHO: 'SEU FRANGO / FICA SECO E / BORRACHUDO?' nítido no quadro 0 + zoom-punch; peito seco e cinza no prato branco de borda cobalto; 'seco' rachaduras e poeira; garfo na mão aperta e o peito quica como borracha; X vermelho"
+   ],
+   [
+    2.72,
+    "'PARA!' vermelho; frigideira-grelha de ferro no fogo; 'jogar' o peito inteiro e grosso cai na frigideira; 'inteiro' régua GROSSO; 'frigideira' placa de proibido"
+   ],
+   [
+    4.72,
+    "tábua de oliveira: faca na mão abre o filé ao meio; a metade de cima abre como livro e vira 2 filés finos; 'fino' setas de espessura"
+   ],
+   [
+    6.46,
+    "tigela de vidro com água: filés afundam em 'deixa'; timer limão chega a 15 em 'quinze'; jarra 1 L despeja água em 'água'; colher de sal em 'sal'"
+   ],
+   [
+    10.32,
+    "papel toalha sai do rolo e cobre o filé; mão espalmada aperta em 'bem/papel/toalha' (manchas úmidas); sai e o filé fica seco + check"
+   ],
+   [
+    12.1,
+    "temperos: potinho cobalto de alho inclina em 'alho'; latinha de páprica sacode em 'páprica'; moedor de oliveira gira em 'pimenta'"
+   ],
+   [
+    14.13,
+    "fogão: chamas sobem e ondas de calor em 'quente'; galheteiro despeja fio de azeite; garfo trinchante coloca o frango com chiado"
+   ],
+   [
+    17.22,
+    "close: 'NÃO MEXE!'; espátula chega, leva X vermelho em 'mexe' e recua"
+   ],
+   [
+    17.96,
+    "timer digital chega a 3:00 em 'três'; ×2 em 'cada lado'; espátula vira o filé uma vez (lado dourado com marcas de grelha); 1× em 'uma'"
+   ],
+   [
+    20.6,
+    "botão desliga em 'tira'; filé vai em arco para a tábua (câmera anda); timer chega a 5 em 'cinco'; zzz; faca esperando"
+   ],
+   [
+    23.68,
+    "faca na mão corta; miolo branco aparece e o suco escorre em 'suco'"
+   ],
+   [
+    24.78,
+    "prato com fatias: miolo branco suculento e crosta dourada; câmera aproxima em 'dentro'; brilho dourado em 'douradinho'"
+   ],
+   [
+    26.98,
+    "CTA vermelho: ficha 'Entra no grupo de receitas no WhatsApp 👉 link na bio' + celular com chat verde genérico; em 'produtos' (celular já saiu) prateleira com frigideira, timer, moedor, tábua e faca; '@receitandoia' digitado com cursor e sublinhado"
+   ]
+  ]
+ }
 }

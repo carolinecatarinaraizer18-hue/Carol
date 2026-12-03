@@ -1109,7 +1109,7 @@ const FILME = (() => {
     if (!DBGOBJ) ctaCounter(t);
     const fl = E.io(p(t, T.produtos, .36));
     const out = E.i(p(t, PH_OUT, .26));
-    if (out < 1) { const ps = (.5 + .5 * E.back(p(t, C[11], .4))) * (1 - .3 * out); X.save(); X.globalAlpha *= 1 - cl(out * 1.7); X.translate(320 - 700 * out, 930); X.rotate(-.2 * out); X.scale(ps * .72, ps * .72); X.rotate(-.2 * (1 - E.o(p(t, C[11] + .06, .45)))); phoneC(t); X.restore(); }
+    if (out < 1) { const ps = (.5 + .5 * E.back(p(t, C[11], .4))) * (1 - .3 * out); X.save(); X.globalAlpha *= 1 - cl(out * 1.7); X.translate(320 - 700 * out, 930); X.rotate(-.2 * out); X.scale(ps * .7, ps * .7); X.rotate(-.2 * (1 - E.o(p(t, C[11] + .06, .45)))); phoneC(t); X.restore(); }
     bubbleC(t, E.back(p(t, T.grupo, .45)) * (1 - out));
     prodShelf(t, E.back(p(t, T.produtos, .32)));
     ctaCard(t, fl);
