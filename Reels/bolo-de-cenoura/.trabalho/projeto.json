@@ -1,0 +1,82 @@
+{
+ "versao": "1.0",
+ "entrada": "/home/user/Carol/Reels/_entrada/bolo-de-cenoura/bolo-de-cenoura.mp3",
+ "nome": "bolo-de-cenoura",
+ "estilo": "animacao-premium",
+ "formato": "9:16",
+ "dur": 35.933,
+ "camN": 0,
+ "camW": 1080,
+ "camH": 1920,
+ "temVideo": false,
+ "rosto": {
+  "x": 0.5,
+  "y": 0.36,
+  "h": 0.22
+ },
+ "cortes": [],
+ "trechos": [
+  [
+   0.0,
+   35.933
+  ]
+ ],
+ "respiro": 0.3,
+ "removidos": [],
+ "plano": {
+  "cenas": [
+   {
+    "de": 0,
+    "modo": "anim",
+    "custom": "filme",
+    "texto": "Seu bolo de cenoura sola e fica pesado? Para de bater tudo na batedeira! Bate no liquidificador: três cenouras, três ovos e uma xícara de óleo, até virar um creme liso. Passa pra uma tigela e mistura na mão duas xícaras de açúcar e duas e meia de farinha, só até sumir. Por último, uma colher de fermento, delicadamente. Forno a cento e oitenta graus, por quarenta minutos. E não abre o forno antes de trinta! Cobertura: três colheres de chocolate, uma xícara de açúcar, uma colher de manteiga e cinco de leite. Ferve até engrossar e joga ainda quente. Fofinho e molhadinho! Entra no grupo de receitas no WhatsApp, o link tá na bio. E os produtos de cozinha que eu uso também tão na bio!"
+   }
+  ],
+  "storyboard": [
+   [
+    0.0,
+    "GANCHO: 'SEU BOLO / SOLA E FICA / PESADO?' (PESADO? vermelho) nítido no quadro 0 + bolo de cenoura afundado e solado (cratera no topo, faixa densa e úmida) num pedestal creme de borda verde; zoom-punch e impacto a 0,04 s; em 'sola' o topo afunda mais com ar saindo; em 'pesado' o bolo cai com baque, poeira e X vermelho"
+   ],
+   [
+    2.58,
+    "'PARA!' vermelho; batedeira planetária creme com faixa verde batendo massa laranja (batedor girando, respingos); em 'bater' acelera; em 'tudo' ovo, cenoura e farinha pulam na tigela; em 'batedeira!' placa de proibido vermelha carimba e a batedeira para"
+   ],
+   [
+    4.47,
+    "liquidificador de base verde-floresta e copo de vidro; tampa sai em 'três'; tábua com 3 cenouras e as rodelas voam para o copo em 'cenouras'; 3 ovos quebram em 'ovos'; xícara de vidro despeja óleo dourado em 'óleo'; em 'até virar' liga (luz vermelha, vórtice) e vira creme laranja liso em 'creme/liso' com brilho"
+   ],
+   [
+    9.58,
+    "tigela de cerâmica verde com faixa creme: o copo despeja o creme laranja em 'passa/tigela'; mão com fouet (antebraço saindo pela esquerda) mistura em 'mistura na mão'; xícara com selo 1→2 despeja açúcar em 'xícaras/açúcar'; xícara 1→2→2½ despeja farinha com nuvem em 'duas e meia/farinha'; montinhos somem em 'só até sumir' + check verde"
+   ],
+   [
+    14.64,
+    "close na tigela: lata FERMENTO entra em 'último'; colher enche em 'colher' e salpica o pó em 'fermento'; espátula verde dobra a massa devagar em 'delicadamente' com seta tracejada lenta"
+   ],
+   [
+    17.26,
+    "forno esmaltado creme com janela iluminada e bolo crescendo; botão gira em 'forno'; termômetro de mostrador chega a 180 em 'oitenta'; timer de cozinha verde chega a 40 em 'quarenta'"
+   ],
+   [
+    19.9,
+    "porta do forno em close: cadeado de latão cai com corrente em 'não' e fecha em 'abre' (porta chacoalha, anel vermelho); placa de pinho 'ANTES DE 30 MIN' com contador chegando a 30 em 'trinta'"
+   ],
+   [
+    21.78,
+    "panelinha creme de borda verde no fogo azul: 3 colheradas de chocolate em pó (lata) em 'três colheres de chocolate'; xícara de açúcar em 'açúcar'; colher de manteiga cai e derrete em 'manteiga'; leiteira com selo 5 despeja leite em 'cinco de leite'; borbulha em 'ferve' e escurece/brilha em 'engrossar' com colher de pau"
+   ],
+   [
+    27.74,
+    "bolo dourado e alto no pedestal; a panelinha despeja calda em 'joga' e a cobertura brilhante se espalha e escorre pelas laterais; vapor em 'ainda quente'"
+   ],
+   [
+    28.7,
+    "fatia em close no prato: miolo laranja fofo; garfo aperta em 'fofinho' e a fatia volta com mola; em 'molhadinho' os escorridos crescem e brilham"
+   ],
+   [
+    29.94,
+    "CTA vermelho: ficha de receita presa com fitas verdes 'Entra no grupo de receitas no WhatsApp 👉 link na bio' + celular com chat verde genérico (mensagens em grupo/receitas/WhatsApp/link/bio) + balão 'Receita nova!'; em 'produtos' a ficha vira e uma prateleira de pinho entra com liquidificador, fouet, forma, panelinha e espátula; '@receitandoia' digitado com cursor e sublinhado até 'bio!'"
+   ]
+  ]
+ }
+}

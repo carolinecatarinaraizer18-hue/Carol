@@ -1,0 +1,86 @@
+{
+ "versao": "1.0",
+ "entrada": "/home/user/Carol/Reels/_entrada/biscoito-amanteigado/biscoito-amanteigado.mp3",
+ "nome": "biscoito-amanteigado",
+ "estilo": "animacao-premium",
+ "formato": "9:16",
+ "dur": 35.567,
+ "camN": 0,
+ "camW": 1080,
+ "camH": 1920,
+ "temVideo": false,
+ "rosto": {
+  "x": 0.5,
+  "y": 0.36,
+  "h": 0.22
+ },
+ "cortes": [],
+ "trechos": [
+  [
+   0.0,
+   35.567
+  ]
+ ],
+ "respiro": 0.3,
+ "removidos": [],
+ "plano": {
+  "cenas": [
+   {
+    "de": 0,
+    "modo": "anim",
+    "custom": "filme",
+    "texto": "Para de comprar biscoito de pacote! Esse amanteigado derrete na boca e você faz com o que tem em casa. Numa tigela: duzentos gramas de manteiga em temperatura ambiente, meia xícara de açúcar, uma gema e uma colher de essência de baunilha. Mistura bem. Vai colocando duas xícaras e meia de farinha de trigo aos poucos, até a massa desgrudar das mãos. Não sova! Enrola, leva pra geladeira por vinte minutos e corta as rodelas. Forno a cento e oitenta graus, por uns quinze minutos, só até a borda dourar. Fica crocante, levinho e some do pote! Entra no grupo de receitas no WhatsApp, o link tá na bio. E os produtos de cozinha que eu uso também tão na bio!"
+   }
+  ],
+  "storyboard": [
+   [
+    0.0,
+    "GANCHO: 'PARA DE COMPRAR / BISCOITO DE / PACOTE!' (PACOTE! vermelho, carimbo com tremor) sobre pacote plástico genérico amassado com etiqueta R$ 14,90; X vermelho em 'pacote', amassa e voa pra lixeira"
+   ],
+   [
+    2.0,
+    "câmera revela a bancada: biscoito amanteigado herói em pé na boleira, raios em 'amanteigado'; em 'derrete' se desfaz em farelos macios + 'DERRETE NA BOCA', corações em 'boca'"
+   ],
+   [
+    3.7,
+    "despensa de madeira com portas de vidro abre em 'que tem'; açúcar, baunilha, manteiga, ovos e farinha pulam; etiquetas brilham em 'casa'"
+   ],
+   [
+    5.6,
+    "tigela de cerâmica creme com faixa azul; balança conta 0→200 g; manteiga pula pra tigela; termômetro + sol 'temperatura ambiente' (amolece); xícara ½ despeja cristais; ovo quebra e gema cai; colher + essência pingando, fava e aroma em espiral; espátula gira em 'Mistura bem'; ficha de receita com check vermelho em cada item"
+   ],
+   [
+    13.1,
+    "saco de farinha entra; xícara esmaltada despeja com contador 1 → 2 → ½ e nuvem de farinha; 'AOS POUCOS' em 3 polvilhadas; massa vira grumos"
+   ],
+   [
+    17.1,
+    "tábua enfarinhada: mãos (manga azul) apertam a massa e soltam limpas em 'desgrudar'; check + 'NÃO GRUDA!' em 'mãos'"
+   ],
+   [
+    18.8,
+    "mão sobe (antecipação) e soca em 'sova' com X vermelho, 'NÃO SOVA!' e tremor"
+   ],
+   [
+    19.6,
+    "massa vira rolinho em 'Enrola'; voa pra geladeira retrô que abre (frio, flocos) e fecha; timer magnético 0→20 MIN; faca corta 6 rodelas que pulam pra assadeira"
+   ],
+   [
+    22.9,
+    "forno retrô azul-bebê: porta abre, assadeira entra; odômetro rola até 180°; botão gira e '15 MIN'; zoom na janela redonda: só a borda doura ('SÓ A BORDA!')"
+   ],
+   [
+    27.2,
+    "biscoito quebra com 'CROC!' e farelos; metade flutua leve com uma pena em 'levinho'; pote de vidro esvazia com poofs em 'some do pote' ('SOME DO POTE!')"
+   ],
+   [
+    29.7,
+    "CTA parede vermelha com estampa de biscoitos: ficha com fitas 'Entra no grupo de receitas no WhatsApp', balão verde genérico + celular com chat; '👉 link na bio' com seta em 'bio'"
+   ],
+   [
+    32.86,
+    "card vira para 'Produtos de cozinha que eu uso → link na bio'; painel perfurado com rolo, cortadores (coração/estrela/flor), assadeira e tigela; '@receitandoia' digitado com cursor e sublinhado"
+   ]
+  ]
+ }
+}
