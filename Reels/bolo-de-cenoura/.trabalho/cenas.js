@@ -14,7 +14,7 @@ if (window.MQ && typeof MQ.grupos === 'function' && !MQ.__fimFrase) {
 }
 const FILME = (() => {
   const INK = '#1E1612', TAU = Math.PI * 2, RED = '#E53935';
-  let X, LY, LX, CZB = 1, T = {}, TT = 0, LW = 4, DUR = 35.9, V = { x0: 0, y0: 0, x1: 1080, y1: 1920 }, CZ = 1, CY = 960, CX = 540;
+  let X, LY, LX, DBGOBJ = false, CZB = 1, T = {}, TT = 0, LW = 4, DUR = 35.9, V = { x0: 0, y0: 0, x1: 1080, y1: 1920 }, CZ = 1, CY = 960, CX = 540;
   // ---------- utilidades ----------
   const hx = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
   const mix = (a, b, u) => { const A = hx(a), B = hx(b); return '#' + A.map((v, i) => Math.round(lerp(v, B[i], cl(u))).toString(16).padStart(2, '0')).join(''); };
@@ -65,6 +65,7 @@ const FILME = (() => {
     X.restore();
   }
   function shadow(x, y, rx, ry, a = .3) {
+    if (DBGOBJ) return;
     X.save(); X.translate(x, y); X.scale(1, Math.max(.01, ry / rx));
     const g = X.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, `rgba(40,40,50,${a})`); g.addColorStop(1, 'rgba(40,40,50,0)');
     X.fillStyle = g; X.beginPath(); X.arc(0, 0, rx, 0, TAU); X.fill(); X.restore();
@@ -116,8 +117,16 @@ const FILME = (() => {
   }
   function bigText(s, x, y, size, fill, sc, a, o = {}) {
     if (sc <= 0 || a <= 0) return; X.save(); X.globalAlpha *= a; X.translate(x, y); X.rotate(o.rot || 0); X.scale(sc, sc);
-    X.save(); X.globalAlpha *= .35; txt(s, 6, 10, size, { fill: '#10202a', maxW: o.maxW || 760 }); X.restore();
-    txt(s, 0, 0, size, { fill, sw: o.sw || 22, stroke: INK, inner: o.inner || null, maxW: o.maxW || 760 });
+    // várias linhas ('\n'): mesmo tamanho em todas (o maior ajuste de largura vale para todas)
+    const L = String(s).split('\n'), mw = o.maxW || 760, sw = o.sw || 22;
+    let sz = size; X.font = FONT(size); for (const l of L) { const w = X.measureText(l).width; if (w > mw) sz = Math.min(sz, size * mw / w); }
+    const lh = sz * (o.lh || 1.0);
+    L.forEach((l, k) => {
+      const yy = (k - (L.length - 1) / 2) * lh;
+      X.save(); X.globalAlpha *= .35; txt(l, 6, yy + 10, sz, { fill: '#10202a' }); X.restore();
+      if (o.halo) txt(l, 0, yy, sz, { fill: o.halo, sw: sw + 16, stroke: o.halo });
+      txt(l, 0, yy, sz, { fill, sw, stroke: INK, inner: o.inner || null });
+    });
     X.restore();
   }
   const frust = (Rt, Rb, H, ky) => () => { X.moveTo(-Rt, -H); X.lineTo(-Rb, 0); X.ellipse(0, 0, Rb, Math.max(.1, Rb * ky), 0, Math.PI, 0, true); X.lineTo(Rt, -H); X.ellipse(0, -H, Rt, Math.max(.1, Rt * ky), 0, 0, Math.PI, false); X.closePath(); };
@@ -211,6 +220,7 @@ const FILME = (() => {
   // ---------- cenário: lambri de pinho, ladrilho hidráulico verde, pedra-sabão, armários verde-floresta ----------
   function shelfItem(x, k, t) {
     const y = SHELF, a = cl((SY(y - 96) - 520) / 70); if (a <= 0 || TT < 2.62) return;
+    if (x > BLX - 260 && x < BLX + 330 && TT > 4.2 && TT < 9.7) return; // nada da prateleira aparecendo pelo vidro do copo
     X.save(); X.globalAlpha *= a;
     const kind = k % 5;
     if (kind === 0) { // pote de vidro com farinha
@@ -401,7 +411,14 @@ const FILME = (() => {
     X.save(); X.beginPath(); side(); X.clip();
     hatchR(side, -R, -H, 2 * R, H + R * ky);
     for (let k = 0; k < 60; k++) { X.fillStyle = k % 3 ? 'rgba(110,50,10,.25)' : 'rgba(255,230,180,.35)'; X.beginPath(); X.arc((rnd(k * 2.1) - .5) * 2 * R, -H * rnd(k * 3.3) + 10, 2 + rnd(k) * 2.5, 0, TAU); X.fill(); }
-    if (o.dense) { const dg = X.createLinearGradient(0, -H * .5, 0, R * ky); dg.addColorStop(0, 'rgba(120,50,10,0)'); dg.addColorStop(.5, 'rgba(120,50,10,.45)'); dg.addColorStop(1, 'rgba(80,30,5,.6)'); X.fillStyle = dg; X.fillRect(-R, -H * .5, 2 * R, H * .5 + R * ky); for (let k = 0; k < 5; k++) line([-R * .7 + k * R * .35, -H * .2, -R * .66 + k * R * .35, -H * .05], 5, 'rgba(255,220,170,.35)'); }
+    if (o.dense) { // faixa densa, úmida e sem furos na base (bolo solado)
+      const bY = x2 => -H * .34 + Math.sin(x2 * .045) * 7 + Math.sin(x2 * .013 + 1) * 9;
+      X.beginPath(); X.moveTo(-R - 4, bY(-R)); for (let x2 = -R; x2 <= R; x2 += 12) X.lineTo(x2, bY(x2)); X.lineTo(R + 4, R * ky + 4); X.lineTo(-R - 4, R * ky + 4); X.closePath();
+      const dg = X.createLinearGradient(-R, 0, R, 0); dg.addColorStop(0, '#74320c'); dg.addColorStop(.3, '#bc6a24'); dg.addColorStop(.5, '#ad5c1c'); dg.addColorStop(1, '#64290a'); X.fillStyle = dg; X.fill();
+      X.lineWidth = 3; X.strokeStyle = 'rgba(60,22,4,.75)'; X.beginPath(); for (let x2 = -R; x2 <= R; x2 += 12) x2 === -R ? X.moveTo(x2, bY(x2)) : X.lineTo(x2, bY(x2)); X.stroke();
+      for (let k = 0; k < 9; k++) { const xx = -R * .82 + k * R * .2, yy = bY(xx) + 18 + (k % 3) * 12; line([xx, yy, xx + 26, yy + 3], 5, 'rgba(255,236,205,.55)'); X.fillStyle = 'rgba(255,245,230,.7)'; X.beginPath(); X.ellipse(xx + 34, yy + 4, 4, 2.5, 0, 0, TAU); X.fill(); }
+      for (let k = 0; k < 14; k++) { X.fillStyle = 'rgba(40,14,2,.35)'; X.beginPath(); X.ellipse((rnd(k * 6.1) - .5) * 1.8 * R, -H * .2 + rnd(k * 2.9) * H * .22, 3, 1.6, 0, 0, TAU); X.fill(); }
+    }
     X.save(); X.translate(-R * .06, -6); X.beginPath(); side(); X.lineWidth = R * .05; X.strokeStyle = 'rgba(255,220,160,.35)'; X.stroke(); X.restore();
     X.restore();
     X.beginPath(); side(); X.lineWidth = LW; X.strokeStyle = INK; X.lineJoin = 'round'; X.stroke();
@@ -409,15 +426,26 @@ const FILME = (() => {
     const tg = X.createRadialGradient(-Rt * .3, -H - Rt * ky * .4, 10, 0, -H, Rt * 1.1); tg.addColorStop(0, mix('#ffd894', '#ffe8c0', o.pale || 0)); tg.addColorStop(.6, mix('#dc9644', '#f2c27e', o.pale || 0)); tg.addColorStop(1, '#a8601e');
     X.beginPath(); X.ellipse(0, -H, Rt, Rt * ky, 0, 0, TAU); X.fillStyle = tg; X.fill();
     if (o.dome) { X.save(); X.beginPath(); X.ellipse(0, -H, Rt, Rt * ky, 0, 0, TAU); X.clip(); const dg = X.createRadialGradient(-Rt * .2, -H - Rt * ky * .5, 5, 0, -H, Rt); dg.addColorStop(0, 'rgba(255,240,200,.6)'); dg.addColorStop(1, 'rgba(255,240,200,0)'); X.fillStyle = dg; X.fillRect(-Rt, -H - Rt, 2 * Rt, 2 * Rt); X.restore(); for (let k = 0; k < 3; k++) line([-Rt * .4 + k * Rt * .3, -H - 6 + k * 4, -Rt * .25 + k * Rt * .3, -H + 2 + k * 4], 3, 'rgba(120,60,15,.5)'); }
-    if (sink > 0) {
-      const cr = Rt * (.5 + .28 * sink), cy = -H + Rt * ky * .12 + 10 * sink;
-      X.save(); X.beginPath(); X.ellipse(0, cy, cr, cr * ky * .85, 0, 0, TAU); X.clip();
-      const sg = X.createLinearGradient(0, cy - cr * ky, 0, cy + cr * ky); sg.addColorStop(0, `rgba(80,30,5,${.65 * sink})`); sg.addColorStop(.55, `rgba(150,70,20,${.35 * sink})`); sg.addColorStop(1, `rgba(255,220,160,${.4 * sink})`);
-      X.fillStyle = sg; X.fillRect(-cr, cy - cr, 2 * cr, 2 * cr);
-      X.fillStyle = `rgba(255,240,210,${.45 * sink})`; X.beginPath(); X.ellipse(cr * .15, cy + cr * ky * .45, cr * .5, cr * ky * .2, 0, 0, TAU); X.fill();
+    if (sink > 0) { // cratera no meio: borda alta, encosta do fundo iluminada, centro afundado e úmido
+      const cr = Rt * (.6 + .2 * sink), cry = cr * ky * .92, cy = -H + Rt * ky * .06, dep = 34 * sink;
+      X.save(); X.beginPath(); X.ellipse(0, cy, cr, cry, 0, 0, TAU); X.clip();
+      const sg = X.createLinearGradient(0, cy - cry, 0, cy + cry); sg.addColorStop(0, '#f0b468'); sg.addColorStop(.35, '#c47a30'); sg.addColorStop(.7, '#7c3a0c'); sg.addColorStop(1, '#5a2606');
+      X.fillStyle = sg; X.fillRect(-cr, cy - cry, 2 * cr, 2 * cry);
+      // sombra da borda da frente projetada para dentro
+      X.fillStyle = 'rgba(50,18,2,.45)'; X.beginPath(); X.ellipse(0, cy + cry * .55, cr * 1.05, cry * .75, 0, 0, TAU); X.fill();
+      // fundo afundado, massa crua e brilhante
+      const wy = cy + dep * .35, wr = cr * .55;
+      const wg = X.createRadialGradient(-wr * .3, wy - 6, 4, 0, wy, wr); wg.addColorStop(0, '#b0601e'); wg.addColorStop(1, '#6a2c06'); X.fillStyle = wg;
+      X.beginPath(); X.ellipse(0, wy, wr, wr * ky * .8, 0, 0, TAU); X.fill(); X.lineWidth = 2.5; X.strokeStyle = 'rgba(40,14,2,.6)'; X.stroke();
+      X.fillStyle = 'rgba(255,240,215,.75)'; X.beginPath(); X.ellipse(-wr * .35, wy - wr * ky * .3, wr * .28, wr * ky * .12, -.1, 0, TAU); X.fill();
+      X.fillStyle = 'rgba(255,240,215,.5)'; X.beginPath(); X.ellipse(wr * .3, wy + wr * ky * .2, wr * .12, wr * ky * .06, 0, 0, TAU); X.fill();
       X.restore();
-      X.beginPath(); X.ellipse(0, cy, cr, cr * ky * .85, 0, Math.PI * 1.02, Math.PI * 1.98); X.lineWidth = 3; X.strokeStyle = `rgba(30,22,18,${.7 * sink})`; X.stroke();
-      for (let k = 0; k < 4; k++) { const a = -2.6 + k * .6; line([Math.cos(a) * cr * .9, cy + Math.sin(a) * cr * ky * .8, Math.cos(a) * cr * 1.18, cy + Math.sin(a) * cr * ky * 1.12 - 4], 3, `rgba(60,25,5,${.7 * sink})`); }
+      // borda da cratera: lábio de trás escuro (degrau), lábio da frente claro
+      X.beginPath(); X.ellipse(0, cy, cr, cry, 0, Math.PI * 1.02, Math.PI * 1.98); X.lineWidth = 4; X.strokeStyle = 'rgba(50,20,4,.85)'; X.stroke();
+      X.beginPath(); X.ellipse(0, cy, cr, cry, 0, Math.PI * .08, Math.PI * .92); X.lineWidth = 6; X.strokeStyle = 'rgba(255,226,170,.85)'; X.stroke();
+      X.beginPath(); X.ellipse(0, cy + 3, cr, cry, 0, Math.PI * .1, Math.PI * .9); X.lineWidth = 2.5; X.strokeStyle = 'rgba(60,25,5,.7)'; X.stroke();
+      // rachaduras saindo da cratera
+      for (let k = 0; k < 7; k++) { const a = -2.9 + k * .45, c0 = Math.cos(a), s0 = Math.sin(a); line([c0 * cr * .98, cy + s0 * cry * .98, c0 * cr * 1.16 + 6 * (k % 2 ? 1 : -1), cy + s0 * cry * 1.2 - 3, c0 * cr * 1.28, cy + s0 * cry * 1.4 - 5], 3, 'rgba(70,28,5,.8)'); }
     }
     X.beginPath(); X.ellipse(0, -H, Rt, Rt * ky, 0, 0, TAU); X.lineWidth = LW; X.strokeStyle = INK; X.stroke();
     if (g > 0) glazeTop(0, -H, Rt, ky, g, dr, H, o.t || 0, o.glossA || 1);
@@ -473,15 +501,15 @@ const FILME = (() => {
     const hv = p(t, T.pesado - .2, .2), land = p(t, T.pesado, .35);
     const lift = 60 * Math.sin(Math.PI * hv) * (hv < 1 ? 1 : 0);
     const sq = 1 - .1 * bump(t, T.pesado, .3) - .05 * bump(t, T.sola - .02, .3) + .04 * bump(t, .04, .3);
-    const ent = lerp(.9, 1, E.back(p(t, 0, .34)));
-    X.save(); X.translate(cx, sb - 112); X.scale(ent, ent);
+    // sem escala de entrada (o prato não aparece no quadro 0); o zoom-punch vem da câmera
+    X.save(); X.translate(cx, sb - 112);
     cake(0, -lift, 300, 150, { sink: sinkU, dense: true, sq });
     X.restore();
     // ar saindo (pfff) em "sola"
     const pu = p(t, T.sola, .6);
     if (pu > 0 && pu < 1) for (let k = 0; k < 5; k++) { const a = -Math.PI / 2 + (k - 2) * .35; line([cx + Math.cos(a) * (60 + 90 * pu), 770 + Math.sin(a) * (40 + 120 * pu), cx + Math.cos(a) * (90 + 120 * pu), 770 + Math.sin(a) * (60 + 150 * pu)], 7, 'rgba(255,255,255,.9)', 1 - pu); }
     puff(cx, 940, p(t, T.pesado, .5), 9, 340, '255,248,235', 3);
-    carrot(ZA + 280, 1066, 150, 46, -1.35, 1, true, t);
+    carrot(ZA + 280, 1040, 150, 46, -1.35, 1, true, t);
     // linhas de peso
     if (land > 0 && land < 1) for (let k = 0; k < 4; k++) line([cx - 330 + k * 30, 940 + k * 12, cx - 380 + k * 30, 940 + k * 12], 6, 'rgba(255,255,255,.9)', 1 - land);
   }
@@ -490,7 +518,7 @@ const FILME = (() => {
     const a = 1 - p(t, 2.36, .1); if (a <= 0) return;
     const x = SXw(ZA + 540), y = SY(820);
     X.save(); X.globalAlpha = a; bigX(x, y, .74 * lerp(1.35, 1, E.o(xs)), xs, 250, 150); X.restore();
-    ring(t, x, y, T.pesado, 120, 320, RED, .5);
+    ring(t, x, y, T.pesado, 120, 230, RED, .5);
   }
 
   // ---------- 2. PARA! batedeira proibida (ZB) ----------
@@ -540,18 +568,24 @@ const FILME = (() => {
     // respingos de massa
     if (spd > .3) for (let k = 0; k < 8; k++) { const u = (t * 1.6 + rnd(k * 3.1)) % 1, a = -Math.PI * (.15 + .7 * rnd(k * 1.7 + Math.floor(t * 1.6 + rnd(k * 3.1)))); const px = x + 60 + Math.cos(a) * 260 * u, py = by - 230 + Math.sin(a) * 200 * u + 260 * u * u; X.save(); X.globalAlpha = (1 - u) * spd; surf(ell(px, py, 9, 7), px - 9, py - 7, 18, 14, BATTER, { hatch: false, rim: false, lw: .4 }); X.restore(); }
     // "tudo": ovo, cenoura e farinha pulam na tigela
-    const items = [[T.tudo - .08, -300, 'egg'], [T.tudo + .04, 200, 'car'], [T.tudo + .16, -200, 'flour']];
-    items.forEach(([t0, dx, k], j) => { const u = p(t, t0, .4); if (u <= 0 || u >= 1) return; const [px, py] = arcP(E.io(u), x + 60 + dx, 640, x + 60 + (j - 1) * 40, by - 230, 160); X.save(); X.translate(px, py); X.rotate(u * 5 * (dx < 0 ? 1 : -1)); X.scale(1 - .4 * u, 1 - .4 * u);
-      if (k === 'egg') egg(0, 0, 34, 44, 0); else if (k === 'car') carrot(0, -60, 120, 36, 0, 1, true, t); else { surf(rr(-34, -44, 68, 88, 10), -34, -44, 68, 88, ['#fffaf0', '#efe4cc', '#b9a684'], { hatch: false, lw: .7 }); txt('FARINHA', 0, 4, 13, { fill: '#7a5a2a', maxW: 60 }); }
+    // caem de cima para dentro da tigela, pela frente da cabeça da batedeira (desenhados depois dela)
+    const bxC = x + 55, rimY = by - 212;
+    // entram à direita da cabeça (fora dela) e caem na parte da frente-direita da tigela
+    const items = [[T.tudo - .08, 245, 150, 580, 'egg'], [T.tudo + .04, 215, 125, 600, 'car'], [T.tudo + .16, 270, 170, 590, 'flour']];
+    items.forEach(([t0, dx, ex, y0, k], j) => { const u = p(t, t0, .4); if (u <= 0 || u >= 1) return; const dx2 = 1;
+      const ux = u * u, uy = u * u; const px = lerp(bxC + dx, bxC + ex, ux), py = lerp(y0, rimY, uy);
+      const pop = E.back(cl(u / .18)), sink = 1 - .35 * cl((u - .75) / .25);
+      X.save(); X.beginPath(); X.rect(V.x0 - 100, V.y0, V.x1 - V.x0 + 200, rimY + 8 - V.y0); X.clip(); X.translate(px, py); X.rotate(k === 'car' ? .5 - u * .9 : -u * 2.4); X.scale(pop * sink, pop * sink);
+      if (k === 'egg') egg(0, 0, 34, 44, 0); else if (k === 'car') carrot(0, -36, 88, 28, 0, 1, true, t); else { surf(rr(-34, -44, 68, 88, 10), -34, -44, 68, 88, ['#fffaf0', '#efe4cc', '#b9a684'], { hatch: false, lw: .7 }); txt('FARINHA', 0, 4, 13, { fill: '#7a5a2a', maxW: 60 }); }
       X.restore(); });
-    for (const [t0] of items) if (t > t0 + .36 && t < t0 + .8) puff(x + 60, by - 250, p(t, t0 + .36, .45), 6, 120, '255,236,200', t0 * 10);
+    for (const [t0] of items) if (t > t0 + .36 && t < t0 + .8) puff(bxC + 100, rimY - 20, p(t, t0 + .36, .45), 6, 90, '255,236,200', t0 * 10);
   }
   function mixerNo(t) {
     const u = p(t, T.batedeira - .04, .22); if (u <= 0) return;
     const a = 1 - p(t, 4.26, .1); if (a <= 0) return;
     const x = SXw(ZB + 470), y = SY(760);
-    noSign(x, y, 250, lerp(1.4, 1, E.o(u)) * (1 + .03 * Math.sin(t * 6)), cl(u * 3) * a);
-    ring(t, x, y, T.batedeira, 200, 400, RED, .5);
+    noSign(x, y, 225, lerp(1.15, 1, E.o(u)) * (1 + .03 * Math.sin(t * 6)), cl(u * 3) * a);
+    ring(t, x, y, T.batedeira, 200, 290, RED, .5);
   }
 
   // ---------- 3. liquidificador (ZC) ----------
@@ -578,7 +612,11 @@ const FILME = (() => {
       if (bl < 1 || cream < 1) for (let k = 0; k < 18; k++) { const u = (t * 2.6 + rnd(k * 1.3)) % 1, rr2 = (1 - cream) * (5 + 6 * rnd(k)); X.fillStyle = k % 3 ? 'rgba(230,100,20,.8)' : 'rgba(255,240,180,.8)'; X.beginPath(); X.arc(Math.sin(u * TAU * 2 + k) * Rs * .8, sy + (-sy) * u, rr2, 0, TAU); X.fill(); }
       // vórtice
       const vo = bl * (1 - p(t, T.liso, .5));
-      if (vo > 0) { X.save(); X.globalAlpha = vo; for (let k = 0; k < 4; k++) { const yy = sy + 20 + k * 30, w = Rs * (1 - k * .2); X.beginPath(); X.ellipse(0, yy, w * .8, 10, 0, t * 14 + k, t * 14 + k + 2.2); X.lineWidth = 5; X.strokeStyle = 'rgba(255,236,200,.8)'; X.stroke(); } X.restore(); }
+      if (vo > 0) { // vórtice dentro do líquido: funil que gira e afunila até a lâmina
+        X.save(); X.globalAlpha = vo;
+        X.beginPath(); X.moveTo(-Rs * .55, sy + 4); X.quadraticCurveTo(-Rs * .12, sy + 30, -8, -40); X.lineTo(8, -40); X.quadraticCurveTo(Rs * .12, sy + 30, Rs * .55, sy + 4); X.closePath(); X.fillStyle = 'rgba(150,60,10,.28)'; X.fill();
+        for (let k = 0; k < 6; k++) { const f = k / 6, yy = lerp(sy + 14, -50, f), w = Rs * .62 * (1 - f * .85); X.beginPath(); X.ellipse(0, yy, w, 6 + 6 * (1 - f), 0, t * 16 + k * .9, t * 16 + k * .9 + 2.4); X.lineWidth = 5 - 2.5 * f; X.strokeStyle = 'rgba(255,236,200,.85)'; X.stroke(); }
+        X.restore(); }
       X.fillStyle = `rgba(255,250,230,${.5 * cream})`; X.beginPath(); X.ellipse(-Rs * .3, sy + 6, Rs * .3, 6, 0, 0, TAU); X.fill();
       line([-Rs + 4, sy, Rs - 4, sy], 4, 'rgba(120,50,10,.5)');
       if (bl > .5) return;
@@ -599,8 +637,20 @@ const FILME = (() => {
     X.fillStyle = 'rgba(210,235,240,.35)'; X.beginPath(); J(); X.fill();
     X.save(); X.beginPath(); J(); X.clip(); jarContents(t, st);
     // lâmina
-    const ph = t * (st.on > .5 ? 40 : 1);
-    X.save(); X.translate(0, -26); line([-46 * Math.cos(ph), -6 * Math.sin(ph), 46 * Math.cos(ph), 6 * Math.sin(ph)], 10, '#cfd6dc'); X.restore();
+    // lâmina no fundo do copo, logo acima da base (eixo + 4 pás em perspectiva)
+    const ph = t * (st.on > .5 ? 38 : .8), bA = st.blend > .5 ? .45 : 1;
+    X.save(); X.globalAlpha *= bA; X.translate(0, -30);
+    surf(rr(-12, 0, 24, 26, 4), -12, 0, 24, 26, STEEL, { hatch: false, lw: .6, spec: false });
+    const tips = [];
+    for (let k = 0; k < 4; k++) { const a = ph + k * Math.PI / 2, cx2 = Math.cos(a), sy2 = Math.sin(a); tips.push([cx2, sy2, k]); }
+    tips.sort((a, b) => a[1] - b[1]).forEach(([cx2, sy2, k]) => {
+      const L = 74, ex = cx2 * L, ey = sy2 * L * .26 + (k % 2 ? -14 : 6), w = 9 + 5 * Math.abs(sy2);
+      X.beginPath(); X.moveTo(0, -w * .5); X.quadraticCurveTo(ex * .6, ey * .6 - w, ex, ey); X.quadraticCurveTo(ex * .6, ey * .6 + w * .6, 0, w * .5); X.closePath();
+      const bg = X.createLinearGradient(0, -w, 0, w); bg.addColorStop(0, '#f4f7f9'); bg.addColorStop(1, '#8b949d'); X.fillStyle = bg; X.fill(); X.lineWidth = 2.5; X.strokeStyle = INK; X.stroke();
+    });
+    surf(ell(0, 0, 16, 9), -16, -9, 32, 18, STEEL, { hatch: false, lw: .6, specA: .9 });
+    if (st.on > .5) { X.globalAlpha *= .5; X.beginPath(); X.ellipse(0, -2, 78, 22, 0, 0, TAU); X.lineWidth = 3; X.strokeStyle = 'rgba(255,255,255,.8)'; X.stroke(); }
+    X.restore();
     X.restore();
     // vidro (frente)
     X.beginPath(); J(); X.fillStyle = glassH(-JRt, JRt); X.fill();
@@ -626,8 +676,8 @@ const FILME = (() => {
     const st = {
       car: [0, 1, 2].reduce((s, k) => s + (t > T.cenouras + k * .14 + .3 ? 1 : 0), 0),
       egg: [0, 1, 2].reduce((s, k) => s + (t > T.ovos + k * .14 + .32 ? 1 : 0), 0),
-      oil: E.o(p(t, T.oleo + .05, .35)), blend: E.io(p(t, T.ate, T.creme - T.ate + .05)), smooth: E.io(p(t, T.creme - .1, T.liso - T.creme + .2)), on,
-      lid: E.io(p(t, T.tres - .3, .3)) * (1 - E.io(p(t, T.ate - .3, .22)))
+      oil: E.o(p(t, T.oleo - .04, .25)), blend: E.io(p(t, T.ate, T.creme - T.ate + .05)), smooth: E.io(p(t, T.creme - .1, T.liso - T.creme + .2)), on,
+      lid: E.io(p(t, T.tres - .3, .3)) * (1 - E.io(p(t, T.ate - .08, .14))) // tampa só fecha depois do óleo
     };
     // tábua com cenouras (esquerda)
     const ba = E.back(p(t, T.tres - .1, .35)) * (1 - E.i(p(t, 6.6, .25)));
@@ -639,7 +689,22 @@ const FILME = (() => {
       X.restore();
     }
     blenderBase(t, on);
+    // xícara de óleo: vai para cima da boca aberta do copo, inclina e despeja um fio curvo de cima
+    const ca = E.back(p(t, T.uma - .05, .32)) * (1 - E.i(p(t, T.oleo + .08, .12)));
+    const tilt = E.io(p(t, T.oleo - .3, .24)), cupS = .64;
+    const cupX = lerp(BLX - 270, BLX - 150, E.io(p(t, T.oleo - .42, .3))), cupY = 478;
+    const ang = lerp(0, 1.45, tilt), ca2 = Math.cos(ang), sa2 = Math.sin(ang);
+    const spx = cupX + (72 * ca2 + 80 * sa2) * cupS * ca, spy = cupY + (72 * sa2 - 80 * ca2) * cupS * ca;
+    const oilLvlY = JB - JH * (.08 * st.car + .1 * st.egg + .1 * st.oil) - 8;
+    const pourU = p(t, T.oleo - .12, .1), pourEnd = p(t, T.oleo + .02, .1);
+    if (ca > 0 && pourU > 0 && pourEnd < 1) {
+      const P = []; for (let k = 0; k <= 14; k++) { const u = k / 14; P.push(spx + 26 * u - 10 * u * u, lerp(spy, oilLvlY, u * u * .35 + u * .65)); }
+      const a0 = Math.floor(14 * pourEnd), a1 = Math.ceil(14 * pourU); const seg = P.slice(a0 * 2, a1 * 2 + 2);
+      stream(seg, 13, '#f6cf3a', 'rgba(255,255,220,.85)');
+    }
     blenderJar(t, st, shake);
+    if (ca > 0) measCup(cupX, cupY, ang, cupS * ca, ['#fff2a0', '#f6cf3a', '#c99a10'], lerp(.75, .15, p(t, T.oleo - .12, .2)), null, -1);
+    if (ca > 0 && pourU > .9 && pourEnd < 1) ring(t, spx + 16, oilLvlY, T.oleo - .02, 10, 60, 'rgba(255,240,170,.9)', .4);
     // cenouras voando para dentro
     [0, 1, 2].forEach(k => { const u = p(t, T.cenouras + k * .14 - .02, .34); if (u <= 0 || u >= 1) return; const [px, py] = arcP(E.io(u), ZC + 197 + k * 49, 990, BLX - 20 + k * 20, JB - JH - 20 + 260 * u * u, 260); chunk(px, py, .9, u * 6); });
     // ovos quebrando
@@ -652,28 +717,21 @@ const FILME = (() => {
       egg(mx, my, 34, 44, -.4, cl(cr * 2 - .6) * 1.2);
       if (cr > .5) yolk(BLX + (k - 1) * 30, lerp(JB - JH - 30, JB - JH + 60, E.i((cr - .5) * 2)), 18, 1);
     });
-    // xícara de óleo
-    const ca = E.back(p(t, T.uma - .05, .32)) * (1 - E.i(p(t, T.oleo + .45, .2)));
-    if (ca > 0) {
-      const tilt = E.io(p(t, T.oleo - .2, .25));
-      const sp = measCup(BLX - 250 + 30 * tilt, 600 - 10 * tilt, lerp(0, -1.85, tilt), .9 * ca, ['#fff2a0', '#f6cf3a', '#c99a10'], lerp(.75, .15, p(t, T.oleo, .4)), null);
-      if (sp && tilt > .7 && t < T.oleo + .42) stream([sp[0], sp[1], sp[0] + 40, sp[1] + 60, BLX - 30, JB - 140], 14, '#f6cf3a', 'rgba(255,255,220,.85)');
-    }
+
     // "virar um creme": brilho e faíscas
-    if (t > T.ate && t < T.liso) for (let k = 0; k < 2; k++) { const u = (t * 2.2 + k / 2) % 1; X.save(); X.globalAlpha = 1 - u; X.beginPath(); X.arc(BLX, JB - 180, 230 + 50 * u, Math.PI * (1.1 + k * .5), Math.PI * (1.35 + k * .5)); X.lineWidth = 6; X.strokeStyle = '#ffffff'; X.stroke(); X.restore(); }
     if (t > T.liso - .05) for (let k = 0; k < 5; k++) sparkle(BLX - 120 + k * 60, JB - JH * .56 - 30 - (k % 2) * 30, .5 * bump(t, T.liso + k * .06, .6));
   }
 
   // ---------- 4–5. tigela de cerâmica: mistura na mão + fermento (ZD) ----------
   const BWX = ZD + 540, BWB = 1040, BRt = 300, BRb = 175, BH = 240, BKY = .3, BSY = BWB - BH + 44;
   function bowlBack(t, fill, inner) {
-    shadow(BWX, BWB + 6, 300, 30, .32);
+    shadow(BWX, BWB + 6, 278, 30, .32);
     X.save(); X.translate(BWX, BWB);
     const ig = X.createLinearGradient(0, -BH - BRt * BKY, 0, -BH + BRt * BKY); ig.addColorStop(0, '#d9cba8'); ig.addColorStop(1, '#fffaf0');
     X.fillStyle = ig; X.beginPath(); X.ellipse(0, -BH, BRt, BRt * BKY, 0, 0, TAU); X.fill();
     X.restore();
     if (fill > 0) {
-      const Rs = (BRt - 24) * lerp(.8, 1, fill), sy = lerp(BWB - 70, BSY, fill);
+      const Rs = (BRt - 24) * lerp(.8, 1, fill), sy = lerp(BWB - 100, BSY, fill);
       X.save(); X.beginPath(); X.ellipse(BWX, sy, Rs, Rs * BKY, 0, 0, TAU); X.clip();
       const g = X.createRadialGradient(BWX - Rs * .35, sy - 30, 10, BWX, sy, Rs); g.addColorStop(0, '#ffd894'); g.addColorStop(.55, '#f8993c'); g.addColorStop(1, '#c9661a');
       X.fillStyle = g; X.fillRect(BWX - Rs, sy - Rs, 2 * Rs, 2 * Rs);
@@ -698,83 +756,146 @@ const FILME = (() => {
     X.beginPath(); X.ellipse(0, -BH, BRt, BRt * BKY, 0, Math.PI * 1.05, Math.PI * 1.45); X.lineWidth = 4; X.strokeStyle = 'rgba(255,255,255,.9)'; X.stroke();
     X.restore();
   }
-  // fouet na mão: (hx,hy) = centro do globo do fouet
-  function whiskHand(hx, hy, tilt, t) {
-    X.save(); X.translate(hx, hy); X.rotate(tilt);
-    // globo de arame
-    X.save(); X.lineCap = 'round';
-    for (let k = 0; k < 5; k++) { const w = 70 * Math.cos((k / 4 - .5) * 2.4 + Math.sin(t * 8) * .1); X.beginPath(); X.moveTo(0, -150); X.bezierCurveTo(w * 1.1, -110, w * 1.25, 30, 0, 50); X.bezierCurveTo(-w * .02, 50, 0, 50, 0, 50); X.lineWidth = 7 + LW * 1.4; X.strokeStyle = INK; X.stroke(); X.lineWidth = 7; X.strokeStyle = '#dfe5ea'; X.stroke(); }
+  // ---- copo do liquidificador (vidro, alça, bico) despejando o creme pelo bico ----
+  const PJ = { s: .46, x: BWX + 136, y: 593, rest: -10 }, MUSTARD = ['#ffe3a0', '#e2a63a', '#8f5e12'];
+  let PJ_T0 = 9.75, PJ_T1 = 10.34;
+  const pjAng = t => track(t, [[9.5, -.3], [T.passa, -.3], [T.passa + .26, -1.0], [PJ_T1, -1.55], [PJ_T1 + .16, -.7]])[0];
+  const pjSpout = a => { const c = Math.cos(a), sn = Math.sin(a), x = -JRt - 28, y = -JH / 2 - 12; return [x * c - y * sn, x * sn + y * c]; };
+  const jarSpoutPath = () => { X.moveTo(-JRb, 0); X.lineTo(-JRt + 4, -JH + 16); X.lineTo(-JRt - 28, -JH - 12); X.lineTo(-JRt + 24, -JH); X.lineTo(JRt, -JH); X.lineTo(JRb, 0); X.closePath(); };
+  const pjSurf = fill => lerp(BWB - 100, BSY, fill);
+  function pjFill(t) { return E.io(p(t, PJ_T0 + .12, PJ_T1 + .1 - PJ_T0 - .12)); }
+  function pourStream(t) { // fio de creme do bico até a superfície (desenhado antes da frente da tigela)
+    const head = p(t, PJ_T0, .12), tail = p(t, PJ_T1 - .02, .14); if (head <= 0 || tail >= 1) return;
+    const [sx0, sy0] = pjSpout(pjAng(t)), S = [PJ.x + PJ.s * sx0, PJ.y + PJ.s * sy0], G = [BWX + 20, pjSurf(pjFill(t)) - 4];
+    const pts = []; const n = 16;
+    for (let k = 0; k <= n; k++) { const u = lerp(tail, head, k / n), q = 1 - u; pts.push(q * q * S[0] + 2 * q * u * (S[0] - 34) + u * u * G[0], q * q * S[1] + 2 * q * u * (S[1] + 26) + u * u * G[1]); }
+    stream(pts, 22, '#f7963a', 'rgba(255,240,200,.8)');
+    if (head >= 1 && tail <= 0) for (let k = 0; k < 5; k++) { const u = (t * 3 + k / 5) % 1, a = Math.PI * (1.1 + .8 * rnd(k * 3.3)); surf(ell(G[0] + Math.cos(a) * 50 * u, G[1] - 40 * Math.sin(Math.PI * u), 6, 5), G[0] - 6, G[1] - 5, 12, 10, BATTER, { hatch: false, rim: false, lw: .35 }); }
+    ring(t, G[0], G[1], PJ_T0 + .12, 20, 150, 'rgba(255,240,210,.9)', .5);
+    ring(t, G[0], G[1], T.tigela, 30, 200, 'rgba(255,240,210,.9)', .5);
+  }
+  function pourJar(t) {
+    const ex = E.i(p(t, PJ_T1 + .1, .26)); if (ex >= 1) return;
+    const a = pjAng(t), s = PJ.s;
+    X.save(); X.translate(PJ.x + 900 * ex, PJ.y - 30 * ex); X.scale(s, s); X.rotate(a); X.translate(0, JH / 2);
+    const J = jarSpoutPath;
+    X.fillStyle = 'rgba(210,235,240,.35)'; X.beginPath(); J(); X.fill();
+    if (t < PJ_T1) { // creme: superfície sempre horizontal no mundo; no despejo encosta no bico
+      X.save(); X.beginPath(); J(); X.clip(); X.translate(0, -JH / 2); X.rotate(-a);
+      const L = Math.max(PJ.rest, pjSpout(a)[1] - 2);
+      const g = X.createLinearGradient(0, L, 0, L + 300); g.addColorStop(0, '#ffcf86'); g.addColorStop(.4, '#f7963a'); g.addColorStop(1, '#c9661a'); X.fillStyle = g; X.fillRect(-500, L, 1000, 600);
+      X.fillStyle = 'rgba(255,245,220,.7)'; X.fillRect(-500, L, 1000, 6); X.restore();
+    }
+    X.beginPath(); J(); X.fillStyle = glassH(-JRt, JRt); X.fill();
+    X.lineWidth = 12; X.strokeStyle = 'rgba(255,255,255,.75)'; X.lineCap = 'round'; X.beginPath(); X.moveTo(-JRt * .72, -JH * .86); X.lineTo(-JRb * .72, -40); X.stroke();
+    for (let k = 1; k < 5; k++) line([JRb + (JRt - JRb) * k / 5 - 26, -JH * k / 5, JRb + (JRt - JRb) * k / 5 - 8, -JH * k / 5], 3, 'rgba(30,60,80,.55)');
+    X.beginPath(); J(); X.lineWidth = LW / s; X.strokeStyle = INK; X.lineJoin = 'round'; X.stroke();
+    X.beginPath(); X.moveTo(JRt - 10, -JH + 40); X.quadraticCurveTo(JRt + 90, -JH + 60, JRt + 70, -JH * .5); X.quadraticCurveTo(JRt + 60, -100, JRb + 20, -70); X.lineWidth = 26 + LW * 2 / s; X.strokeStyle = INK; X.stroke(); X.lineWidth = 26; X.strokeStyle = 'rgba(205,232,240,.95)'; X.stroke(); X.lineWidth = 6; X.strokeStyle = 'rgba(255,255,255,.9)'; X.stroke();
+    surf(rr(-JRb - 6, -14, 2 * JRb + 12, 18, 6), -JRb - 6, -14, 2 * JRb + 12, 18, FOREST, { hatch: false, spec: false, lw: 1 / s });
     X.restore();
-    surf(rr(-17, -330, 34, 190, 16), -17, -330, 34, 190, PINE, { hatch: false, specA: .6 });
+  }
+  // ---- mão com fouet: antebraço e mão numa pele só, manga com punho, dedos fechados no cabo ----
+  function whiskHand2(hx, hy, tilt, t) {
+    X.save(); X.translate(hx, hy); X.rotate(tilt);
+    X.save(); X.lineCap = 'round';
+    for (let k = 0; k < 5; k++) { const w = 70 * Math.cos((k / 4 - .5) * 2.4 + Math.sin(t * 8) * .1); X.beginPath(); X.moveTo(0, -150); X.bezierCurveTo(w * 1.1, -110, w * 1.25, 30, 0, 50); X.lineWidth = 7 + LW * 1.4; X.strokeStyle = INK; X.stroke(); X.lineWidth = 7; X.strokeStyle = '#dfe5ea'; X.stroke(); }
+    X.restore();
+    surf(rr(-17, -340, 34, 200, 16), -17, -340, 34, 200, PINE, { hatch: false, specA: .6 });
     surf(rr(-20, -160, 40, 24, 8), -20, -160, 40, 24, STEEL, { hatch: false, lw: .7 });
-    // punho fechado no cabo + antebraço saindo pela esquerda
-    limbs([
-      [[-40, -250, -420, -330, -900, -420, -1500, -520], 150],
-      [[-20, -258, 30, -262], 112],
-      [[34, -300, 50, -300], 40], [[36, -268, 54, -268], 42], [[34, -236, 50, -236], 40], [[28, -206, 42, -206], 36],
-      [[-24, -292, 8, -318, 26, -318], 36]
-    ], [[30, -320, 0, 22]]);
-    line([10, -300, 30, -300], 2.5, 'rgba(150,70,40,.4)'); line([10, -236, 30, -236], 2.5, 'rgba(150,70,40,.4)');
+    // manga (tricô mostarda) que continua para fora do quadro
+    const slv = () => { X.moveTo(-292, -334); X.lineTo(-1500, -352); X.lineTo(-1500, -168); X.lineTo(-292, -180); X.quadraticCurveTo(-270, -257, -292, -334); X.closePath(); };
+    surf(slv, -1500, -352, 1210, 184, MUSTARD, { specA: .2 });
+    X.save(); X.beginPath(); slv(); X.clip(); for (let k = 0; k < 40; k++) line([-330 - k * 30, -350, -330 - k * 30, -170], 3, 'rgba(120,70,10,.22)'); X.restore();
+    // pele: antebraço + dorso da mão num contorno único (sem tubo brilhante)
+    const arm = () => {
+      X.moveTo(-300, -314); X.bezierCurveTo(-220, -314, -140, -304, -92, -300);
+      X.bezierCurveTo(-66, -322, -30, -334, -8, -320); X.quadraticCurveTo(8, -302, 6, -262); X.lineTo(4, -214);
+      X.quadraticCurveTo(-6, -198, -40, -198); X.bezierCurveTo(-66, -200, -90, -208, -104, -214);
+      X.bezierCurveTo(-170, -208, -240, -200, -300, -198); X.closePath();
+    };
+    X.beginPath(); arm(); const sg = X.createLinearGradient(0, -330, 0, -196); sg.addColorStop(0, '#f8cdb0'); sg.addColorStop(.55, '#e9a888'); sg.addColorStop(1, '#c47a56'); X.fillStyle = sg; X.fill();
+    X.save(); X.beginPath(); arm(); X.clip();
+    X.fillStyle = 'rgba(150,70,40,.18)'; X.beginPath(); X.ellipse(-150, -196, 200, 34, 0, 0, TAU); X.fill();
+    X.fillStyle = 'rgba(255,236,222,.35)'; X.beginPath(); X.ellipse(-170, -300, 150, 9, -.02, 0, TAU); X.fill();
+    line([-96, -292, -86, -268], 3, 'rgba(150,70,40,.35)'); // osso do pulso
+    for (let k = 0; k < 3; k++) line([-62 + k * 8, -312 + k * 2, -44 + k * 10, -306 + k * 3], 2.5, 'rgba(150,70,40,.25)'); // tendões no dorso
+    X.restore();
+    X.beginPath(); arm(); X.lineWidth = LW; X.strokeStyle = INK; X.lineJoin = 'round'; X.stroke();
+    // punho da manga (ribana creme) sobre o começo do antebraço
+    const cuff = rr(-318, -338, 46, 162, 16); surf(cuff, -318, -338, 46, 162, CREAM, { hatch: false, specA: .4 });
+    for (let k = 0; k < 4; k++) line([-308 + k * 10, -330, -308 + k * 10, -184], 2.5, 'rgba(120,100,60,.35)');
+    // quatro dedos fechados passando na frente do cabo
+    for (let k = 0; k < 4; k++) {
+      const y0 = -308 + k * 25.5, w = 58 - k * 4, h = 25.5, x0 = -24;
+      const fg = X.createLinearGradient(0, y0, 0, y0 + h); fg.addColorStop(0, '#f6c6a6'); fg.addColorStop(1, '#d48d6a');
+      X.beginPath(); X.roundRect(x0, y0, w, h, h / 2); X.fillStyle = fg; X.fill(); X.lineWidth = LW * .85; X.strokeStyle = INK; X.stroke();
+      line([x0 + w * .55, y0 + 6, x0 + w * .55 + 3, y0 + h - 6], 2.2, 'rgba(140,60,30,.45)'); // dobra do dedo
+      X.fillStyle = 'rgba(255,240,228,.5)'; X.beginPath(); X.ellipse(x0 + w * .35, y0 + 7, w * .18, 3, 0, 0, TAU); X.fill();
+    }
+    // polegar dobrado por cima do indicador, com unha
+    X.save(); X.translate(-30, -312); X.rotate(.32);
+    X.beginPath(); X.roundRect(-34, -13, 74, 27, 13); const tg = X.createLinearGradient(0, -13, 0, 14); tg.addColorStop(0, '#f8cfb2'); tg.addColorStop(1, '#dc9878'); X.fillStyle = tg; X.fill(); X.lineWidth = LW * .9; X.strokeStyle = INK; X.stroke();
+    surf(rr(20, -9, 17, 14, 6), 20, -9, 17, 14, ['#fff4f0', '#f6cfc4', '#c98f80'], { hatch: false, rim: false, lw: .45, specA: .9 });
+    X.restore();
     X.restore();
   }
   function bowlScene(t) {
     if (t < 9.4 || t > 17.5) return;
-    const fill = E.io(p(t, 9.62, T.tigela + .2 - 9.62));
-    const whisk = p(t, T.mistura - .05, .2);
+    const fill = t < PJ_T0 ? 0 : pjFill(t);
     const mixAmt = cl((t - T.mistura) / 3);
     const sumir = 1 - E.io(p(t, T.so, T.sumir - T.so + .1));
     const ferm = p(t, T.fermento + .15, 1.2);
+    const mixing = t > T.mistura && t < 14.2;
     bowlBack(t, fill, (cx, sy, Rs) => {
-      // redemoinho da mistura
       X.strokeStyle = 'rgba(255,236,200,.65)'; X.lineWidth = 5;
-      for (let k = 0; k < 4; k++) { X.beginPath(); X.ellipse(cx, sy, 40 + k * 60, (40 + k * 60) * BKY, 0, t * (whisk > 0 && t < 14.2 ? 3 : .3) + k, t * (whisk > 0 && t < 14.2 ? 3 : .3) + k + 2); X.stroke(); }
-      // açúcar (cristais brilhantes)
+      for (let k = 0; k < 4; k++) { X.beginPath(); X.ellipse(cx, sy, 40 + k * 60, (40 + k * 60) * BKY, 0, t * (mixing ? 3 : .3) + k, t * (mixing ? 3 : .3) + k + 2); X.stroke(); }
       const su = p(t, T.xicaras + .1, 1.0);
       for (let k = 0; k < 40; k++) { if (rnd(k * 3.3) > su) continue; const a = rnd(k * 1.7) * TAU, r = Math.sqrt(rnd(k * 2.9)) * Rs * .5; X.fillStyle = `rgba(255,255,255,${.95 * (1 - mixAmt * .7)})`; X.fillRect(cx - 40 + Math.cos(a + t * .3 * (t < 14.2 ? 1 : 0)) * r, sy + Math.sin(a) * r * BKY, 5, 5); }
-      // farinha em montinhos que somem
       const fl = p(t, T.duas2 + .1, T.farinha - T.duas2 + .2) * sumir;
       for (let k = 0; k < 5; k++) { if (fl <= k / 6) continue; const a = k * 1.3 + .4, r = Rs * (.2 + .12 * k); const fx = cx + 30 + Math.cos(a) * r, fy = sy + Math.sin(a) * r * BKY; X.save(); X.globalAlpha = sumir; surf(ell(fx, fy, 46 - k * 3, 18), fx - 46, fy - 18, 92, 36, ['#ffffff', '#f6f1e6', '#d6ccb6'], { hatch: false, rim: false, lw: .5, specA: .6 }); X.restore(); }
-      // fermento: pó fino assentando
       if (ferm > 0) for (let k = 0; k < 30; k++) { X.fillStyle = `rgba(255,255,255,${.85 * ferm * (1 - p(t, 16.9, .4))})`; X.beginPath(); X.arc(cx - 20 + (rnd(k * 4.1) - .5) * 120, sy + (rnd(k * 2.3) - .5) * 40, 3, 0, TAU); X.fill(); }
-      // brilho de massa lisa
       X.fillStyle = 'rgba(255,248,225,.55)'; X.beginPath(); X.ellipse(cx - Rs * .35, sy - Rs * BKY * .4, Rs * .25, Rs * BKY * .14, -.1, 0, TAU); X.fill();
     });
-    // dobra delicada com espátula (fermento)
-    const fold = p(t, T.delicadamente - .15, 1.0);
-    if (fold > 0 && fold < 1) {
-      const a = lerp(-.4, 2.6, E.io(fold)), sx = BWX + Math.cos(a) * 110, sy = BSY + Math.sin(a) * 30 - 30;
-      X.save(); X.translate(sx, sy); X.rotate(-.5 + .3 * Math.sin(a));
-      surf(rr(-12, -300, 24, 230, 12), -12, -300, 24, 230, PINE, { hatch: false, specA: .6 });
-      surf(() => { X.moveTo(-42, -80); X.lineTo(42, -80); X.quadraticCurveTo(50, 20, 0, 34); X.quadraticCurveTo(-50, 20, -42, -80); X.closePath(); }, -50, -80, 100, 114, GREEN, { hatch: false, specA: .7 });
-      X.restore();
+    // "delicadamente": seta tracejada curva por cima da massa, seguindo a espátula
+    const fold = p(t, T.delicadamente - .2, 1.05), ER = 175, ERy = 40, ECY = BSY - 28;
+    const fa = lerp(2.75, .35, E.io(fold));
+    const da = E.o(p(t, T.delicadamente - .12, .25));
+    if (da > 0 && t < 17.3 && fold > 0) {
+      const a0 = 2.75, a1 = fa + .36; if (a1 < a0 - .05) {
+        const pts = []; for (let k = 0; k <= 30; k++) { const a = lerp(a0, a1, k / 30); pts.push(BWX + Math.cos(a) * ER, ECY + Math.sin(a) * ERy); }
+        X.save(); X.globalAlpha *= da; X.setLineDash([20, 14]); X.lineDashOffset = -t * 18; line(pts, 13, INK); line(pts, 7, '#ffffff'); X.setLineDash([]);
+        const ex = BWX + Math.cos(a1) * ER, ey = ECY + Math.sin(a1) * ERy, dx = Math.sin(a1) * ER, dy = -Math.cos(a1) * ERy, dl = Math.hypot(dx, dy) || 1;
+        X.translate(ex, ey); X.rotate(Math.atan2(dy / dl, dx / dl)); X.beginPath(); X.moveTo(26, 0); X.lineTo(-8, -17); X.lineTo(-2, 0); X.lineTo(-8, 17); X.closePath(); X.fillStyle = '#ffffff'; X.fill(); X.lineWidth = 3.5; X.strokeStyle = INK; X.lineJoin = 'round'; X.stroke();
+        X.restore();
+      }
     }
-    // fouet
-    if (whisk > 0 && t < 14.7) {
-      const out = E.i(p(t, 14.12, .4)), inn = 1 - E.o(whisk);
-      const ph = (t - T.mistura) * 7.5, still = t > 14.08 ? 0 : 1;
-      const hx = BWX + 20 + Math.cos(ph) * 90 * still - 700 * inn - 700 * out, hy = BSY - 10 + Math.sin(ph) * 22 * still - 420 * inn - 420 * out;
-      X.save(); X.beginPath(); X.rect(V.x0 - 200, V.y0 - 200, V.x1 - V.x0 + 400, BSY - V.y0 + 200 + 20); X.clip();
-      whiskHand(hx, hy, -.18 + Math.cos(ph) * .1 * still, t);
+    // espátula verde dobrando a massa (ponta dentro da massa)
+    const spA = E.back(p(t, T.delicadamente - .1, .2));
+    if (spA > 0) {
+      const sx = BWX + Math.cos(fa) * ER, sy = ECY + Math.sin(fa) * ERy;
+      X.save(); X.beginPath(); X.rect(V.x0 - 100, V.y0, V.x1 - V.x0 + 200, sy - 6 - V.y0); X.clip();
+      X.translate(sx, sy); X.rotate(.5 - .12 * Math.sin(fa)); X.scale(spA, spA);
+      surf(rr(-10, -214, 20, 124, 10), -10, -214, 20, 124, PINE, { hatch: false, specA: .6 });
+      surf(() => { X.moveTo(-38, -100); X.lineTo(38, -100); X.quadraticCurveTo(46, -10, 0, 4); X.quadraticCurveTo(-46, -10, -38, -100); X.closePath(); }, -46, -100, 92, 104, GREEN, { hatch: false, specA: .7 });
       X.restore();
-      // parte do globo atrás da massa: já recortado acima; respingos leves
-      if (still && whisk >= 1) for (let k = 0; k < 4; k++) { const u = (t * 3 + k / 4) % 1; surf(ell(hx + Math.cos(k * 1.7) * 80 * u, BSY - 20 - 60 * Math.sin(u * Math.PI), 7, 6), hx - 7, BSY - 30, 14, 12, BATTER, { hatch: false, rim: false, lw: .35 }); }
+      surf(ell(sx, sy - 2, 46, 12), sx - 46, sy - 14, 92, 24, BATTER, { hatch: false, rim: false, lw: .5, specA: .5 });
+    }
+    // fio de creme (antes da frente da tigela: entra na tigela por trás da borda)
+    if (t < PJ_T1 + .3) pourStream(t);
+    // mão com fouet: entra e sai deslizando pela esquerda (~0,3 s), fouet sempre preso na mão
+    const HIN0 = 10.6, HOUT0 = 14.2333;
+    const hin = E.o(p(t, HIN0, .3)), hout = E.i(p(t, HOUT0, .3));
+    if (t > HIN0 && hout < 1) {
+      const ph = (t - T.mistura) * 7.5, amp = cl((t - 10.86) / .3) * (1 - cl((t - 14.08) / .15));
+      const off = -(1 - hin) * 500 - hout * 500, lift = -25 * (1 - hin) - 30 * hout;
+      const hx = BWX - 50 + Math.cos(ph) * 75 * amp + off, hy = BSY - 10 + Math.sin(ph) * 18 * amp + lift;
+      X.save(); X.beginPath(); X.rect(V.x0 - 200, V.y0 - 200, V.x1 - V.x0 + 400, BSY - V.y0 + 200 + 20); X.clip();
+      whiskHand2(hx, hy, -.12 + Math.cos(ph) * .07 * amp, t);
+      X.restore();
+      if (amp > .5) for (let k = 0; k < 4; k++) { const u = (t * 3 + k / 4) % 1; surf(ell(hx + Math.cos(k * 1.7) * 80 * u, BSY - 20 - 60 * Math.sin(u * Math.PI), 7, 6), hx - 7, BSY - 30, 14, 12, BATTER, { hatch: false, rim: false, lw: .35 }); }
     }
     bowlFront();
-    // copo do liquidificador despejando o creme
-    const ja = (1 - E.i(p(t, T.tigela + .25, .25)));
-    if (t < T.tigela + .5 && ja > 0) {
-      const tilt = lerp(1.7, 2.05, E.io(p(t, 9.58, .8)));
-      const jx = BWX - 250, jy = 600;
-      X.save(); X.translate(jx, jy); X.scale(.62 * ja, .62 * ja); X.rotate(tilt); X.translate(0, JH / 2);
-      const J = jarPath(JRt, JRb, JH);
-      X.save(); X.beginPath(); J(); X.clip(); X.rotate(-tilt); X.fillStyle = '#f7963a'; X.fillRect(-60, -400, 400, 800); X.restore();
-      X.beginPath(); J(); X.fillStyle = glassH(-JRt, JRt); X.fill(); X.lineWidth = LW / .62; X.strokeStyle = INK; X.stroke();
-      line([-JRt * .7, -JH * .85, -JRb * .7, -40], 12, 'rgba(255,255,255,.75)');
-      X.restore();
-      const sp = [jx + 120 * ja, jy + 60 * ja];
-      if (ja > .9) stream([sp[0], sp[1], sp[0] + 50, sp[1] + 90, BWX - 60, BSY - 10], 30, '#f7963a', 'rgba(255,240,200,.8)');
-      ring(t, BWX - 60, BSY, 10.0, 30, 200, 'rgba(255,240,210,.9)', .6);
-    }
+    if (t < PJ_T1 + .4) pourJar(t);
     // açúcar e farinha
     const cupX = BWX + 260, cupY = 590;
     const sa = E.back(p(t, T.duas - .1, .3)) * (1 - E.i(p(t, 12.52, .16)));
@@ -784,19 +905,19 @@ const FILME = (() => {
       const sp = measCup(cupX, cupY, lerp(0, -1.7, tl), .95 * sa, ['#ffffff', '#f3f1ea', '#c9c3b4'], .7 - .25 * tl, [n, 1 + .25 * bump(t, n === '2' ? T.acucar : T.xicaras, .3)]);
       if (sp && tl > .6) { for (let k = 0; k < 26; k++) { const u = (t * 2.5 + rnd(k * 1.3)) % 1; X.fillStyle = 'rgba(255,255,255,.95)'; X.fillRect(lerp(sp[0], BWX + 40, u) + (rnd(k * 2.1) - .5) * 30 * u, lerp(sp[1], BSY, u), 6, 6); X.strokeStyle = 'rgba(30,22,18,.35)'; X.lineWidth = 1; X.strokeRect(lerp(sp[0], BWX + 40, u) + (rnd(k * 2.1) - .5) * 30 * u, lerp(sp[1], BSY, u), 6, 6); } }
     }
-    const fa = E.back(p(t, T.duas2 - .12, .3)) * (1 - E.i(p(t, 13.82, .16)));
-    if (fa > 0) {
+    const fa2 = E.back(p(t, T.duas2 - .12, .3)) * (1 - E.i(p(t, 13.82, .16)));
+    if (fa2 > 0) {
       const tl = E.io(p(t, T.duas2 + .02, .14)) * (1 - E.io(p(t, T.duas2 + .26, .12))) + E.io(p(t, T.meia - .1, .12)) * (1 - E.io(p(t, T.meia + .14, .1))) + E.io(p(t, T.farinha - .1, .14)) * (1 - E.io(p(t, T.farinha + .26, .14)));
       const n = t > T.meia - .02 ? '2½' : t > T.duas2 + .1 ? '2' : '1';
-      const sp = measCup(cupX, cupY, lerp(0, -1.7, cl(tl)), .95 * fa, ['#fffdf6', '#f4eee0', '#cfc4ac'], .7 - .25 * tl, [n, 1 + .25 * bump(t, T.meia, .3) + .2 * bump(t, T.duas2, .3)]);
+      const sp = measCup(cupX, cupY, lerp(0, -1.7, cl(tl)), .95 * fa2, ['#fffdf6', '#f4eee0', '#cfc4ac'], .7 - .25 * tl, [n, 1 + .25 * bump(t, T.meia, .3) + .2 * bump(t, T.duas2, .3)]);
       if (sp && tl > .6) for (let k = 0; k < 18; k++) { const u = (t * 2.2 + rnd(k * 1.9)) % 1; X.fillStyle = 'rgba(255,253,245,.95)'; X.beginPath(); X.arc(lerp(sp[0], BWX + 60, u) + (rnd(k) - .5) * 40 * u, lerp(sp[1], BSY, u), 7 + 5 * u, 0, TAU); X.fill(); }
       puff(BWX + 60, BSY - 40, p(t, T.farinha, .7), 9, 260, '255,253,245', 7);
     }
-    // fermento: lata + colher
+    // fermento (close): lata à direita, em cima da borda de trás; colher enche e salpica
     const la = E.back(p(t, T.ultimo - .1, .34)) * (1 - E.i(p(t, 16.55, .2)));
     if (la > 0) {
-      const lx = BWX + 280, ly = 640;
-      X.save(); X.translate(lx, ly); X.scale(la, la);
+      const lx = BWX + 215, ly = 700;
+      X.save(); X.translate(lx, ly); X.scale(la * .8, la * .8);
       shadow(0, 70, 90, 12, .3);
       surf(rr(-70, -70, 140, 140, 18), -70, -70, 140, 140, ['#fff1ef', '#e8483f', '#8e1d16'], { specA: .6 });
       surf(rr(-60, -30, 120, 62, 10), -60, -30, 120, 62, CREAM, { hatch: false, spec: false, lw: .7 });
@@ -807,13 +928,12 @@ const FILME = (() => {
     }
     const sIn = E.back(p(t, T.uma2 - .12, .3)) * (1 - E.i(p(t, 16.95, .2)));
     if (sIn > 0) {
-      const [sx, sy] = track(t, [[T.uma2 - .12, BWX + 270, 560], [T.colher + .08, BWX + 280, 580], [T.de3 + .02, BWX + 120, 640], [T.fermento + .1, BWX + 60, 690], [T.delicadamente + .5, BWX + 40, 700]]);
+      const [sx, sy] = track(t, [[T.uma2 - .12, BWX + 200, 690], [T.colher - .06, BWX + 215, 655], [T.colher + .14, BWX + 215, 660], [T.de3 + .02, BWX + 120, 700], [T.fermento + .1, BWX + 40, 724], [T.delicadamente + .5, BWX + 20, 734]]);
       const tip = E.io(p(t, T.fermento - .08, .3));
-      const fill = cl(p(t, T.colher - .05, .2)) * (1 - p(t, T.fermento + .1, 1.0));
-      spoon(sx, sy, Math.PI + lerp(.2, -.9, tip), .8 * sIn, fill);
+      const fill2 = cl(p(t, T.colher - .05, .2)) * (1 - p(t, T.fermento + .1, 1.0));
+      spoon(sx, sy, Math.PI + lerp(-.05, -.9, tip), .8 * sIn, fill2);
       if (tip > .5 && t < T.fermento + 1.3) for (let k = 0; k < 16; k++) { const u = ((t * .7 + rnd(k * 2.7)) % 1); X.fillStyle = `rgba(255,255,255,${.9 * (1 - u * .4)})`; X.beginPath(); X.arc(sx - 30 + (rnd(k * 1.9) - .5) * 50 + Math.sin(t * 3 + k) * 12, lerp(sy + 10, BSY - 6, u), 4, 0, TAU); X.fill(); }
     }
-    // check "só até sumir"
     const ck = E.back(p(t, T.sumir - .04, .3)) * (1 - E.i(p(t, 14.4, .12)));
     if (ck > 0) { check(BWX + 250, 620, .55 * ck, p(t, T.sumir, .3)); ring(t, BWX + 250, 620, T.sumir, 60, 180, '#2fae6a', .5); }
   }
@@ -1308,7 +1428,7 @@ const FILME = (() => {
   function ctaF(t) {
     if (!vis(ZI - 60, 300, ZI + 1200, 1920)) return;
     X.save(); X.translate(ZI, 0);
-    ctaCounter(t);
+    if (!DBGOBJ) ctaCounter(t);
     const fl = E.io(p(t, T.E2 - .12, .4));
     const out = E.i(p(t, T.produtos - .24, .26));
     if (out < 1) { const ps = (.5 + .5 * E.back(p(t, 29.86, .4))) * (1 - out); X.save(); X.translate(320, 930); X.rotate(-.2 * out); X.scale(ps * .76, ps * .76); X.rotate(-.25 * (1 - E.o(p(t, T.entra + .06, .45)))); phoneC(t); X.restore(); }
@@ -1338,45 +1458,49 @@ const FILME = (() => {
     const shv = o.shake && t < tin + .5 ? Math.sin(t * 85) * 9 * (1 - p(t, tin, .5)) : 0;
     let pul = 1; if (o.pul) for (const tp of o.pul) pul += .07 * bump(t, tp - .03, .3);
     const ent = o.slow ? lerp(.6, 1, E.o(p(t, tin - .04, .6))) : lerp(1.15, 1, E.o(a));
-    bigText(s, x + shv, y, size, fill, ent * (1 - .15 * out) * pul, cl(a * 3) * (1 - out), { inner: inner ? [inner, 9] : null, rot: o.rot === undefined ? -.03 : o.rot, maxW: o.maxW || 680 });
+    bigText(s, x + shv, y, size, fill, ent * (1 - .15 * out) * pul, cl(a * 3) * (1 - out), { inner: inner ? [inner, 9] : null, rot: o.rot === undefined ? (o.halo ? -.02 : -.03) : o.rot, maxW: o.maxW || 680, halo: o.halo, lh: o.lh });
   }
   function hookText(t) {
     const out = p(t, 2.34, .12);
     if (out >= 1) return;
     const L = [['SEU BOLO', 366, 90, '#ffffff'], ['SOLA E FICA', 474, 90, '#ffffff'], ['PESADO?', 590, 120, RED]];
+    // zoom-punch do bloco inteiro junto com a câmera (a 0,04 s); no quadro 0 a escala é 1 (nítido e completo)
+    const pz = 1 + .05 * bump(t, .04, .28); X.save(); X.translate(540, 478); X.scale(pz, pz); X.translate(-540, -478);
     L.forEach(([s, y, sz, col], k) => {
-      let sc = (1 - .2 * out) * (1 + .05 * (1 - E.o(p(t, 0, .3)))), shv = t < .45 ? Math.sin(t * 80 + k * 2) * 8 * (1 - p(t, 0, .45)) : 0;
+      let sc = (1 - .2 * out), shv = t < .45 ? Math.sin(t * 80 + k * 2) * 8 * (1 - p(t, 0, .45)) : 0;
       if (k === 0) sc *= 1 + .07 * bump(t, T.bolo - .03, .3);
       if (k === 1) sc *= 1 + .07 * bump(t, T.sola - .03, .3);
       if (k === 2) { sc *= 1 + .1 * bump(t, T.pesado - .03, .26); if (t > T.pesado - .03 && t < T.pesado + .5) shv += Math.sin(t * 90) * 9 * (1 - p(t, T.pesado, .5)); }
       bigText(s, 540 + shv, y, sz, col, sc, 1 - out, { inner: k === 2 ? ['#ffffff', 10] : null, rot: k === 2 ? -.04 + Math.sin(t * 3) * .01 : -.015, maxW: 680 });
     });
+    X.restore();
   }
+  const TY2 = 427, TS2 = 90, LH2 = .95, HALO = '#fff4dc';
   function labelsText(t) {
     BT(t, 'PARA!', T.para, 4.26, 540, 410, 160, RED, '#ffffff', { shake: 1, pul: [T.bater, T.batedeira] });
     BT(t, 'NO LIQUIDIFICADOR', T.liquid, 5.64, 540, 400, 96, '#ffffff', '#2f6248', {});
     BT(t, '3 CENOURAS', T.tres, 6.42, 540, 400, 110, '#ffd9a0', '#b4500a', { pul: [T.cenouras] });
     BT(t, '3 OVOS', T.tres2, 7.08, 540, 400, 120, '#ffffff', '#8a5a08', { pul: [T.ovos] });
     BT(t, '1 XÍCARA DE ÓLEO', T.uma, 8.02, 540, 400, 96, '#fff3c4', '#8a5a08', { pul: [T.oleo] });
-    BT(t, 'ATÉ VIRAR CREME LISO', T.ate, 9.34, 540, 400, 90, '#ffd9a0', '#b4500a', { pul: [T.creme, T.liso] });
+    BT(t, 'ATÉ VIRAR\nCREME LISO', T.ate, 9.34, 540, TY2, TS2, '#ffd9a0', '#b4500a', { halo: HALO, maxW: 740, lh: LH2, pul: [T.creme, T.liso] });
     BT(t, 'PASSA PRA TIGELA', T.passa, 10.56, 540, 400, 96, '#ffffff', '#2f6248', { pul: [T.tigela] });
     BT(t, 'MISTURA NA MÃO', T.mistura, 11.22, 540, 400, 100, '#ffffff', '#2f6248', { pul: [T.mao] });
     BT(t, '2 XÍCARAS DE AÇÚCAR', T.duas, 12.5, 540, 400, 90, '#ffffff', '#2f6248', { pul: [T.acucar] });
     BT(t, '2 E MEIA DE FARINHA', T.duas2, 13.72, 540, 400, 90, '#fff3c4', '#8a5a08', { pul: [T.meia, T.farinha] });
     BT(t, 'SÓ ATÉ SUMIR', T.so, 14.4, 540, 400, 110, '#ffffff', '#1f7a4a', { pul: [T.sumir] });
     BT(t, 'POR ÚLTIMO', T.por, 15.26, 540, 400, 110, '#ffffff', '#2f6248', {});
-    BT(t, '1 COLHER DE FERMENTO', T.uma2, 16.2, 540, 400, 90, '#ffffff', '#b0461f', { pul: [T.fermento] });
+    BT(t, '1 COLHER DE\nFERMENTO', T.uma2, 16.2, 540, TY2, TS2, '#ffffff', '#b0461f', { halo: HALO, maxW: 740, lh: LH2, pul: [T.fermento] });
     BT(t, 'DELICADAMENTE...', T.delicadamente, 17.02, 540, 400, 100, '#fff3c4', '#2f6248', { slow: 1 });
     BT(t, 'FORNO', T.forno, 17.8, 540, 400, 130, '#ffffff', '#b0461f', {});
     BT(t, '180 °C', T.oitenta, 18.6, 540, 400, 130, '#ffd9a0', '#b0461f', { pul: [T.graus] });
     BT(t, 'POR 40 MINUTOS', T.quarenta, 19.66, 540, 400, 104, '#ffffff', '#2f6248', { pul: [T.minutos] });
     BT(t, 'NÃO ABRE O FORNO!', T.nao, 21.54, 540, 400, 96, '#ffffff', RED, { shake: 1, pul: [T.abre, T.trinta] });
     BT(t, 'COBERTURA', T.cobertura, 22.26, 540, 400, 120, '#e8c3a6', '#4a230f', {});
-    BT(t, '3 COLHERES DE CHOCOLATE', T.tres3, 23.64, 540, 400, 86, '#ffffff', '#4a230f', { pul: [T.chocolate] });
+    BT(t, '3 COLHERES DE\nCHOCOLATE', T.tres3, 23.64, 540, TY2, TS2, '#ffffff', '#4a230f', { halo: HALO, maxW: 740, lh: LH2, pul: [T.chocolate] });
     BT(t, '1 XÍCARA DE AÇÚCAR', T.uma3, 24.84, 540, 400, 92, '#ffffff', '#4a230f', { pul: [T.acucar2] });
     BT(t, '1 COLHER DE MANTEIGA', T.uma4, 25.92, 540, 400, 90, '#fff3a0', '#8a5a08', { pul: [T.manteiga] });
     BT(t, '5 COLHERES DE LEITE', T.cinco, 26.58, 540, 400, 90, '#ffffff', '#2f6248', { pul: [T.leite] });
-    BT(t, 'FERVE ATÉ ENGROSSAR', T.ferve, 27.5, 540, 400, 90, '#e8c3a6', '#4a230f', { pul: [T.engrossar] });
+    BT(t, 'FERVE ATÉ\nENGROSSAR', T.ferve, 27.5, 540, TY2, TS2, '#e8c3a6', '#4a230f', { halo: HALO, maxW: 740, lh: LH2, pul: [T.engrossar] });
     BT(t, 'JOGA AINDA QUENTE!', T.joga, 28.46, 540, 400, 92, '#ffffff', '#b0461f', { pul: [T.quente] });
     BT(t, 'FOFINHO', T.fofinho, 29.08, 540, 400, 130, '#ffd9a0', '#b4500a', {});
     BT(t, 'E MOLHADINHO!', T.molhadinho, 29.7, 540, 400, 110, '#e8c3a6', '#4a230f', {});
@@ -1399,12 +1523,13 @@ const FILME = (() => {
         joga: R(97), ainda: R(98), quente: R(99), fofinho: R(100), molhadinho: R(102),
         entra: R(103), grupo: R(105), receitas: R(107), whats: R(109), link: R(111), bio: R(114), E2: R(115), produtos: R(117), cozinha: R(119), que: R(120), tambem: R(123), bio2: R(126)
       });
+      for (let tt = T.passa; tt < PJ_T1; tt += .005) if (pjSpout(pjAng(tt))[1] - 2 > PJ.rest) { PJ_T0 = tt; break; }
       KEYS.push(
         [0, .01, ZA + 540, 850, 1.27], [.34, 2.50, ZA + 540, 842, 1.29],
         [2.50, 2.501, ZB + 530, 850, 1.22], [2.501, 4.39, ZB + 530, 846, 1.27],
-        [4.39, 4.391, ZC + 540, 850, 1.22], [4.391, 9.50, ZC + 540, 846, 1.27],
+        [4.39, 4.391, ZC + 540, 806, 1.17], [4.391, 9.50, ZC + 540, 800, 1.21],
         [9.50, 9.501, ZD + 540, 852, 1.2], [9.501, 14.56, ZD + 540, 848, 1.24],
-        [14.56, 14.561, ZD + 540, 800, 1.05], [14.561, 17.18, ZD + 540, 796, 1.09],
+        [14.56, 14.561, ZD + 540, 905, 1.38], [14.561, 17.18, ZD + 540, 900, 1.42],
         [17.18, 17.181, ZF + 540, 850, 1.22], [17.181, 19.82, ZF + 540, 846, 1.26],
         [19.82, 19.821, ZG + 540, 962, 1.0], [19.8201, 21.70, ZG + 540, 958, 1.02],
         [21.70, 21.701, ZH + 540, 850, 1.22], [21.701, 27.66, ZH + 540, 846, 1.26],
@@ -1448,22 +1573,25 @@ const FILME = (() => {
       LW = 4.2 / z * Math.min(z, 1.2);
       V = { x0: cx - 560 / z, x1: cx + 560 / z, y0: cy - 980 / z, y1: cy + 980 / z };
       const W = () => X.setTransform(z, 0, 0, z, 540 - cx * z + sx, 960 - cy * z + sy);
-      X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#b8793a'; X.fillRect(0, 0, 1080, 1920);
+      const DBG = window.DBG; // depuração (só para medir distâncias): 'obj' = só objetos, 'tit' = só títulos
+      X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = DBG ? '#ff00ff' : '#b8793a'; X.fillRect(0, 0, 1080, 1920);
       W();
-      wall(Math.max(V.x0, ZA - 3000), V.y0, Math.min(V.x1, ZI - 30), V.y1, t);
-      ctaWall(Math.max(V.x0, ZI - 30), V.y0, V.x1, V.y1, t);
+      if (!DBG) { wall(Math.max(V.x0, ZA - 3000), V.y0, Math.min(V.x1, ZI - 30), V.y1, t); ctaWall(Math.max(V.x0, ZI - 30), V.y0, V.x1, V.y1, t); }
       X.save(); X.setTransform(1, 0, 0, 1, 0, 0); X.beginPath(); X.rect(-60, 304, 1200, 1700); X.clip(); W();
-      counter(ZA - 3000, ZI - 30, t);
+      if (!DBG) counter(ZA - 3000, ZI - 30, t);
+      if (DBG === 'tit') { X.restore(); X.setTransform(1, 0, 0, 1, 0, 0); X.save(); X.beginPath(); X.rect(0, window.DBGCLIP || 292, 1080, 1700); X.clip(); hookText(t); labelsText(t); X.restore(); return; }
+      if (DBG === 'obj') DBGOBJ = true;
       hookScene(t); mixerScene(t); blenderScene(t); bowlScene(t); ovenScene(t); doorScene(t); stoveScene(t); pourScene(t); sliceScene(t); ctaF(t);
       X.restore();
       X.setTransform(1, 0, 0, 1, 0, 0);
+      if (DBG === 'obj') { X.save(); X.beginPath(); X.rect(0, 312, 1080, 1700); X.clip(); if (t < 2.6) hookX(t); if (t > 2.5 && t < 4.5) mixerNo(t); X.restore(); DBGOBJ = false; return; }
       for (let k = 0; k < 18; k++) { const u = (t * .06 + rnd(k * 9.3)) % 1, y = 1500 - u * 1140; X.fillStyle = `rgba(255,240,200,${.5 * Math.sin(u * Math.PI)})`; X.beginPath(); X.arc(80 + rnd(k * 2.7) * 880 + Math.sin(t * .8 + k) * 20, y, 2 + rnd(k) * 3, 0, TAU); X.fill(); }
       const vg = X.createRadialGradient(540, 860, 520, 540, 860, 1300); vg.addColorStop(0, 'rgba(40,25,10,0)'); vg.addColorStop(1, 'rgba(40,25,10,.28)'); X.fillStyle = vg; X.fillRect(0, 0, 1080, 1920);
       for (const tf of [.04, T.pesado, T.para, T.batedeira, T.liso, T.nao, T.fofinho]) { const fl = 1 - p(t, tf, .18); if (t > tf && fl > 0) { X.fillStyle = `rgba(255,255,255,${.18 * fl})`; X.fillRect(0, 0, 1080, 1920); } }
       X.save(); X.beginPath(); X.rect(0, 312, 1080, 1700); X.clip();
       if (t < 2.6) hookX(t);
       if (t > 2.5 && t < 4.5) mixerNo(t);
-      if (t > 16 && t < 17.3) slowArrow(t);
+      X.restore(); X.save(); X.beginPath(); X.rect(0, 292, 1080, 1700); X.clip();
       hookText(t); labelsText(t);
       X.restore();
     }
