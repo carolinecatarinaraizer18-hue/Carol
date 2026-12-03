@@ -948,7 +948,7 @@ const FILME = (() => {
       if (tip > .5 && t < T.fermento + 1.3) for (let k = 0; k < 16; k++) { const u = ((t * .7 + rnd(k * 2.7)) % 1); X.fillStyle = `rgba(255,255,255,${.9 * (1 - u * .4)})`; X.beginPath(); X.arc(sx - 30 + (rnd(k * 1.9) - .5) * 50 + Math.sin(t * 3 + k) * 12, lerp(sy + 10, BSY - 6, u), 4, 0, TAU); X.fill(); }
     }
     const ck = E.back(p(t, T.sumir - .04, .3)) * (1 - E.i(p(t, 14.4, .12)));
-    if (ck > 0) { check(BWX + 250, 620, .55 * ck, p(t, T.sumir, .3)); ring(t, BWX + 250, 620, T.sumir, 60, 180, '#2fae6a', .5); }
+    if (ck > 0) { check(BWX + 250, 620, .55 * ck, p(t, T.sumir, .3)); ring(t, BWX + 250, 620, T.sumir, 60, 140, '#2fae6a', .5); }
   }
   function slowArrow(t) {
     const da = E.o(p(t, T.delicadamente - .05, .4)) * (1 - p(t, 17.1, .12)); if (da <= 0) return;
