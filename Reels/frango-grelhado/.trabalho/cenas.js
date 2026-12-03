@@ -156,6 +156,33 @@ const FILME = (() => {
     surf(dp, -9, -14, 18, 28, ['#ffffff', '#bfe6fb', '#5aa6d6'], { hatch: false, rim: false, lw: .45, specA: 1 }); X.restore();
   }
 
+  // gota de suco: dourada e translúcida (nunca azul)
+  function juiceDrop(x, y, s, a = 1) {
+    if (a <= 0 || s <= 0) return; X.save(); X.globalAlpha *= a; X.translate(x, y); X.scale(s, s);
+    const dp = () => { X.moveTo(0, -14); X.quadraticCurveTo(10, 0, 8, 6); X.arc(0, 6, 8, 0, Math.PI); X.quadraticCurveTo(-10, 0, 0, -14); X.closePath(); };
+    const g = X.createLinearGradient(-8, -14, 8, 14); g.addColorStop(0, 'rgba(255,250,225,.95)'); g.addColorStop(.5, 'rgba(255,214,120,.85)'); g.addColorStop(1, 'rgba(214,150,50,.9)');
+    X.beginPath(); dp(); X.fillStyle = g; X.fill(); X.lineWidth = 1.6; X.strokeStyle = 'rgba(130,72,20,.75)'; X.stroke();
+    X.fillStyle = 'rgba(255,255,255,.95)'; X.beginPath(); X.ellipse(-3, 2, 2.2, 4, -.3, 0, TAU); X.fill();
+    X.restore();
+  }
+  // fio de suco escorrendo: fino em cima, gota cheia embaixo, translúcido e dourado
+  function juiceDrip(x, y0, len, a = 1) {
+    if (a <= 0 || len < 3) return; X.save(); X.globalAlpha *= a;
+    const r = Math.min(7, 3 + len * .08), yb = y0 + len;
+    X.beginPath(); X.moveTo(x - 4, y0); X.quadraticCurveTo(x - 2, yb - r * 2, x - r, yb); X.arc(x, yb, r, Math.PI, 0, true); X.quadraticCurveTo(x + 2, yb - r * 2, x + 4, y0); X.closePath();
+    const g = X.createLinearGradient(x - r, 0, x + r, 0); g.addColorStop(0, 'rgba(255,246,210,.9)'); g.addColorStop(.6, 'rgba(255,206,110,.8)'); g.addColorStop(1, 'rgba(214,150,50,.85)');
+    X.fillStyle = g; X.fill(); X.lineWidth = 1.5; X.strokeStyle = 'rgba(130,72,20,.6)'; X.stroke();
+    X.fillStyle = 'rgba(255,255,255,.9)'; X.beginPath(); X.ellipse(x - r * .35, yb - r * .2, r * .25, r * .4, 0, 0, TAU); X.fill();
+    X.restore();
+  }
+  // poça de suco dourado
+  function juicePool(x, y, rx, ry, a = 1) {
+    if (a <= 0 || rx <= 1) return; X.save(); X.globalAlpha *= a;
+    const pg = X.createRadialGradient(x, y, 0, x, y, rx); pg.addColorStop(0, 'rgba(255,226,140,.85)'); pg.addColorStop(.7, 'rgba(240,186,80,.7)'); pg.addColorStop(1, 'rgba(214,150,50,.55)');
+    X.fillStyle = pg; X.beginPath(); X.ellipse(x, y, rx, ry, 0, 0, TAU); X.fill(); X.lineWidth = 2.5; X.strokeStyle = 'rgba(130,72,20,.6)'; X.stroke();
+    X.fillStyle = 'rgba(255,255,255,.85)'; X.beginPath(); X.ellipse(x - rx * .3, y - ry * .35, rx * .28, Math.max(2, ry * .16), 0, 0, TAU); X.fill();
+    X.restore();
+  }
   // ---------- câmera ----------
   const KEYS = [], SHK = [], PUN = [];
   function cam(t) {
@@ -373,7 +400,7 @@ const FILME = (() => {
     const gl = o.gloss === undefined ? 1 : o.gloss;
     X.fillStyle = `rgba(255,255,255,${.85 * gl})`; X.beginPath(); X.ellipse(-w * .16, -h * .14, w * .16, h * .06, -.2, 0, TAU); X.fill();
     X.fillStyle = `rgba(255,235,190,${.45 * gl})`; X.beginPath(); X.ellipse(w * .14, h * .08, w * .12, h * .05, .1, 0, TAU); X.fill();
-    for (let k = 0; k < 6; k++) { const jx = (rnd(k * 3.3 + (o.sd || 0)) - .5) * w * .6, jy = (rnd(k * 1.9 + (o.sd || 0)) - .3) * h * .4; const js = (.45 + .3 * rnd(k)) * (o.juice || .6) * (1 + .15 * Math.sin(t * 4 + k)); waterDrop(jx, jy, js, .9); }
+    for (let k = 0; k < 6; k++) { const jx = (rnd(k * 3.3 + (o.sd || 0)) - .5) * w * .6, jy = (rnd(k * 1.9 + (o.sd || 0)) - .3) * h * .4; const js = (.45 + .3 * rnd(k)) * (o.juice || .6) * (1 + .15 * Math.sin(t * 4 + k)); juiceDrop(jx, jy, js, .95); }
     X.restore();
     X.beginPath(); IP(); X.lineWidth = 2.5; X.strokeStyle = 'rgba(120,60,20,.6)'; X.stroke();
     for (let k = -2; k <= 2; k++) line([k * w * .17 - 8, -h * .47, k * w * .17 + 8, -h * .36], 7, 'rgba(96,44,10,.85)');
@@ -472,7 +499,7 @@ const FILME = (() => {
     if (pr > 0) { X.beginPath(); X.moveTo(0, 0); X.arc(0, 0, r * .76, -Math.PI / 2, -Math.PI / 2 + TAU * pr); X.closePath(); X.fillStyle = 'rgba(31,78,156,.25)'; X.fill(); }
     for (let k = 0; k < 12; k++) { const a = -Math.PI / 2 + k / 12 * TAU; line([Math.cos(a) * r * .66, Math.sin(a) * r * .66, Math.cos(a) * r * .76, Math.sin(a) * r * .76], k % 3 ? 2.5 : 5, INK); }
     const ha = -Math.PI / 2 + TAU * pr + (ok ? Math.sin(t * 6) * .02 : 0); line([0, 0, Math.cos(ha) * r * .7, Math.sin(ha) * r * .7], 6, '#1f4e9c');
-    txt(String(Math.round(v)), 0, -r * .08, r * .56, { fill: ok ? '#1f4e9c' : INK, sw: 8, stroke: '#ffffff' });
+    txt(String(Math.floor(v + 1e-4)), 0, -r * .08, r * .56, { fill: ok ? '#1f4e9c' : INK, sw: 8, stroke: '#ffffff' });
     txt('MIN', 0, r * .4, r * .2, { fill: '#a8641e' });
     X.restore();
   }
@@ -691,7 +718,7 @@ const FILME = (() => {
     X.beginPath(); X.ellipse(BWX, BRIM, BR0, BR0 * BKY, 0, 0, Math.PI); X.lineWidth = 9; X.strokeStyle = 'rgba(255,255,255,.8)'; X.stroke(); X.lineWidth = LW; X.strokeStyle = INK; X.stroke();
     // timer chega a 15 em "quinze"
     const ta = E.back(p(t, T.deixa, .3));
-    if (ta > 0) { const v = 15 * E.o(p(t, T.deixa + .08, S.quinze + .04 - T.deixa - .08)); X.save(); X.translate(848, 690); X.scale(ta * (1 + .07 * bump(t, S.quinze, .3)), ta * (1 + .07 * bump(t, S.quinze, .3))); dialTimer(0, 0, 76, v, 60, t, v > 14.5); X.restore(); if (t > S.quinze) { ring(t, 848, 690, S.quinze, 70, 112, '#1f4e9c', .5); rays(SXw(ZD + 848), SY(690), 84, 112, 12, t * .6, .3 * (1 - p(t, S.quinze + .4, .4)), '255,214,80'); } }
+    if (ta > 0) { const v = 15 * E.o(p(t, T.deixa + .08, T.quinze - T.deixa - .08)); X.save(); X.translate(848, 690); X.scale(ta * (1 + .07 * bump(t, T.quinze, .3)), ta * (1 + .07 * bump(t, T.quinze, .3))); dialTimer(0, 0, 76, v, 60, t, t >= T.quinze); X.restore(); if (t > T.quinze) { ring(t, 848, 690, T.quinze, 70, 112, '#1f4e9c', .5); rays(SXw(ZD + 848), SY(690), 84, 112, 12, t * .6, .3 * (1 - p(t, T.quinze + .4, .4)), '255,214,80'); } }
     // "salmoura": brilhos de sal na água
     const sa = p(t, T.salmoura, 1.2); if (sa > 0 && sa < 1) for (let k = 0; k < 6; k++) sparkle(BWX - 220 + k * 88, 960 + (k % 2) * 60, .5 * Math.sin(Math.PI * cl(sa * 1.4 - k * .06)));
     // jarra de 1 L
@@ -744,13 +771,17 @@ const FILME = (() => {
     X.save(); X.translate(560, 1100); X.scale(1 + .02 * pr, 1 - .04 * pr); X.translate(-560, -1100);
     slab(560, 966, 440, 170, 34, { wet: 1 - dry, specA: .42 - .2 * dry, gloss: .8 * (1 - dry) });
     X.restore();
-    // folha de papel: sai do rolo, cobre o filé, a mão aperta e sai junto
-    const fu = E.io(p(t, T.seca, .36)), out = E.i(p(t, 11.52, .3));
+    // a mão entra pela esquerda, puxa a folha do rolo e leva presa até o filé; aperta e sai junto
+    const HIN = C[3], HG = 10.5, HC1 = 10.8, out = E.i(p(t, 11.52, .3));
+    const hin = E.o(p(t, HIN, .2)), fu = E.io(p(t, HG + .02, HC1 - HG - .02));
+    let hx = lerp(-300, 70, hin), hy = 770 + 8 * bump(t, HG, .14);
+    if (fu > 0) [hx, hy] = arcP(fu, 70, 770, 500, 930, 70);
+    hx -= 640 * out;
     const damp = cl((t - T.bem2) / 1.0);
-    if (fu > 0 && out < 1) {
-      const [sx, sy] = arcP(fu, 150, 700, 565, 948, 60);
-      const shx = sx - 620 * out;
-      X.save(); X.globalAlpha *= 1 - cl(out * 1.8); X.translate(shx, sy + 6 * pr); X.rotate(lerp(-.6, -.04, fu) + Math.sin(t * 6) * .03 * (1 - fu)); X.scale(lerp(.35, 1, fu) * (1 - .1 * out), lerp(.35, 1, fu) * (1 - .1 * out) * (1 - .1 * pr));
+    const ga = cl((t - HG) / .06);
+    if (ga > 0 && out < 1) {
+      const sc = lerp(.35, 1, fu), sx = hx + lerp(80, 65, fu), sy = hy + lerp(0, 18, fu) + 6 * pr;
+      X.save(); X.globalAlpha *= ga * (1 - cl(out * 1.8)); X.translate(sx, sy); X.rotate(lerp(-.5, -.04, fu) + Math.sin(t * 6) * .03 * (1 - fu)); X.scale(sc * (1 - .1 * out), sc * (1 - .1 * out) * (1 - .1 * pr));
       const SH = () => { X.moveTo(-200, -64); for (let k = 0; k <= 8; k++) X.lineTo(-200 + k * 50, -64 + (k % 2 ? 5 : -3)); X.lineTo(208, 58); for (let k = 8; k >= 0; k--) X.lineTo(-200 + k * 50, 66 + (k % 2 ? -4 : 3)); X.closePath(); };
       surf(SH, -200, -64, 408, 130, ['#ffffff', '#f6f4ef', '#d6d0c4'], { hatch: false, specA: .5 });
       X.save(); X.beginPath(); SH(); X.clip();
@@ -759,9 +790,8 @@ const FILME = (() => {
       X.restore();
       X.restore();
     }
-    // mão espalmada pressionando
-    const hd = inOut(t, T.seca + .22, 11.52, 640);
-    if (t > T.seca + .2 && hd < 630) flatHand(500 - hd, 930 + 10 * pr, -.02, .95);
+    // mão espalmada (entra antes da folha, segura a folha o tempo todo)
+    if (hx > -290) flatHand(hx, hy + 10 * pr, -.02, .95);
     const ok = E.back(p(t, 11.72, .3)); if (ok > 0) { check(860, 860, .36 * ok, p(t, 11.76, .3)); sparkle(400, 920, .6 * Math.sin(Math.PI * p(t, 11.7, .5))); sparkle(700, 940, .5 * Math.sin(Math.PI * p(t, 11.8, .5))); }
     X.restore();
   }
@@ -840,6 +870,7 @@ const FILME = (() => {
       if (quente > 0 && t < T.coloca) for (let k = 0; k < 4; k++) { const u = (t * .9 + k / 4) % 1, yy = 900 - u * 220; X.save(); X.globalAlpha = .55 * Math.sin(u * Math.PI) * quente * topFade(yy); X.beginPath(); for (let s2 = 0; s2 < 9; s2++) X.lineTo(PX - 180 + k * 120 + Math.sin(s2 * 1.2 + t * 5 + k) * 12, yy - s2 * 12); X.lineWidth = 6; X.strokeStyle = 'rgba(255,255,255,.9)'; X.stroke(); X.restore(); }
       // filé dentro da frigideira
       const inPan = t >= T.frango2 - .08;
+      if (t < LIFT0) restHand(t);
       if (inPan && t < LIFT0) {
         const st = filletInPan(t), fu = p(t, FLIP0, FLIP1 - FLIP0);
         let fx = 520, fy = 890, sy = 1;
@@ -876,18 +907,18 @@ const FILME = (() => {
       }
       // timer digital 3:00 e ×2
       if (on(t, C[7], C[8])) {
-        const ta = E.back(p(t, C[7], .25)), m = Math.round(3 * E.o(p(t, C[7] + .02, S.tres + .03 - C[7] - .02)));
-        X.save(); X.translate(820, 700); X.scale(ta * (1 + .07 * bump(t, S.tres, .3)), ta * (1 + .07 * bump(t, S.tres, .3))); digiTimer(0, 0, .95, m, t, m >= 3); X.restore();
-        if (t > S.tres) ring(t, 820, 700, S.tres, 90, 140, '#8dffb4', .5);
+        const ta = E.back(p(t, C[7], .25)), m = Math.floor(3 * p(t, C[7] + .005, T.tres - C[7] - .01) + 1e-4);
+        X.save(); X.translate(820, 700); X.scale(ta * (1 + .07 * bump(t, T.tres, .3)), ta * (1 + .07 * bump(t, T.tres, .3))); digiTimer(0, 0, .95, m, t, m >= 3); X.restore();
+        if (t > T.tres) ring(t, 820, 700, T.tres, 90, 140, '#8dffb4', .5);
         const xa = E.back(p(t, T.cada, .3)); if (xa > 0) { X.save(); X.translate(680, 660); X.scale(xa, xa); X.rotate(Math.sin(t * 3) * .05); surf(ell(0, 0, 40, 40), -40, -40, 80, 80, LEMON, { hatch: false, lw: .9 }); txt('×2', 0, 2, 32, { fill: '#1f4e9c' }); X.restore(); }
-        const ua = E.back(p(t, S.uma2, .3)); if (ua > 0) { X.save(); X.translate(780, 790); X.scale(ua * (1 + .1 * bump(t, T.vez, .3)), ua * (1 + .1 * bump(t, T.vez, .3))); X.rotate(-.08 + Math.sin(t * 3) * .04); surf(ell(0, 0, 46, 46), -46, -46, 92, 92, REDP, { hatch: false, lw: .9 }); txt('1×', 0, 2, 40, { fill: '#ffffff' }); X.restore(); }
+        const ua = E.back(p(t, T.uma2, .3)); if (ua > 0) { X.save(); X.translate(780, 790); X.scale(ua * (1 + .1 * bump(t, T.vez, .3)), ua * (1 + .1 * bump(t, T.vez, .3))); X.rotate(-.08 + Math.sin(t * 3) * .04); surf(ell(0, 0, 46, 46), -46, -46, 92, 92, REDP, { hatch: false, lw: .9 }); txt('1×', 0, 2, 40, { fill: '#ffffff' }); X.restore(); }
         // espátula vira o filé uma vez só
         const ang = .5, s = .95, dd = inOut(t, FLIP0 - .4, FLIP1 + .08, 700);
         if (t > FLIP0 - .4 && dd < 630) { const fu = E.io(p(t, FLIP0, FLIP1 - FLIP0)); const under = E.io(p(t, FLIP0 - .12, .12)); const tx = lerp(420, 560, under) + 40 * Math.sin(Math.PI * cl(fu * 1.6)); const ty = 905 - 80 * Math.sin(Math.PI * cl(fu * 1.4)); const [gx, gy] = grip(tx, ty, ang, s, 394, dd); handH(gx, gy, ang, s, 'spatula'); }
       }
       X.restore();
     };
-    if (t < C[8]) draw(); else EA(ZG + PX - PR - 100, ZG + PX + PR + 100, draw);
+    if (t < SW0) draw(); else { const u = E.i(p(t, SW0, SW1 - SW0)); if (u < 1) { X.save(); X.globalAlpha *= 1 - cl(u * 1.25); X.translate(0, 140 * u); draw(); X.restore(); } }
   }
   function oilCruet(t) {
     const ci = E.o(p(t, T.um2 - .05, .3)), co = E.i(p(t, T.e3 - .08, .26));
@@ -907,65 +938,94 @@ const FILME = (() => {
     if (head > 0 && tail < 1) { const S0 = [x + Math.sin(a) * 150, y - Math.cos(a) * 150], G = [500, 925]; const pts = []; for (let k = 0; k <= 18; k++) { const uu = lerp(tail, head, k / 18), q = 1 - uu; pts.push(q * q * S0[0] + 2 * q * uu * (S0[0] + 70) + uu * uu * G[0], q * q * S0[1] + 2 * q * uu * (S0[1] - 20) + uu * uu * G[1]); } stream(pts, 6, '#f2cf45', 'rgba(255,255,220,.9)'); }
   }
   // ---------- 10. descanso na tábua ----------
-  const LIFT0 = 20.92, LIFT1 = 21.42, RB = ZG - 280;
+  // a espátula levanta o filé da frigideira; a frigideira sai para a direita, a tábua entra pela esquerda e o filé pousa nela
+  const LIFT0 = 20.95, LIFT1 = 21.5, SW0 = 21.0, SW1 = 21.32, RB = ZG + 540;
+  function restFillet(t) {
+    const up = E.io(p(t, LIFT0, .2)), dn = E.io(p(t, 21.35, LIFT1 - 21.35));
+    const fx = lerp(520, 540, dn), fy = lerp(lerp(890, 800, up), 984, dn);
+    return [fx, fy, up, dn];
+  }
+  function restHand(t) { // antes do LIFT0 é desenhada dentro da frigideira (lâmina por baixo do filé)
+    const [fx, fy] = restFillet(t);
+    const ang = .5, s = .95, dd = inOut(t, T.tira - .02, LIFT1 + .02, 700);
+    if (t > T.tira - .02 && dd < 690) { const under = E.io(p(t, LIFT0 - .22, .2)); const tx = fx + lerp(-200, 60, under), ty = fy + 34; const [gx, gy] = grip(tx, ty, ang, s, 394, dd); handH(gx, gy, ang, s, 'spatula'); }
+  }
   function restScene(t) {
     if (!on(t, C[8], C[9])) return;
-    const camIn = t > 20.9;
-    if (camIn) EA(RB - 380, RB + 380, () => board(RB, 1010, 720, 250, 32));
-    // o filé sai da frigideira em arco até a tábua
-    const u = E.io(p(t, LIFT0, LIFT1 - LIFT0));
+    X.save(); X.translate(ZG, 0);
+    const bu = E.o(p(t, SW0, SW1 - SW0));
+    if (bu > 0) { X.save(); X.translate(-760 * (1 - bu), 0); board(540, 1010, 720, 250, 32); X.restore(); }
+    const [fx, fy, up, dn] = restFillet(t);
+    // mão com espátula: entra no "tira", passa por baixo do filé, levanta, pousa na tábua e sai
+    if (t >= LIFT0) restHand(t);
     if (t >= LIFT0) {
-      const [fx, fy] = arcP(u, ZG + 520, 890, RB, 984, 220), land = bump(t, LIFT1, .28);
+      const land = bump(t, LIFT1, .28);
       X.save(); X.translate(fx, fy + 100); X.scale(1 + .06 * land, 1 - .08 * land); X.translate(-fx, -fy - 100);
-      slab(fx, fy, 330, 130, 36, { top: GOLD, grill: 1, cook: 1, sideCook: COOKS, rot: .2 * Math.sin(Math.PI * u), shadow: u >= 1, gloss: .8 });
+      slab(fx, fy, 330, 130, 30, { top: GOLD, grill: 1, cook: .9, rot: .04 * Math.sin(Math.PI * up) * (1 - dn), shadow: dn >= 1, gloss: .8 });
       X.restore();
-      if (u >= 1) steam(RB, 900, 180, t, 3, .4, 70);
-      if (u > 0 && u < 1) for (let k = 0; k < 3; k++) line([fx + 190 + k * 14, fy - 30 + k * 22, fx + 260 + k * 14, fy - 30 + k * 22], 6, 'rgba(255,255,255,.85)', Math.sin(Math.PI * u));
+      steam(fx, fy - 90, 180, t, 3, .4, 70);
     }
     if (t > LIFT1) {
       // faca deitada esperando
       const wob = Math.sin(t * 20) * .05 * cl(p(t, T.cortar, .1) - p(t, T.cortar + .5, .1));
-      X.save(); X.translate(RB + 40, 1102); X.rotate(-.04 + wob); X.scale(.62, .62); toolDraw('knife', {}); X.restore();
-      const ta = E.back(p(t, T.descansar, .3));
-      if (ta > 0) { const v = 5 * E.o(p(t, T.descansar + .06, S.cinco + .04 - T.descansar - .06)); X.save(); X.translate(RB - 300, 680); X.scale(ta * (1 + .07 * bump(t, S.cinco, .3)), ta * (1 + .07 * bump(t, S.cinco, .3))); dialTimer(0, 0, 74, v, 60, t, v > 4.8); X.restore(); if (t > S.cinco) ring(t, RB - 300, 680, S.cinco, 70, 120, '#1f4e9c', .5); }
-      // "descansar": zzz
-      const za = p(t, T.descansar, 1.6); if (za > 0 && za < 1) for (let k = 0; k < 3; k++) { const uu = cl(za * 1.6 - k * .2); if (uu <= 0 || uu >= 1) continue; X.save(); X.globalAlpha = Math.sin(Math.PI * uu); txt('z', RB + 140 + k * 34 + Math.sin(t * 3 + k) * 6, 900 - uu * 120, 36 + k * 8, { fill: '#ffffff', sw: 6, stroke: '#1f4e9c' }); X.restore(); }
+      X.save(); X.translate(580, 1102); X.rotate(-.04 + wob); X.scale(.62, .62); toolDraw('knife', {}); X.restore();
     }
+    const ta = E.back(p(t, T.descansar, .3));
+    if (ta > 0) { const v = 5 * E.o(p(t, T.descansar + .06, T.cinco - T.descansar - .06)); X.save(); X.translate(240, 680); X.scale(ta * (1 + .07 * bump(t, T.cinco, .3)), ta * (1 + .07 * bump(t, T.cinco, .3))); dialTimer(0, 0, 74, v, 60, t, t >= T.cinco); X.restore(); if (t > T.cinco) ring(t, 240, 680, T.cinco, 70, 120, '#1f4e9c', .5); }
+    // "descansar": zzz
+    const za = p(t, T.descansar, 1.6); if (za > 0 && za < 1) for (let k = 0; k < 3; k++) { const uu = cl(za * 1.6 - k * .2); if (uu <= 0 || uu >= 1) continue; X.save(); X.globalAlpha = Math.sin(Math.PI * uu); txt('z', 680 + k * 34 + Math.sin(t * 3 + k) * 6, 900 - uu * 120, 36 + k * 8, { fill: '#ffffff', sw: 6, stroke: '#1f4e9c' }); X.restore(); }
+    X.restore();
   }
 
   // ---------- 11. corte: olha esse suco (ZH) ----------
+  // a faca corta no comprimento; a metade de trás sobe e inclina mostrando o miolo branco; a da frente tomba com o corte para cima
+  function cutFace(x0, x1, y0, h, t, sd) { // face cortada lisa: miolo branco brilhante, só uma borda dourada fina nas pontas
+    const FP = () => { X.moveTo(x0, y0); X.lineTo(x1, y0); X.bezierCurveTo(x1 + 6, y0 + h * .55, x1 - 40, y0 + h, (x0 + x1) / 2, y0 + h); X.bezierCurveTo(x0 + 40, y0 + h, x0 - 6, y0 + h * .55, x0, y0); X.closePath(); };
+    X.save(); X.beginPath(); FP(); const mg = X.createLinearGradient(0, y0, 0, y0 + h); mg.addColorStop(0, '#fffefa'); mg.addColorStop(.55, MEAT[1]); mg.addColorStop(1, MEAT[2]); X.fillStyle = mg; X.fill();
+    X.clip();
+    for (let k = 0; k < 12; k++) { const xx = x0 + 20 + k * (x1 - x0 - 40) / 11; line([xx - 10, y0 + 4, xx + 12, y0 + h - 4], 2, 'rgba(205,178,140,.3)'); }
+    X.fillStyle = 'rgba(255,255,255,.9)'; X.beginPath(); X.ellipse(x0 + (x1 - x0) * .32, y0 + h * .3, (x1 - x0) * .2, h * .1, -.05, 0, TAU); X.fill();
+    X.fillStyle = 'rgba(255,255,255,.6)'; X.beginPath(); X.ellipse(x0 + (x1 - x0) * .7, y0 + h * .5, (x1 - x0) * .12, h * .07, .05, 0, TAU); X.fill();
+    X.fillStyle = 'rgba(255,236,190,.35)'; X.fillRect(x0, y0 + h * .72, x1 - x0, h);
+    X.restore();
+    // crosta: só um aro dourado fino em volta (sem marcas de grelha)
+    X.beginPath(); FP(); X.lineWidth = 7; X.strokeStyle = 'rgba(200,128,46,.95)'; X.stroke(); X.lineWidth = 2.5; X.strokeStyle = 'rgba(96,44,10,.8)'; X.stroke();
+  }
   function juiceScene(t) {
     if (!on(t, C[9], C[10])) return;
     X.save(); X.translate(ZH, 0);
     board(540, 1010, 660, 250, 32);
     const cutT0 = T.olha + .06, cutT1 = T.olha + .28, cutU = E.io(p(t, cutT0, cutT1 - cutT0));
-    const sep = E.o(p(t, cutT1 + .02, .3));
-    // metade de trás + face cortada + metade da frente que escorrega para a frente
+    const sep = E.o(p(t, cutT1 + .02, .32)), ju = E.o(p(t, T.suco, .5));
+    const SL = { top: GOLD, grill: 1, cook: 1, gloss: .8 };
     if (sep <= 0) {
-      slab(540, 955, 420, 170, 44, { top: GOLD, grill: 1, cook: 1, gloss: .8 });
-      if (t > cutT0) { line([330, 955, 330 + 420 * cutU, 955], 5, 'rgba(90,40,10,.8)'); }
+      slab(540, 955, 420, 170, 44, SL);
+      if (t > cutT0) line([330, 955, 330 + 420 * cutU, 955], 5, 'rgba(90,40,10,.8)');
     } else {
-      X.save(); X.beginPath(); X.rect(0, 0, 1080, 955 + 1); X.clip(); slab(540, 955, 420, 170, 44, { top: GOLD, grill: 1, cook: 1, gloss: .8 }); X.restore();
-      // face cortada: miolo branco e suculento
-      const fy = 955, fh = 44 + 2;
-      X.save();
-      const FP = () => { X.moveTo(332, fy); X.lineTo(748, fy); X.quadraticCurveTo(752, fy + fh, 720, fy + fh + 4); X.lineTo(360, fy + fh + 4); X.quadraticCurveTo(330, fy + fh, 332, fy); X.closePath(); };
-      surf(FP, 330, fy, 420, fh + 4, MEAT, { hatch: false, specA: .9, lw: 1 });
-      line([336, fy + 3, 744, fy + 3], 6, 'rgba(176,100,32,.9)'); line([362, fy + fh + 1, 718, fy + fh + 1], 5, 'rgba(176,100,32,.8)');
-      for (let k = 0; k < 9; k++) waterDrop(370 + k * 42, fy + 16 + (k % 2) * 10, (.5 + .35 * E.back(p(t, T.suco - .05 + k * .02, .3))) * (1 + .1 * Math.sin(t * 5 + k)), sep);
-      X.restore();
-      // suco escorrendo para a tábua
-      const ju = E.o(p(t, T.suco, .55));
-      if (ju > 0) {
-        for (let k = 0; k < 5; k++) { const jx = 400 + k * 80, len = (14 + 18 * rnd(k)) * ju; stream([jx, fy + fh, jx + 2, fy + fh + len], 8, 'rgba(255,226,150,.85)', 'rgba(255,255,255,.9)'); }
-        X.save(); X.globalAlpha *= ju; const pg = X.createRadialGradient(540, fy + fh + 40, 0, 540, fy + fh + 40, 260 * ju); pg.addColorStop(0, 'rgba(255,224,140,.75)'); pg.addColorStop(1, 'rgba(255,214,120,.25)'); X.fillStyle = pg; X.beginPath(); X.ellipse(540, fy + fh + 40, 240 * ju, 34 * ju, 0, 0, TAU); X.fill(); X.lineWidth = 2.5; X.strokeStyle = 'rgba(120,70,20,.5)'; X.stroke(); X.fillStyle = 'rgba(255,255,255,.8)'; X.beginPath(); X.ellipse(480, fy + fh + 30, 70 * ju, 6, 0, 0, TAU); X.fill(); X.restore();
-        for (let k = 0; k < 5; k++) sparkle(380 + k * 90, fy + 10 + (k % 2) * 30, .45 * Math.sin(Math.PI * cl(p(t, T.suco + k * .06, .5))));
+      const lift = 80 * sep, fh = 30 + 70 * sep, y0 = 955 - lift;
+      // poça de suco na tábua, entre e em volta das metades
+      juicePool(540, 992, 270 * ju, 30 * ju, ju);
+      // metade de trás: sobe e inclina, a face cortada vira para a câmera
+      X.save(); X.translate(0, -lift); X.beginPath(); X.rect(0, 0, 1080, 955); X.clip(); slab(540, 955, 420, 170, 44, { ...SL, shadow: false }); X.restore();
+      cutFace(334, 746, y0, fh, t, 1);
+      // gotas de suco brotando no miolo e escorrendo para a tábua
+      for (let k = 0; k < 7; k++) { const xx = 372 + k * 56, sw = E.back(p(t, T.suco - .06 + k * .03, .3)); juiceDrop(xx, y0 + fh * (.35 + .25 * (k % 2)), (.35 + .5 * sw) * (1 + .08 * Math.sin(t * 5 + k)), sep); }
+      if (ju > 0) for (let k = 0; k < 4; k++) { const jx = 420 + k * 82 + (k % 2) * 14, yb = y0 + fh * (.9 - .05 * Math.abs(k - 1.5)), len = (988 - yb) * (.55 + .45 * (k % 2)) * cl(ju * 1.3 - k * .1); juiceDrip(jx, yb - 3, len, 1); const dyu = (t * 1.2 + k * .31) % 1; juiceDrop(jx, yb + len + 4 + dyu * Math.max(0, 990 - yb - len - 4), .4, ju * Math.sin(Math.PI * dyu)); }
+      // metade da frente: tomba para frente e mostra o corte por cima
+      if (sep < .5) {
+        const q = 1 - 2 * sep;
+        X.save(); X.translate(0, 40 * sep); X.translate(540, 1050); X.scale(1, Math.max(.05, q)); X.translate(-540, -1050); X.beginPath(); X.rect(0, 955, 1080, 400); X.clip(); slab(540, 955, 420, 170, 44, { ...SL, shadow: false }); X.restore();
+      } else {
+        const q = 2 * sep - 1, D = 96 * q, fy = 1052;
+        juicePool(560, fy + D * .5 + 16, 240 * ju, 14 * ju, ju * q);
+        slab(540, fy, 412, Math.max(8, D), 26, { top: MEAT, side: GOLDS, sideCook: GOLDS, cook: 1, fibers: false, gloss: .9, specA: .6 });
+        X.save(); X.translate(540, fy); const P = filletP(412, Math.max(8, D)); X.beginPath(); P(); X.lineWidth = 6; X.strokeStyle = 'rgba(200,128,46,.95)'; X.stroke(); X.restore();
+        for (let k = 0; k < 6; k++) { const sw = E.back(p(t, T.suco + k * .04, .3)); juiceDrop(410 + k * 52, fy - D * .15 + (k % 2) * D * .22, (.3 + .45 * sw) * (1 + .08 * Math.sin(t * 4 + k)), q); }
       }
-      // metade da frente desliza para frente
-      X.save(); X.translate(0, 62 * sep); X.beginPath(); X.rect(0, 955, 1080, 400); X.clip(); slab(540, 955, 420, 170, 44, { top: GOLD, grill: 1, cook: 1, gloss: .8, shadow: false }); X.restore();
+      if (ju > 0) for (let k = 0; k < 5; k++) sparkle(380 + k * 90, y0 + 14 + (k % 2) * 40, .45 * Math.sin(Math.PI * cl(p(t, T.suco + k * .06, .5))));
     }
-    // faca na mão: desce cortando
-    const d = inOut(t, C[9], T.suco + .1, 640);
+    // faca na mão: desce cortando e sai logo depois do corte
+    const d = inOut(t, C[9], cutT1 + .04, 640);
     if (d < 630) { const by = lerp(842, 975, cutU) - 40 * E.o(p(t, cutT1 + .02, .2)); const [gx, gy] = grip(760, by, 0, .95, 440, d); handH(gx, gy, 0, .95, 'knife'); }
     X.restore();
   }
@@ -1159,7 +1219,7 @@ const FILME = (() => {
     BT(t, 'PARA!', C[0], C[1], RED, W, { first: 1, hard: 1, size: 150, y: 420, shake: 1, pul: [T.inteiro, T.frig] });
     BT(t, 'ABRE O FILÉ\nAO MEIO', C[1], T.bem, W, CB, { first: 1, pul: [T.meio] });
     BT(t, 'BEM FINO!', T.bem, C[2], Y, CB, { hard: 1, pul: [T.fino] });
-    BT(t, '15 MINUTOS', S.quinze, T.salmoura, Y, CB, { pul: [T.minutos] });
+    BT(t, '15 MINUTOS', T.quinze, T.salmoura, Y, CB, { pul: [T.minutos] });
     BT(t, 'SALMOURA', T.salmoura, S.um, W, '#178a90', {});
     BT(t, '1 LITRO\nDE ÁGUA', S.um, S.uma, '#d9f2ff', CB, { pul: [T.litro, T.agua] });
     BT(t, '1 COLHER\nDE SAL', S.uma, C[3], W, CB, { hard: 1, pul: [T.colher, T.sal] });
@@ -1173,12 +1233,12 @@ const FILME = (() => {
     BT(t, 'UM FIO DE\nAZEITE', T.um2, T.e3, '#fff07a', '#5e6e2a', { pul: [T.azeite] });
     BT(t, 'COLOCA O\nFRANGO', T.e3, C[6], W, CB, { hard: 1, pul: [T.frango2] });
     BT(t, 'NÃO MEXE!', C[6], C[7], RED, W, { first: 1, hard: 1, size: 130, y: 420, shake: 1, pul: [T.mexe] });
-    BT(t, '3 MINUTOS', S.tres, T.de4, '#8dffb4', CB, {});
+    BT(t, '3 MINUTOS', T.tres, T.de4, '#8dffb4', CB, {});
     BT(t, 'DE CADA\nLADO', T.de4, T.so, W, CB, { pul: [T.lado] });
     BT(t, 'SÓ VIRA\nUMA VEZ!', T.so, C[8], Y, CB, { hard: 1, pul: [T.vira, T.vez] });
     BT(t, 'TIRA DO\nFOGO', C[8], T.deixa2, W, '#b0461f', { first: 1, pul: [T.fogo] });
-    BT(t, 'DESCANSA', T.deixa2, S.cinco, W, CB, { pul: [T.descansar] });
-    BT(t, '5 MINUTOS', S.cinco, T.antes, Y, CB, {});
+    BT(t, 'DESCANSA', T.deixa2, T.cinco, W, CB, { pul: [T.descansar] });
+    BT(t, '5 MINUTOS', T.cinco, T.antes, Y, CB, {});
     BT(t, 'ANTES DE\nCORTAR', T.antes, C[9], W, CB, { hard: 1, pul: [T.cortar] });
     BT(t, 'OLHA ESSE\nSUCO!', C[9], C[10], '#ffe39c', '#a8641e', { first: 1, hard: 1, pul: [T.suco] });
     BT(t, 'SUCULENTO\nPOR DENTRO', C[10], T.dourad, W, CB, { first: 1, pul: [T.dentro] });
@@ -1214,14 +1274,14 @@ const FILME = (() => {
         k(C[5], C[5] + .001, ZG + 540, 950, 1.0), k(C[5] + .001, C[6], ZG + 540, 946, 1.02),
         k(C[6], C[6] + .001, ZG + 565, 890, 1.08), k(C[6] + .001, C[7], ZG + 565, 888, 1.09),
         k(C[7], C[7] + .001, ZG + 560, 935, 1.04), k(C[7] + .001, C[8], ZG + 560, 932, 1.06),
-        k(C[8], C[8] + .001, ZG + 540, 950, 1.0), k(C[8] + .001, 20.95, ZG + 540, 948, 1.01), k(20.95, 21.5, RB, 958, 1.0), k(21.5, C[9], RB, 955, 1.02),
+        k(C[8], C[8] + .001, ZG + 540, 950, 1.0), k(C[8] + .001, C[9], ZG + 540, 946, 1.025),
         k(C[9], C[9] + .001, ZH + 540, 970, 1.1), k(C[9] + .001, C[10], ZH + 540, 966, 1.13),
         k(C[10], C[10] + .001, ZI + 540, 990, 1.0), k(C[10] + .001, T.dentro, ZI + 540, 988, 1.03), k(T.dentro, T.dentro + .45, ZI + 540, 1012, 1.16), k(T.dentro + .45, C[11], ZI + 540, 1010, 1.18),
         k(C[11], C[11] + .001, ZJ + 540, 960, 1.0), k(C[11] + .001, DUR, ZJ + 540, 958, 1.01)
       );
       PUN.push([.04, .05], [T.seco, .03], [PRESS1, .03], [T.borr + .3, .04], [T.para, .05], [T.jogar + .36, .03], [T.frig, .05], [T.meio, .03], [T.fino, .02],
-        [T.deixa + .3, .02], [S.quinze, .03], [T.agua, .02], [T.sal, .02], [T.bem2, .02], [T.toalha, .02], [T.alho, .02], [T.paprica, .02], [T.pimenta, .02],
-        [T.quente, .03], [T.azeite, .02], [T.frango2, .04], [T.nao, .05], [T.mexe, .04], [S.tres, .03], [FLIP1, .04], [S.uma2, .02], [T.fogo, .02], [S.cinco, .03],
+        [T.deixa + .3, .02], [T.quinze, .03], [T.agua, .02], [T.sal, .02], [T.bem2, .02], [T.toalha, .02], [T.alho, .02], [T.paprica, .02], [T.pimenta, .02],
+        [T.quente, .03], [T.azeite, .02], [T.frango2, .04], [T.nao, .05], [T.mexe, .04], [T.tres, .03], [FLIP1, .04], [T.uma2, .02], [T.fogo, .02], [T.cinco, .03],
         [T.suco, .04], [T.suculento, .04], [T.dourad, .03], [T.fora, .03], [T.bio, .02], [T.produtos, .02], [T.bio2, .02]);
       SHK.push([.04, 10, .35], [T.borr + .3, 10, .35], [T.para, 12, .4], [T.frig, 10, .35], [T.nao, 10, .35], [T.mexe, 8, .3], [T.frango2, 5, .25], [FLIP1, 5, .25]);
       const SF = [
@@ -1229,22 +1289,22 @@ const FILME = (() => {
         [T.seco, 'snap'], [PRESS0 + .05, 'swish'], [PRESS1, 'spin'], [T.borr + .3, 'stamp'], [T.borr + .32, 'error'],
         [C[0], 'whoosh'], [T.para, 'stamp'], [T.para + .02, 'error'], [T.jogar, 'swish'], [T.jogar + .36, 'drop'], [T.jogar + .4, 'zap'], [T.inteiro, 'pop'], [T.frig, 'stamp'], [T.frig + .02, 'error'],
         [C[1], 'whoosh'], [T.abre, 'pop'], [T.file, 'swish'], [T.meio + .06, 'snap'], [T.meio + .3, 'swish'], [T.meio + .56, 'drop'], [T.fino, 'shimmer'],
-        [C[2], 'whoosh'], [T.deixa + .05, 'swish'], [T.deixa + .3, 'drop'], [T.quinze - .06, 'tick'], [S.quinze, 'ding'], [T.salmoura, 'shimmer'],
+        [C[2], 'whoosh'], [T.deixa + .05, 'swish'], [T.deixa + .3, 'drop'], [T.quinze - .06, 'tick'], [T.quinze, 'ding'], [T.salmoura, 'shimmer'],
         [T.um, 'pop'], [9.04, 'swish'], [T.agua + .05, 'drop'], [T.colher, 'pop'], [T.sal + .08, 'swish'], [T.sal + .3, 'shimmer'],
-        [C[3], 'whoosh'], [T.seca, 'swish'], [T.bem2 + .08, 'pop2'], [T.papel + .08, 'pop2'], [T.toalha + .08, 'pop2'], [11.52, 'swish'], [11.76, 'ding'],
+        [C[3], 'whoosh'], [10.52, 'swish'], [T.bem2 + .08, 'pop2'], [T.papel + .08, 'pop2'], [T.toalha + .08, 'pop2'], [11.52, 'swish'], [11.76, 'ding'],
         [C[4], 'whoosh'], [T.tempera, 'pop'], [T.alho, 'pop'], [T.alho + .15, 'drop'], [T.paprica, 'pop'], [T.paprica + .1, 'swish'], [T.pimenta, 'pop'], [T.pimenta + .1, 'tick'], [T.pimenta + .24, 'tick'], [T.pimenta + .38, 'tick'],
         [C[5], 'whoosh'], [T.quente - .05, 'zap'], [T.um2, 'pop'], [T.fio + .16, 'swish'], [T.coloca, 'swish'], [T.frango2 - .08, 'drop'], [T.frango2 - .06, 'shatter'],
         [C[6], 'whoosh'], [T.nao, 'stamp'], [T.mexe, 'error'], [T.mexe + .05, 'snap'],
-        [C[7], 'whoosh'], [17.99, 'tick'], [S.tres, 'ding'], [T.cada, 'pop'], [FLIP0, 'whoosh'], [FLIP0 + .1, 'spin'], [FLIP1, 'drop'], [S.uma2, 'pop2'],
-        [T.tira, 'click'], [LIFT0, 'swish'], [20.95, 'whoosh'], [LIFT1, 'drop'], [T.descansar, 'pop'], [T.descansar + .2, 'tick'], [S.cinco, 'ding'], [T.cortar, 'tick'],
+        [C[7], 'whoosh'], [T.tres, 'ding'], [T.cada, 'pop'], [FLIP0, 'whoosh'], [FLIP0 + .1, 'spin'], [FLIP1, 'drop'], [T.uma2, 'pop2'],
+        [T.tira, 'click'], [LIFT0, 'swish'], [SW0 + .04, 'whoosh'], [LIFT1, 'drop'], [T.descansar, 'pop'], [T.descansar + .2, 'tick'], [T.cinco, 'ding'], [T.cortar, 'tick'],
         [C[9], 'whoosh'], [T.olha + .08, 'swish'], [T.olha + .28, 'snap'], [T.suco, 'shimmer'],
-        [C[10], 'whoosh'], [T.suculento, 'pop2'], [T.dentro, 'zoomin'], [T.dourad, 'shimmer'], [T.fora, 'ding'],
+        [C[10], 'whoosh'], [T.suculento, 'pop2'], [T.dentro, 'zoomin', 1.25], [T.dourad, 'shimmer'], [T.fora, 'ding'],
         [C[11], 'whoosh'], [T.entra, 'pop'], [T.grupo, 'notif'], [T.receitas, 'pop2'], [T.whats, 'click'], [T.link, 'pop'], [T.bio, 'ding'],
         [PH_OUT, 'whoosh'], [T.produtos, 'pop'], [T.cozinha, 'pop2'], [T.bio2, 'ding']
       ];
       for (let j = 0; j < 13; j += 2) SF.push([T.que + j / 13 * (T.bio2 - T.que - .1), 'key']);
       window.__SF = SF.map(([tt, n]) => [Math.max(0, tt - .03), n]);
-      SF.forEach(([tt, n]) => { const t0 = Math.max(0, tt - .03), key = `${n}@${t0.toFixed(2)}`; cue(t0, n, t0 < .3 ? HOOK[n] : (GAINT[n] !== undefined ? GAINT[n] : .3)); });
+      SF.forEach(([tt, n, gk = 1]) => { const t0 = Math.max(0, tt - .03), key = `${n}@${t0.toFixed(2)}`; cue(t0, n, gk * (t0 < .3 ? HOOK[n] : (GAINT[n] !== undefined ? GAINT[n] : .3))); });
     },
     seek(t) {
       TT = t;
